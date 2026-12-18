@@ -15,6 +15,7 @@ export interface BannerItem {
   image: string;
   videoUrl?: string;
   badgeText?: string;
+  slideIntervalSeconds?: number;
 }
 
 const DEFAULT_BANNERS: BannerItem[] = [
@@ -44,15 +45,16 @@ export default function HeroSlider({ banners }: { banners: BannerItem[] }) {
   const slides = banners.length > 0 ? banners : DEFAULT_BANNERS;
   const [index, setIndex] = useState(0);
 
+  const current = slides[index % slides.length];
+  const intervalMs = Math.max(2, current?.slideIntervalSeconds || 6) * 1000;
+
   useEffect(() => {
     if (slides.length <= 1) return;
-    const timer = setInterval(() => {
+    const timer = setTimeout(() => {
       setIndex((prev) => (prev + 1) % slides.length);
-    }, 6500);
-    return () => clearInterval(timer);
-  }, [slides.length]);
-
-  const current = slides[index % slides.length];
+    }, intervalMs);
+    return () => clearTimeout(timer);
+  }, [slides.length, index, intervalMs]);
 
   return (
     <section className="relative w-full overflow-hidden min-h-[420px] sm:min-h-[500px] lg:h-[calc(100vh-132px)] lg:min-h-[540px] lg:max-h-[760px] flex items-center bg-[#2E0A16] text-cream">

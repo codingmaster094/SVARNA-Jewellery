@@ -33,10 +33,26 @@ export async function PATCH(request: Request) {
   try {
     await requireAdmin();
     const body = await request.json();
-    const { id, ...rest } = body as { id?: string; [key: string]: unknown };
-    if (!id) return badRequest("id is required");
-    const parsed = adminBannerSchema.partial().parse(rest);
+    const { id, applyIntervalToAll, slideIntervalSeconds, ...rest } = body as {
+      id?: string;
+      applyIntervalToAll?: boolean;
+      slideIntervalSeconds?: number;
+      [key: string]: unknown;
+    };
     await connectDB();
+
+    if (applyIntervalToAll && slideIntervalSeconds !== undefined) {
+      const secs = Math.min(60, Math.max(2, Math.round(Number(slideIntervalSeconds) || 6)));
+      await Banner.updateMany({}, { $set: { slideIntervalSeconds: secs } });
+      const banners = await Banner.find().sort({ displayOrder: 1 }).lean();
+      return ok({ banners, slideIntervalSeconds: secs }, "Hero auto-slide interval updated");
+    }
+
+    if (!id) return badRequest("id is required");
+    const parsed = adminBannerSchema.partial().parse({
+      ...rest,
+      ...(slideIntervalSeconds !== undefined ? { slideIntervalSeconds } : {}),
+    });
     const banner = await Banner.findByIdAndUpdate(id, parsed, { new: true });
     return ok({ banner }, "Banner updated");
   } catch (err) {

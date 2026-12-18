@@ -8,6 +8,7 @@ export interface IBanner extends Document {
   image: string;
   videoUrl?: string;
   badgeText?: string;
+  slideIntervalSeconds: number;
   displayOrder: number;
   isActive: boolean;
   createdAt: Date;
@@ -23,6 +24,7 @@ const BannerSchema = new Schema<IBanner>(
     image: { type: String, required: true },
     videoUrl: { type: String, default: "" },
     badgeText: { type: String, default: "" },
+    slideIntervalSeconds: { type: Number, default: 6 },
     displayOrder: { type: Number, default: 0 },
     isActive: { type: Boolean, default: true },
   },

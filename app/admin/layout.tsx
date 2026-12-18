@@ -39,8 +39,8 @@ export default async function AdminLayout({
   ];
 
   return (
-    <div className="min-h-screen flex flex-col md:flex-row bg-cream">
-      <aside className="w-full md:w-64 bg-primary text-cream shrink-0 p-5 flex flex-col justify-between border-r border-accent/30">
+    <div className="min-h-screen md:h-screen md:overflow-hidden flex flex-col md:flex-row bg-cream">
+      <aside className="w-full md:w-64 md:h-screen md:overflow-y-auto bg-primary text-cream shrink-0 p-5 flex flex-col justify-between border-r border-accent/30">
         <div className="space-y-6">
           <div className="border-b border-white/15 pb-4 flex items-center gap-3">
             <div className="relative w-10 h-10 rounded-xl bg-cream p-1 shrink-0">
@@ -69,9 +69,9 @@ export default async function AdminLayout({
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm font-medium text-cream/90 hover:bg-white/10 hover:text-white transition whitespace-nowrap"
+                  className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-cream/90 hover:bg-white/10 hover:text-white transition whitespace-nowrap md:whitespace-normal leading-snug"
                 >
-                  <Icon className="w-4 h-4 text-accent" />
+                  <Icon className="w-5 h-5 text-accent shrink-0" />
                   <span>{item.label}</span>
                 </Link>
               );
@@ -87,9 +87,9 @@ export default async function AdminLayout({
         </Link>
       </aside>
 
-      <div className="flex-1 flex flex-col min-w-0">
+      <div className="flex-1 flex flex-col min-w-0 md:h-screen md:overflow-hidden">
         {/* Top Admin Bar */}
-        <header className="bg-white/90 backdrop-blur-md border-b border-accent/25 px-4 sm:px-8 py-3.5 flex items-center justify-between gap-3">
+        <header className="shrink-0 bg-white/90 backdrop-blur-md border-b border-accent/25 px-4 sm:px-8 py-3.5 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2 text-xs text-muted min-w-0">
             <ShieldCheck className="w-4 h-4 text-accent shrink-0" />
             <span className="truncate">
@@ -105,7 +105,7 @@ export default async function AdminLayout({
           </Link>
         </header>
 
-        <main className="flex-1 p-5 sm:p-8 overflow-x-hidden">{children}</main>
+        <main className="flex-1 p-5 sm:p-8 overflow-y-auto overflow-x-hidden">{children}</main>
       </div>
     </div>
   );

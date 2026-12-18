@@ -104,6 +104,7 @@ export const adminBannerSchema = z.object({
   image: z.string().trim().min(1),
   videoUrl: z.string().trim().optional().default(""),
   badgeText: z.string().trim().optional().default(""),
+  slideIntervalSeconds: z.coerce.number().int().min(2).max(60).optional().default(6),
   displayOrder: z.number().int().optional().default(0),
 });
 

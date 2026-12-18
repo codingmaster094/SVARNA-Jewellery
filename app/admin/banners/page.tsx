@@ -12,6 +12,7 @@ interface BannerRow {
   image: string;
   videoUrl?: string;
   badgeText?: string;
+  slideIntervalSeconds?: number;
 }
 
 interface ReelRow {
@@ -25,6 +26,9 @@ interface ReelRow {
 export default function AdminBannersPage() {
   const [banners, setBanners] = useState<BannerRow[]>([]);
   const [reels, setReels] = useState<ReelRow[]>([]);
+  const [autoSlideSeconds, setAutoSlideSeconds] = useState<number>(6);
+  const [savingInterval, setSavingInterval] = useState(false);
+  const [intervalSavedMsg, setIntervalSavedMsg] = useState("");
 
   const [editBannerId, setEditBannerId] = useState<string | null>(null);
   const [bannerForm, setBannerForm] = useState({
@@ -35,6 +39,7 @@ export default function AdminBannersPage() {
     image: "/images/products/50-pavan-wedding-gold-set1.jpg",
     videoUrl: "",
     badgeText: "NEW",
+    slideIntervalSeconds: 6,
   });
 
   const [editReelId, setEditReelId] = useState<string | null>(null);
@@ -50,7 +55,13 @@ export default function AdminBannersPage() {
       fetch("/api/admin/banners").then((r) => r.json()),
       fetch("/api/admin/reels").then((r) => r.json()),
     ]);
-    if (bRes.success) setBanners(bRes.data.banners || []);
+    if (bRes.success) {
+      const list: BannerRow[] = bRes.data.banners || [];
+      setBanners(list);
+      if (list.length > 0 && list[0].slideIntervalSeconds) {
+        setAutoSlideSeconds(list[0].slideIntervalSeconds);
+      }
+    }
     if (rRes.success) setReels(rRes.data.reels || []);
   }, []);
 
@@ -104,9 +115,61 @@ export default function AdminBannersPage() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         {/* Banners */}
         <div className="bg-white rounded-2xl p-6 border border-accent/25 space-y-4">
-          <h2 className="font-heading text-2xl font-bold text-primary">
-            {editBannerId ? "Edit Hero Banner" : "Hero Banners"}
-          </h2>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 className="font-heading text-2xl font-bold text-primary">
+              {editBannerId ? "Edit Hero Banner" : "Hero Banners"}
+            </h2>
+            <div className="flex items-center gap-2 bg-cream/80 border border-accent/30 rounded-xl px-3 py-1.5">
+              <label
+                htmlFor="hero-slide-interval"
+                className="text-xs font-semibold text-primary whitespace-nowrap"
+              >
+                Auto-Slide (sec):
+              </label>
+              <input
+                id="hero-slide-interval"
+                type="number"
+                min={2}
+                max={60}
+                value={autoSlideSeconds}
+                onChange={(e) =>
+                  setAutoSlideSeconds(
+                    Math.min(60, Math.max(2, Number(e.target.value) || 6))
+                  )
+                }
+                className="w-16 px-2 py-1 rounded-lg border border-accent/40 text-xs bg-white text-center font-semibold"
+              />
+              <button
+                type="button"
+                disabled={savingInterval}
+                onClick={async () => {
+                  setSavingInterval(true);
+                  setIntervalSavedMsg("");
+                  const res = await fetch("/api/admin/banners", {
+                    method: "PATCH",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                      applyIntervalToAll: true,
+                      slideIntervalSeconds: autoSlideSeconds,
+                    }),
+                  });
+                  setSavingInterval(false);
+                  if (res.ok) {
+                    setIntervalSavedMsg(`Saved (${autoSlideSeconds}s)`);
+                    loadAll();
+                  }
+                }}
+                className="px-3 py-1 rounded-lg bg-primary text-cream text-xs font-semibold hover:opacity-90 disabled:opacity-60"
+              >
+                {savingInterval ? "..." : "Apply"}
+              </button>
+              {intervalSavedMsg && (
+                <span className="text-[11px] font-medium text-emerald-700">
+                  {intervalSavedMsg}
+                </span>
+              )}
+            </div>
+          </div>
           <form onSubmit={saveBanner} className="space-y-2.5">
             <input
               type="text"
@@ -218,6 +281,7 @@ export default function AdminBannersPage() {
                         image: b.image,
                         videoUrl: b.videoUrl || "",
                         badgeText: b.badgeText || "",
+                        slideIntervalSeconds: b.slideIntervalSeconds || autoSlideSeconds,
                       });
                     }}
                     className="text-primary hover:text-accent p-1"
