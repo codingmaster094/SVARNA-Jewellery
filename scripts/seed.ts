@@ -306,6 +306,7 @@ async function seed() {
       ctaText: "Explore Bridal",
       ctaLink: "/collections/bridal",
       image: `/images/products/${imageFiles[0] || "1g1.jpg"}`,
+      videoUrl: "/videos/hero-bridal.mp4",
       badgeText: "NEW SEASON",
       displayOrder: 1,
     },

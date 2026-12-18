@@ -90,6 +90,7 @@ export async function clearAuthCookie() {
     path: "/",
     maxAge: 0,
   });
+  cookieStore.delete(AUTH_COOKIE_NAME);
 }
 
 export async function getTokenPayloadFromCookies(): Promise<JwtPayload | null> {

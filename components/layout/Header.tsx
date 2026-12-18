@@ -49,6 +49,7 @@ export default function Header() {
   const [suggestions, setSuggestions] = useState<Suggestion[]>([]);
   const [showSuggestions, setShowSuggestions] = useState(false);
   const searchRef = useRef<HTMLDivElement>(null);
+  const profileRef = useRef<HTMLDivElement>(null);
   const megaTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const openMegaMenu = () => {
@@ -73,6 +74,9 @@ export default function Header() {
     const handleClickOutside = (e: MouseEvent) => {
       if (searchRef.current && !searchRef.current.contains(e.target as Node)) {
         setShowSuggestions(false);
+      }
+      if (profileRef.current && !profileRef.current.contains(e.target as Node)) {
+        setProfileMenuOpen(false);
       }
     };
     document.addEventListener("mousedown", handleClickOutside);
@@ -269,7 +273,7 @@ export default function Header() {
             </button>
 
             {/* User / Auth Dropdown */}
-            <div className="relative">
+            <div ref={profileRef} className="relative">
               {user ? (
                 <button
                   type="button"
@@ -292,10 +296,7 @@ export default function Header() {
               )}
 
               {profileMenuOpen && user && (
-                <div
-                  onMouseLeave={() => setProfileMenuOpen(false)}
-                  className="absolute right-0 top-full mt-2 w-52 bg-white rounded-2xl shadow-xl border border-accent/30 py-2 z-50"
-                >
+                <div className="absolute right-0 top-full mt-2 w-52 bg-white rounded-2xl shadow-xl border border-accent/30 py-2 z-50">
                   <div className="px-4 py-2 border-b border-accent/15">
                     <p className="text-sm font-semibold text-primary truncate">
                       {user.name}
@@ -444,6 +445,22 @@ export default function Header() {
               {user?.role === "admin" && (
                 <Link href="/admin" onClick={() => setMobileMenuOpen(false)} className="text-primary font-semibold">
                   Admin Panel
+                </Link>
+              )}
+              {user ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    logout();
+                  }}
+                  className="text-left text-sale font-semibold"
+                >
+                  Sign Out
+                </button>
+              ) : (
+                <Link href="/login" onClick={() => setMobileMenuOpen(false)} className="text-primary font-semibold">
+                  Sign In
                 </Link>
               )}
             </div>

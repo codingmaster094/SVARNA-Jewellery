@@ -102,6 +102,7 @@ export const adminBannerSchema = z.object({
   ctaText: z.string().trim().default("Shop Now"),
   ctaLink: z.string().trim().default("/shop"),
   image: z.string().trim().min(1),
+  videoUrl: z.string().trim().optional().default(""),
   badgeText: z.string().trim().optional().default(""),
   displayOrder: z.number().int().optional().default(0),
 });

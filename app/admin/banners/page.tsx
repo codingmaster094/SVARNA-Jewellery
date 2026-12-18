@@ -10,6 +10,7 @@ interface BannerRow {
   ctaText?: string;
   ctaLink: string;
   image: string;
+  videoUrl?: string;
   badgeText?: string;
 }
 
@@ -32,6 +33,7 @@ export default function AdminBannersPage() {
     ctaText: "Shop Now",
     ctaLink: "/shop",
     image: "/images/products/50-pavan-wedding-gold-set1.jpg",
+    videoUrl: "",
     badgeText: "NEW",
   });
 
@@ -164,6 +166,15 @@ export default function AdminBannersPage() {
                 }
                 className="px-3 py-2 rounded-xl border border-accent/40 text-sm"
               />
+              <input
+                type="text"
+                placeholder="Intro Video URL (.mp4, optional)"
+                value={bannerForm.videoUrl}
+                onChange={(e) =>
+                  setBannerForm({ ...bannerForm, videoUrl: e.target.value })
+                }
+                className="col-span-2 px-3 py-2 rounded-xl border border-accent/40 text-sm"
+              />
             </div>
             <div className="flex gap-2">
               <button
@@ -205,6 +216,7 @@ export default function AdminBannersPage() {
                         ctaText: b.ctaText || "Shop Now",
                         ctaLink: b.ctaLink,
                         image: b.image,
+                        videoUrl: b.videoUrl || "",
                         badgeText: b.badgeText || "",
                       });
                     }}

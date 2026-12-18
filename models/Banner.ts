@@ -6,6 +6,7 @@ export interface IBanner extends Document {
   ctaText: string;
   ctaLink: string;
   image: string;
+  videoUrl?: string;
   badgeText?: string;
   displayOrder: number;
   isActive: boolean;
@@ -20,6 +21,7 @@ const BannerSchema = new Schema<IBanner>(
     ctaText: { type: String, default: "Shop Now" },
     ctaLink: { type: String, default: "/shop" },
     image: { type: String, required: true },
+    videoUrl: { type: String, default: "" },
     badgeText: { type: String, default: "" },
     displayOrder: { type: Number, default: 0 },
     isActive: { type: Boolean, default: true },

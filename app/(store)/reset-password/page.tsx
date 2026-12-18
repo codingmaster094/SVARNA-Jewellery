@@ -2,6 +2,7 @@
 
 import React, { Suspense, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import { Eye, EyeOff } from "lucide-react";
 import { useStore } from "@/components/providers/StoreProvider";
 
 function ResetForm() {
@@ -10,6 +11,7 @@ function ResetForm() {
   const token = searchParams.get("token") || "";
   const { notify } = useStore();
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -40,15 +42,29 @@ function ResetForm() {
           Choose New Password
         </h1>
         <form onSubmit={handleSubmit} className="space-y-4">
-          <input
-            type="password"
-            required
-            minLength={6}
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            placeholder="New password (min 6 characters)"
-            className="w-full px-4 py-2.5 rounded-xl border border-accent/40 text-sm"
-          />
+          <div className="relative">
+            <input
+              type={showPassword ? "text" : "password"}
+              required
+              minLength={6}
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="New password (min 6 characters)"
+              className="w-full pl-4 pr-11 py-2.5 rounded-xl border border-accent/40 text-sm"
+            />
+            <button
+              type="button"
+              onClick={() => setShowPassword((v) => !v)}
+              aria-label={showPassword ? "Hide password" : "Show password"}
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-muted hover:text-primary p-1"
+            >
+              {showPassword ? (
+                <EyeOff className="w-4 h-4" />
+              ) : (
+                <Eye className="w-4 h-4" />
+              )}
+            </button>
+          </div>
           <button
             type="submit"
             disabled={loading}

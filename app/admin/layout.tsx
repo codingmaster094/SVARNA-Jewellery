@@ -9,6 +9,7 @@ import {
   Percent,
   Package,
   Image as ImageIcon,
+  Users,
   ArrowLeft,
   ExternalLink,
   ShieldCheck,
@@ -34,6 +35,7 @@ export default async function AdminLayout({
     { href: "/admin/categories", label: "Categories & Collections", icon: FolderTree },
     { href: "/admin/offers", label: "Offers & Coupons", icon: Percent },
     { href: "/admin/banners", label: "Banners & Reels", icon: ImageIcon },
+    { href: "/admin/users", label: "Users & Passwords", icon: Users },
   ];
 
   return (
