@@ -260,9 +260,9 @@ export default function AdminBannersPage() {
               className="w-full px-3 py-2 rounded-xl border border-accent/40 text-sm"
             />
             <input
-              type="url"
+              type="text"
               required
-              placeholder="MP4 Video URL *"
+              placeholder="MP4 Video URL or /videos/... *"
               value={reelForm.videoUrl}
               onChange={(e) =>
                 setReelForm({ ...reelForm, videoUrl: e.target.value })

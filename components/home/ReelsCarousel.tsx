@@ -23,7 +23,7 @@ export default function ReelsCarousel({ reels }: { reels: ReelItem[] }) {
   if (reels.length === 0) return null;
 
   return (
-    <section className="max-w-7xl mx-auto px-4 sm:px-6 space-y-6">
+    <section className="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-[60px] space-y-6">
       <div className="flex items-end justify-between border-b border-accent/25 pb-3">
         <div>
           <p className="text-xs uppercase tracking-[0.2em] text-accent font-semibold flex items-center gap-1.5">

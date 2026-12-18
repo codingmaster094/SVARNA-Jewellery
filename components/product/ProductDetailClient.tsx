@@ -215,7 +215,7 @@ export default function ProductDetailClient({
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 md:py-12 space-y-16 pb-24 md:pb-12">
+    <div className="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-[60px] py-8 md:py-12 space-y-16 pb-24 md:pb-12">
       {/* Top Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14">
         <ProductGallery

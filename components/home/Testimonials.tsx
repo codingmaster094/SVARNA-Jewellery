@@ -23,7 +23,7 @@ export default function TestimonialsAndTrust() {
   return (
     <div className="space-y-16">
       {/* Testimonials */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 space-y-6">
+      <section className="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-[60px] space-y-6">
         <div className="text-center space-y-1">
           <p className="font-script text-3xl text-accent">Love Letters</p>
           <h2 className="font-heading text-3xl sm:text-4xl font-bold text-primary">
@@ -57,7 +57,7 @@ export default function TestimonialsAndTrust() {
       </section>
 
       {/* Trust Badges */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6">
+      <section className="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-[60px]">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           {[
             {

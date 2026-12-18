@@ -305,34 +305,42 @@ async function seed() {
       subtitle: "Heirloom Kundan & Antique Gold-Plated Sets crafted for your forever.",
       ctaText: "Explore Bridal",
       ctaLink: "/collections/bridal",
-      image: `/images/products/${imageFiles[0] || "1g1.jpg"}`,
-      videoUrl: "/videos/hero-bridal.mp4",
+      image: "/images/hero-banner.jpg",
+      videoUrl: "",
       badgeText: "NEW SEASON",
       displayOrder: 1,
     },
     {
-      title: "Festive Glow & Jhumkas",
-      subtitle: "Use WELCOME10 for 10% off + free shipping above ₹999.",
-      ctaText: "Shop Festive",
-      ctaLink: "/collections/festive",
-      image: `/images/products/${imageFiles[1] || imageFiles[0] || "1g1.jpg"}`,
-      badgeText: "LIMITED OFFER",
+      title: "Neena Kyra Gold Necklace",
+      subtitle: "Handcrafted statement gold-plated necklace designed to illuminate every celebration.",
+      ctaText: "Shop Necklace",
+      ctaLink: "/product/neena-kyra-gold-necklace",
+      image: "/images/hero-banner-2.jpg",
+      badgeText: "FEATURED PIECE",
       displayOrder: 2,
     },
   ];
   for (const b of bannerDefaults) {
-    await Banner.findOneAndUpdate({ title: b.title }, { ...b, isActive: true }, { upsert: true });
+    await Banner.findOneAndUpdate({ displayOrder: b.displayOrder }, { ...b, isActive: true }, { upsert: true });
   }
 
   // 8. Seed Sample Reels
   const sampleReels = [
+    {
+      title: "The Royal Bridal Set Showcase",
+      videoUrl: "/videos/hero-bridal.mp4",
+      thumbnailUrl: "/images/products/50-pavan-wedding-gold-set1.jpg",
+      product: seededProductIds[6] || seededProductIds[0],
+      caption: "50 Pavan Wedding Gold Set in motion",
+      displayOrder: 1,
+    },
     {
       title: "Styling Royal Kundan Jhumkas",
       videoUrl: "https://assets.mixkit.co/videos/preview/mixkit-woman-wearing-gold-jewelry-42817-large.mp4",
       thumbnailUrl: `/images/products/${imageFiles[2] || imageFiles[0] || "1g1.jpg"}`,
       product: seededProductIds[2] || seededProductIds[0],
       caption: "Festive styling in 15 seconds",
-      displayOrder: 1,
+      displayOrder: 2,
     },
     {
       title: "Minimal Gold Everyday Layering",
@@ -340,7 +348,7 @@ async function seed() {
       thumbnailUrl: `/images/products/${imageFiles[3] || imageFiles[0] || "1g1.jpg"}`,
       product: seededProductIds[3] || seededProductIds[0],
       caption: "Desk to dinner effortless stack",
-      displayOrder: 2,
+      displayOrder: 3,
     },
   ];
   for (const r of sampleReels) {

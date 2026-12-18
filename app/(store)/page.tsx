@@ -123,7 +123,7 @@ export default async function HomePage() {
 
       {/* Shop by Category */}
       {categories.length > 0 && (
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 space-y-6">
+        <section className="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-[60px] space-y-6">
           <div className="flex items-end justify-between border-b border-accent/25 pb-3">
             <div>
               <p className="text-xs uppercase tracking-[0.2em] text-accent font-semibold">
@@ -168,7 +168,7 @@ export default async function HomePage() {
 
       {/* New Arrivals */}
       {newArrivals.length > 0 && (
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 space-y-6">
+        <section className="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-[60px] space-y-6">
           <div className="flex items-end justify-between border-b border-accent/25 pb-3">
             <div>
               <p className="text-xs uppercase tracking-[0.2em] text-accent font-semibold">
@@ -198,7 +198,7 @@ export default async function HomePage() {
 
       {/* Best Sellers */}
       {bestSellers.length > 0 && (
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 space-y-6">
+        <section className="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-[60px] space-y-6">
           <div className="flex items-end justify-between border-b border-accent/25 pb-3">
             <div>
               <p className="text-xs uppercase tracking-[0.2em] text-accent font-semibold">
@@ -225,7 +225,7 @@ export default async function HomePage() {
 
       {/* Curated Collections */}
       {collections.length > 0 && (
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 space-y-6">
+        <section className="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-[60px] space-y-6">
           <div className="flex items-end justify-between border-b border-accent/25 pb-3">
             <div>
               <p className="text-xs uppercase tracking-[0.2em] text-accent font-semibold">

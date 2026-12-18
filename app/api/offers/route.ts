@@ -1,5 +1,6 @@
 import { connectDB } from "@/lib/db";
 import Offer from "@/models/Offer";
+import "@/models/Product";
 import { handleApiError, ok } from "@/lib/api-response";
 
 export async function GET() {

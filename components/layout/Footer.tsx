@@ -17,7 +17,7 @@ export default function Footer() {
 
   return (
     <footer className="bg-primary text-cream/90 border-t border-accent/40 mt-16 pb-20 md:pb-0">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
+      <div className="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-[60px] py-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
         {/* Brand */}
         <div className="lg:col-span-2 space-y-4">
           <div>
@@ -125,7 +125,7 @@ export default function Footer() {
 
       {/* Bottom Bar */}
       <div className="border-t border-white/10 bg-primary-dark/60">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-cream/70">
+        <div className="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-[60px] py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-cream/70">
           <p>© {new Date().getFullYear()} Svarna Jewellery. All rights reserved.</p>
           <div className="flex items-center gap-3 flex-wrap justify-center">
             <span className="inline-flex items-center gap-1 text-accent">

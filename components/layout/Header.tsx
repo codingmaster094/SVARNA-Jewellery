@@ -136,7 +136,7 @@ export default function Header() {
             : "bg-cream/90 backdrop-blur-sm"
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-18 md:h-24 flex items-center justify-between gap-4">
+        <div className="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-[60px] h-18 md:h-24 flex items-center justify-between gap-4">
           {/* Mobile Menu Button */}
           <button
             type="button"

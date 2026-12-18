@@ -49,7 +49,7 @@ export default function DealCountdown({
   const pad = (n: number) => String(n).padStart(2, "0");
 
   return (
-    <section className="max-w-7xl mx-auto px-4 sm:px-6">
+    <section className="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-[60px]">
       <div className="rounded-3xl bg-gradient-to-r from-blush via-cream to-blush border border-accent/40 p-6 sm:p-10 grid grid-cols-1 md:grid-cols-2 gap-8 items-center luxury-shadow">
         <div className="space-y-4">
           <div className="flex items-center justify-between gap-2 flex-wrap">
