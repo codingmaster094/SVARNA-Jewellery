@@ -43,6 +43,7 @@ export default function Header() {
   const { user, cartCount, setMiniCartOpen, wishlistIds, logout } = useStore();
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
   const [megaMenuOpen, setMegaMenuOpen] = useState(false);
   const [profileMenuOpen, setProfileMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
@@ -149,7 +150,7 @@ export default function Header() {
 
           {/* Logo */}
           <Link href="/" className="flex items-center shrink-0 group">
-            <div className="relative w-40 h-16 md:w-52 md:h-22 overflow-hidden">
+            <div className="relative w-28 h-12 sm:w-40 sm:h-16 md:w-52 md:h-22 overflow-hidden">
               <Image
                 src="/images/svarna-logo.png"
                 alt="Svarna Jewellery"
@@ -244,7 +245,16 @@ export default function Header() {
           </div>
 
           {/* Action Icons */}
-          <div className="flex items-center gap-2 sm:gap-3">
+          <div className="flex items-center gap-1.5 sm:gap-3">
+            <button
+              type="button"
+              onClick={() => setMobileSearchOpen((v) => !v)}
+              aria-label="Toggle search"
+              className="md:hidden p-2 rounded-full hover:bg-blush text-ink hover:text-primary transition"
+            >
+              <Search className="w-5 h-5" />
+            </button>
+
             <Link
               href="/account/wishlist"
               aria-label="Wishlist"
@@ -348,6 +358,29 @@ export default function Header() {
             </div>
           </div>
         </div>
+
+        {/* Mobile Expandable Search Bar */}
+        {mobileSearchOpen && (
+          <div className="md:hidden px-4 pb-3 bg-cream/95 border-t border-accent/15">
+            <form
+              onSubmit={(e) => {
+                handleSearchSubmit(e);
+                setMobileSearchOpen(false);
+              }}
+              className="relative"
+            >
+              <input
+                type="text"
+                autoFocus
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search necklaces, jhumkas, rings..."
+                className="w-full pl-9 pr-4 py-2 text-sm bg-white border border-accent/40 rounded-full focus:outline-none focus:border-primary"
+              />
+              <Search className="w-4 h-4 text-muted absolute left-3 top-1/2 -translate-y-1/2" />
+            </form>
+          </div>
+        )}
 
         <MegaMenu
           open={megaMenuOpen}

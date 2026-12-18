@@ -144,7 +144,7 @@ export default function ShopListingClient({
 
         <div className="flex flex-wrap items-center gap-3">
           {/* Quick Search inline */}
-          <div className="relative">
+          <div className="relative w-full sm:w-auto">
             <input
               type="text"
               value={filters.search || ""}
@@ -152,7 +152,7 @@ export default function ShopListingClient({
                 handleChangeFilter("search", e.target.value || null)
               }
               placeholder="Filter by keyword..."
-              className="pl-8 pr-3 py-2 rounded-full bg-white border border-accent/40 text-sm focus:outline-none focus:border-primary w-44 sm:w-52"
+              className="pl-8 pr-3 py-2 rounded-full bg-white border border-accent/40 text-sm focus:outline-none focus:border-primary w-full sm:w-52"
             />
             <Search className="w-3.5 h-3.5 text-muted absolute left-3 top-1/2 -translate-y-1/2" />
           </div>

@@ -55,7 +55,7 @@ export default function HeroSlider({ banners }: { banners: BannerItem[] }) {
   const current = slides[index % slides.length];
 
   return (
-    <section className="relative w-full overflow-hidden min-h-[460px] md:min-h-[540px] lg:h-[calc(100vh-132px)] lg:min-h-[540px] lg:max-h-[760px] flex items-center bg-[#2E0A16] text-cream">
+    <section className="relative w-full overflow-hidden min-h-[420px] sm:min-h-[500px] lg:h-[calc(100vh-132px)] lg:min-h-[540px] lg:max-h-[760px] flex items-center bg-[#2E0A16] text-cream">
       {/* Full-bleed background banner image */}
       <AnimatePresence mode="wait">
         <motion.div
@@ -72,17 +72,17 @@ export default function HeroSlider({ banners }: { banners: BannerItem[] }) {
             fill
             priority
             sizes="100vw"
-            className="object-cover object-center"
+            className="object-cover object-[72%_center] md:object-center"
           />
         </motion.div>
       </AnimatePresence>
 
       {/* Luxury wine-maroon gradient overlay for crisp text legibility */}
-      <div className="absolute inset-0 bg-gradient-to-r from-[#2E0A16]/85 via-primary/45 to-transparent" />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#2E0A16]/55 via-transparent to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#2E0A16]/90 via-primary/55 to-black/25 md:bg-gradient-to-r md:from-[#2E0A16]/85 md:via-primary/45 md:to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#2E0A16]/60 via-transparent to-transparent" />
 
       {/* Foreground Content */}
-      <div className="relative z-10 max-w-[1600px] mx-auto w-full px-4 sm:px-8 lg:px-[60px] py-16 md:py-24">
+      <div className="relative z-10 max-w-[1600px] mx-auto w-full px-4 sm:px-8 lg:px-[60px] pt-14 pb-20 md:py-24">
         <AnimatePresence mode="wait">
           <motion.div
             key={current._id}

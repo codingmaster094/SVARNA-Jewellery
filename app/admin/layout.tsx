@@ -89,17 +89,17 @@ export default async function AdminLayout({
 
       <div className="flex-1 flex flex-col min-w-0">
         {/* Top Admin Bar */}
-        <header className="bg-white/90 backdrop-blur-md border-b border-accent/25 px-5 sm:px-8 py-3.5 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-2 text-xs text-muted">
-            <ShieldCheck className="w-4 h-4 text-accent" />
-            <span>
+        <header className="bg-white/90 backdrop-blur-md border-b border-accent/25 px-4 sm:px-8 py-3.5 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2 text-xs text-muted min-w-0">
+            <ShieldCheck className="w-4 h-4 text-accent shrink-0" />
+            <span className="truncate">
               Signed in as <strong className="text-primary">{user.name}</strong>{" "}
-              ({user.email})
+              <span className="hidden sm:inline">({user.email})</span>
             </span>
           </div>
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-accent/40 text-xs font-semibold text-primary hover:bg-blush transition"
+            className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-full border border-accent/40 text-xs font-semibold text-primary hover:bg-blush transition whitespace-nowrap shrink-0"
           >
             View Live Store <ExternalLink className="w-3.5 h-3.5" />
           </Link>

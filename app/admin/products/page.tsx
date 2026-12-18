@@ -434,7 +434,7 @@ export default function AdminProductsPage() {
               </button>
             </div>
             {variants.length > 0 && (
-              <div className="grid grid-cols-5 gap-2 text-[11px] font-semibold uppercase tracking-wider text-muted px-1">
+              <div className="hidden sm:grid sm:grid-cols-5 gap-2 text-[11px] font-semibold uppercase tracking-wider text-muted px-1">
                 <span>Size</span>
                 <span>Finish / Color</span>
                 <span>Stock</span>
@@ -443,7 +443,7 @@ export default function AdminProductsPage() {
               </div>
             )}
             {variants.map((v, idx) => (
-              <div key={idx} className="grid grid-cols-5 gap-2 items-center">
+              <div key={idx} className="grid grid-cols-2 sm:grid-cols-5 gap-2 items-center p-2 sm:p-0 rounded-lg bg-white/60 sm:bg-transparent">
                 <input
                   type="text"
                   placeholder="Size"
