@@ -1,36 +1,91 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Svarna — Jewellery That Tells Your Story
 
-## Getting Started
+A complete, production-ready women's jewellery e-commerce platform built as a **single Next.js (App Router) project** with TypeScript, Tailwind CSS, Framer Motion, MongoDB Atlas (Mongoose), JWT httpOnly cookie authentication (`jose` + `bcryptjs`), Cloudinary uploads, and pluggable Razorpay / COD checkout.
 
-First, run the development server:
+---
+
+## 1. Local Setup
+
+### Prerequisites
+- Node.js 20+
+- A MongoDB Atlas cluster (database name: `Svarna-jewellery`)
+
+### Install Dependencies
+```bash
+npm install
+```
+
+### Configure Environment Variables
+Copy `.env.example` to `.env.local` and fill in your `MONGODB_URI` (and optional Cloudinary / Razorpay / Upstash Redis keys):
+
+```env
+MONGODB_URI=mongodb+srv://<user>:<password>@cluster0.xxxxx.mongodb.net/Svarna-jewellery?retryWrites=true&w=majority
+JWT_SECRET=your-long-random-secret-at-least-32-chars
+NEXT_PUBLIC_SITE_URL=http://localhost:3000
+
+# Cloudinary (required for Admin image uploads in production on Vercel)
+CLOUDINARY_CLOUD_NAME=
+CLOUDINARY_API_KEY=
+CLOUDINARY_API_SECRET=
+
+# Razorpay (optional; COD works out of the box)
+RAZORPAY_KEY_ID=
+RAZORPAY_KEY_SECRET=
+
+# Optional Upstash Redis for distributed rate limiting
+UPSTASH_REDIS_REST_URL=
+UPSTASH_REDIS_REST_TOKEN=
+
+# Local images source directory used by scripts/seed.ts
+IMAGES_SOURCE_DIR=C:\Users\UI Designer\Desktop\kalyan-jewellery-images
+```
+
+> **Note:** Ensure your `MONGODB_URI` database name is `Svarna-jewellery` with **no spaces**.
+
+---
+
+## 2. Seed the Database
+
+The seed script copies all jewellery images from `IMAGES_SOURCE_DIR` into `public/images/products/`, creates one product per image, and seeds categories, collections, coupons (`WELCOME10`, `SVARNA500`), offers, banners, reels, and an admin user. It is **idempotent** and safe to re-run.
+
+```bash
+npm run seed
+```
+
+### Default Admin Credentials
+- **Email:** `admin@svarnajewels.in`
+- **Password:** `SvarnaAdmin@2026`
+
+*(Printed in the console when `npm run seed` completes. Change the password after first login in production.)*
+
+---
+
+## 3. Run Locally
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 4. MongoDB Atlas Network Access (Required for Vercel)
 
-## Learn More
+Vercel serverless functions run across dynamic IP addresses. In **MongoDB Atlas → Network Access → IP Access List**, you **must** allow access from Vercel:
+- Add `0.0.0.0/0` (Allow Access from Anywhere), and rely on strong database user credentials + TLS.
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 5. Deploy to Vercel
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Push this repository to GitHub / GitLab / Bitbucket.
+2. Import the repository as a **single Next.js project** in Vercel (no `vercel.json` rewrites required).
+3. In **Vercel Project Settings → Environment Variables**, add:
+   - `MONGODB_URI`
+   - `JWT_SECRET`
+   - `NEXT_PUBLIC_SITE_URL` (your production `https://...` URL)
+   - `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`
+   - `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET` (if using Razorpay)
+   - `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` (optional, for distributed rate limiting)
+4. Deploy! All backend Route Handlers (`app/api/**`), SSR/ISR pages, and `proxy.ts` run natively on Vercel's serverless runtime.

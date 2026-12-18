@@ -1,26 +1,82 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --svarna-primary: #5B1A2E;
+  --svarna-primary-dark: #431120;
+  --svarna-accent: #C9A227;
+  --svarna-accent-light: #DFC05C;
+  --svarna-bg: #FFF9F2;
+  --svarna-secondary-bg: #F8E6E4;
+  --svarna-text: #2B2B2B;
+  --svarna-muted: #6E5D5B;
+  --svarna-sale: #C2185B;
+  --svarna-border: rgba(201, 162, 39, 0.28);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-primary: var(--svarna-primary);
+  --color-primary-dark: var(--svarna-primary-dark);
+  --color-accent: var(--svarna-accent);
+  --color-accent-light: var(--svarna-accent-light);
+  --color-cream: var(--svarna-bg);
+  --color-blush: var(--svarna-secondary-bg);
+  --color-ink: var(--svarna-text);
+  --color-muted: var(--svarna-muted);
+  --color-sale: var(--svarna-sale);
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-poppins), system-ui, sans-serif;
+  --font-script: var(--font-great-vibes), cursive;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--svarna-bg);
+  color: var(--svarna-text);
+  font-family: var(--font-poppins), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, .font-heading {
+  font-family: var(--font-cormorant), Georgia, serif;
+}
+
+.font-script {
+  font-family: var(--font-great-vibes), cursive;
+}
+
+.gold-border {
+  border: 1px solid rgba(201, 162, 39, 0.35);
+}
+
+.luxury-shadow {
+  box-shadow: 0 10px 30px -10px rgba(91, 26, 46, 0.08), 0 4px 12px -4px rgba(201, 162, 39, 0.12);
+}
+
+.luxury-card {
+  background-color: #ffffff;
+  border: 1px solid rgba(201, 162, 39, 0.25);
+  border-radius: 16px;
+  box-shadow: 0 8px 24px -10px rgba(91, 26, 46, 0.07);
+}
+
+/* Custom thin scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FFF9F2;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(201, 162, 39, 0.45);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #C9A227;
 }
