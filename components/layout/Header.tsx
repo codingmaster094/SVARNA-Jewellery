@@ -222,6 +222,7 @@ export default function Header() {
 
           <Link
             href="/account/wishlist"
+            prefetch={false}
             aria-label="Wishlist"
             className="relative p-1.5 rounded-full hover:bg-tile text-[#1a1a1a] transition"
           >
@@ -282,6 +283,7 @@ export default function Header() {
                 </div>
                 <Link
                   href="/account"
+                  prefetch={false}
                   onClick={() => setProfileMenuOpen(false)}
                   className="flex items-center gap-2 px-4 py-2 text-sm hover:bg-cream-band"
                 >
@@ -289,6 +291,7 @@ export default function Header() {
                 </Link>
                 <Link
                   href="/account/orders"
+                  prefetch={false}
                   onClick={() => setProfileMenuOpen(false)}
                   className="flex items-center gap-2 px-4 py-2 text-sm hover:bg-cream-band"
                 >
@@ -296,6 +299,7 @@ export default function Header() {
                 </Link>
                 <Link
                   href="/account/wishlist"
+                  prefetch={false}
                   onClick={() => setProfileMenuOpen(false)}
                   className="flex items-center gap-2 px-4 py-2 text-sm hover:bg-cream-band"
                 >
@@ -304,6 +308,7 @@ export default function Header() {
                 {user.role === "admin" && (
                   <Link
                     href="/admin"
+                    prefetch={false}
                     onClick={() => setProfileMenuOpen(false)}
                     className="flex items-center gap-2 px-4 py-2 text-sm font-semibold text-[#1a1a1a] hover:bg-blush/50"
                   >
@@ -492,6 +497,7 @@ export default function Header() {
               </Link>
               <Link
                 href="/account/orders"
+                prefetch={false}
                 onClick={() => setMobileMenuOpen(false)}
                 className="block text-white/90"
               >
@@ -500,6 +506,7 @@ export default function Header() {
               {user?.role === "admin" && (
                 <Link
                   href="/admin"
+                  prefetch={false}
                   onClick={() => setMobileMenuOpen(false)}
                   className="block text-accent font-semibold"
                 >

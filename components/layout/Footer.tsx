@@ -110,9 +110,9 @@ export default function Footer() {
             Customer Service
           </h4>
           <ul className="space-y-2.5 text-xs text-white/70">
-            <li><Link href="/account" className="hover:text-white transition">My Account</Link></li>
-            <li><Link href="/account/orders" className="hover:text-white transition">7 Days Return &amp; Exchange</Link></li>
-            <li><Link href="/account/wishlist" className="hover:text-white transition">My Wishlist</Link></li>
+            <li><Link href="/account" prefetch={false} className="hover:text-white transition">My Account</Link></li>
+            <li><Link href="/account/orders" prefetch={false} className="hover:text-white transition">7 Days Return &amp; Exchange</Link></li>
+            <li><Link href="/account/wishlist" prefetch={false} className="hover:text-white transition">My Wishlist</Link></li>
             <li><Link href="/cart" className="hover:text-white transition">Shopping Bag</Link></li>
             <li><Link href="/track-order" className="hover:text-white transition">Shipping &amp; Delivery</Link></li>
           </ul>

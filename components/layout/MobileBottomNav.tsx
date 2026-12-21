@@ -26,6 +26,7 @@ export default function MobileBottomNav() {
           <Link
             key={item.href}
             href={item.href}
+            prefetch={item.href.startsWith("/account") ? false : undefined}
             className={`flex flex-col items-center gap-0.5 px-3 py-1 rounded-lg text-[11px] font-medium ${
               active ? "text-primary" : "text-muted"
             }`}

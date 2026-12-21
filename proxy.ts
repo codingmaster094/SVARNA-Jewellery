@@ -10,7 +10,10 @@ export async function proxy(request: NextRequest) {
   if (!payload) {
     const loginUrl = new URL("/login", request.url);
     loginUrl.searchParams.set("redirect", pathname);
-    return NextResponse.redirect(loginUrl);
+    const res = NextResponse.redirect(loginUrl);
+    res.headers.set("Cache-Control", "no-store, no-cache, must-revalidate");
+    res.headers.set("Vary", "Cookie");
+    return res;
   }
 
   if (pathname.startsWith("/admin") && payload.role !== "admin") {
