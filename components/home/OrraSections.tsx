@@ -407,23 +407,36 @@ const FILTER_TABS = [
 
 export function MostLovedTabbedCarousel({
   products,
+  categories = [],
 }: {
   products: ProductDTO[];
+  categories?: CategoryTile[];
 }) {
   const [activeTab, setActiveTab] = useState("all");
   const trackRef = useRef<HTMLDivElement>(null);
 
   if (products.length === 0) return null;
 
-  const filtered =
+  const tabs =
+    categories.length > 0
+      ? [
+          { label: "All", slug: "all" },
+          ...categories.map((c) => ({ label: c.name, slug: c.slug })),
+        ]
+      : FILTER_TABS;
+
+  const visibleProducts =
     activeTab === "all"
       ? products
       : products.filter((p) => p.categorySlug === activeTab);
 
-  const visibleProducts = filtered.length > 0 ? filtered : products;
-
   const scrollBy = (dir: number) => {
     trackRef.current?.scrollBy({ left: dir * 320, behavior: "smooth" });
+  };
+
+  const handleTabClick = (slug: string) => {
+    setActiveTab(slug);
+    trackRef.current?.scrollTo({ left: 0, behavior: "smooth" });
   };
 
   return (
@@ -440,13 +453,13 @@ export function MostLovedTabbedCarousel({
 
         {/* ORRA-style Pill Filter Tabs */}
         <div className="flex items-center justify-start sm:justify-center gap-2.5 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          {FILTER_TABS.map((tab) => {
+          {tabs.map((tab) => {
             const isActive = activeTab === tab.slug;
             return (
               <button
                 key={tab.slug}
                 type="button"
-                onClick={() => setActiveTab(tab.slug)}
+                onClick={() => handleTabClick(tab.slug)}
                 className={`px-5 py-2 rounded-full text-xs font-medium whitespace-nowrap transition ${
                   isActive
                     ? "bg-black text-white"
@@ -459,22 +472,28 @@ export function MostLovedTabbedCarousel({
           })}
         </div>
 
-        <div className="relative">
-          <CarouselArrows onPrev={() => scrollBy(-1)} onNext={() => scrollBy(1)} />
-          <div
-            ref={trackRef}
-            className="flex gap-4 sm:gap-5 overflow-x-auto scroll-smooth pb-2 snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-          >
-            {visibleProducts.map((p) => (
-              <div
-                key={p._id}
-                className="w-[46%] sm:w-[31%] lg:w-[23.5%] shrink-0 snap-start"
-              >
-                <ProductCard product={p} />
-              </div>
-            ))}
+        {visibleProducts.length === 0 ? (
+          <div className="py-10 text-center text-sm text-muted">
+            No products found in this category yet.
           </div>
-        </div>
+        ) : (
+          <div className="relative">
+            <CarouselArrows onPrev={() => scrollBy(-1)} onNext={() => scrollBy(1)} />
+            <div
+              ref={trackRef}
+              className="flex gap-4 sm:gap-5 overflow-x-auto scroll-smooth pb-2 snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            >
+              {visibleProducts.map((p) => (
+                <div
+                  key={p._id}
+                  className="w-[46%] sm:w-[31%] lg:w-[23.5%] shrink-0 snap-start"
+                >
+                  <ProductCard product={p} />
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );

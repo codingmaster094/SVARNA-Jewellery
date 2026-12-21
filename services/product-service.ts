@@ -91,7 +91,7 @@ export async function queryProducts(filters: ProductFilterInput) {
   }
 
   const page = Math.max(1, filters.page || 1);
-  const limit = Math.min(48, Math.max(1, filters.limit || 12));
+  const limit = Math.min(200, Math.max(1, filters.limit || 12));
   const skip = (page - 1) * limit;
 
   const [rawProducts, activeOffers] = await Promise.all([

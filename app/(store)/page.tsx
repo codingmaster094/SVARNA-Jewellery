@@ -39,6 +39,7 @@ export default async function HomePage() {
   }> = [];
   let newArrivals: ProductDTO[] = [];
   let bestSellers: ProductDTO[] = [];
+  let mostLovedCatalog: ProductDTO[] = [];
   let reels: ReelItem[] = [];
   let dealsData: DealProps[] = [];
 
@@ -52,6 +53,7 @@ export default async function HomePage() {
       colDocs,
       newRes,
       bestRes,
+      catalogRes,
       dealDocs,
       reelDocs,
     ] = await Promise.all([
@@ -60,6 +62,7 @@ export default async function HomePage() {
       Collection.find({ isActive: true }).sort({ displayOrder: 1 }).limit(5).lean(),
       queryProducts({ sort: "newest", limit: 8 }),
       getBestSellers(8),
+      queryProducts({ sort: "popularity", limit: 150 }),
       Offer.find({
         isActive: true,
         isDealOfTheDay: true,
@@ -81,6 +84,7 @@ export default async function HomePage() {
     collections = colDocs.map((c) => ({ ...c, _id: c._id.toString() }));
     newArrivals = newRes.products as unknown as ProductDTO[];
     bestSellers = bestRes as unknown as ProductDTO[];
+    mostLovedCatalog = catalogRes.products as unknown as ProductDTO[];
     reels = reelDocs.map((r) => ({
       _id: r._id.toString(),
       title: r.title,
@@ -127,12 +131,15 @@ export default async function HomePage() {
 
   const topTwoCategories = categories.slice(0, 2);
   const nextFourCategories = categories.slice(2, 6);
-  const allProductsCombined = [
-    ...bestSellers,
-    ...newArrivals.filter(
-      (n) => !bestSellers.some((b) => b._id === n._id)
-    ),
-  ];
+  const allProductsCombined =
+    mostLovedCatalog.length > 0
+      ? mostLovedCatalog
+      : [
+          ...bestSellers,
+          ...newArrivals.filter(
+            (n) => !bestSellers.some((b) => b._id === n._id)
+          ),
+        ];
 
   return (
     <div id="top" className="bg-white">
@@ -260,7 +267,10 @@ export default async function HomePage() {
       <CollectionsPeekCarousel collections={collections} />
 
       {/* 6. Our Most Loved Designs (Interactive Pill Tabs + Carousel on Cream Band) */}
-      <MostLovedTabbedCarousel products={allProductsCombined} />
+      <MostLovedTabbedCarousel
+        products={allProductsCombined}
+        categories={categories}
+      />
 
       {/* 7. Deal of the Day */}
       <DealCountdown deals={dealsData} />
