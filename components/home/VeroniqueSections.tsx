@@ -42,7 +42,7 @@ export function ParallaxIntroSection() {
 
         {/* Center Editorial Copy */}
         <div className="lg:col-span-4 space-y-4 text-center lg:text-left">
-          <p className="text-[11px] uppercase tracking-[0.22em] text-accent font-semibold">
+          <p className="text-[11px] uppercase tracking-[0.22em] text-[#8a6523] font-semibold">
             Bespoke Craftsmanship
           </p>
           <h2 className="font-heading text-3xl sm:text-4xl font-bold text-[#1a1a1a] leading-tight">
@@ -184,7 +184,7 @@ function ChapterBlock({
         } lg:-mt-[50vh] bg-white min-h-[540px] lg:min-h-[95vh] p-6 sm:p-10 lg:p-14 flex flex-col justify-center gap-8 shadow-2xl`}
       >
         <div className="space-y-3">
-          <p className="text-[11px] uppercase tracking-[0.22em] text-accent font-semibold">
+          <p className="text-[11px] uppercase tracking-[0.22em] text-[#8a6523] font-semibold">
             {chapter.eyebrow}
           </p>
           <h3 className="font-heading text-3xl sm:text-4xl font-bold text-[#1a1a1a]">
@@ -243,17 +243,21 @@ function ChapterBlock({
 
         {/* Dots + Explore Chapter */}
         <div className="flex items-center justify-between pt-2 border-t border-[#f0ece4]">
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1">
             {chapter.products.map((p, idx) => (
               <button
                 key={p.slug}
                 type="button"
                 aria-label={`Select ${p.name}`}
                 onClick={() => setSelectedIdx(idx)}
-                className={`h-2 rounded-full transition-all ${
-                  idx === selectedIdx ? "w-6 bg-accent" : "w-2 bg-[#d8d0c4]"
-                }`}
-              />
+                className="p-2 flex items-center justify-center"
+              >
+                <span
+                  className={`block h-2 rounded-full transition-all ${
+                    idx === selectedIdx ? "w-6 bg-accent" : "w-2 bg-[#d8d0c4]"
+                  }`}
+                />
+              </button>
             ))}
           </div>
           <Link

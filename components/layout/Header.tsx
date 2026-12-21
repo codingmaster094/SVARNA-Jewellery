@@ -345,7 +345,7 @@ export default function Header() {
           <button
             type="submit"
             aria-label="Search"
-            className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#555555]"
+            className="absolute right-1.5 top-1/2 -translate-y-1/2 p-2 text-[#555555]"
           >
             <Search className="w-4 h-4" />
           </button>

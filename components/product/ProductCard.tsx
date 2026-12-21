@@ -100,7 +100,7 @@ export default function ProductCard({ product }: { product: ProductDTO }) {
             {formatPrice(product.effectivePrice)}
           </span>
           {product.mrp > product.effectivePrice && (
-            <span className="text-xs text-[#888888] line-through">
+            <span className="text-xs text-[#595959] line-through">
               {formatPrice(product.mrp)}
             </span>
           )}

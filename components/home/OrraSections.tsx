@@ -449,6 +449,7 @@ export function CollectionsPeekCarousel({
                 ) : (
                   <button
                     type="button"
+                    tabIndex={absOffset >= 3 ? -1 : 0}
                     onClick={() => setActiveIdx(idx)}
                     aria-label={`View ${slide.name}`}
                     className="block relative w-full h-full cursor-pointer"
@@ -481,19 +482,23 @@ export function CollectionsPeekCarousel({
               <ChevronLeft className="w-4 h-4" />
             </button>
 
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1">
               {slides.map((c, idx) => (
                 <button
                   key={c._id}
                   type="button"
                   aria-label={`View ${c.name}`}
                   onClick={() => setActiveIdx(idx)}
-                  className={`h-2 rounded-full transition-all ${
-                    idx === activeIdx % total
-                      ? "w-6 bg-accent"
-                      : "w-2 bg-[#d8d0c4]"
-                  }`}
-                />
+                  className="p-2 flex items-center justify-center"
+                >
+                  <span
+                    className={`block h-2 rounded-full transition-all ${
+                      idx === activeIdx % total
+                        ? "w-6 bg-accent"
+                        : "w-2 bg-[#d8d0c4]"
+                    }`}
+                  />
+                </button>
               ))}
             </div>
 

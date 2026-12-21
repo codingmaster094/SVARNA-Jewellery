@@ -121,7 +121,7 @@ export default function ReelsCarousel({ reels }: { reels: ReelItem[] }) {
       <div className="lg:sticky lg:top-0 lg:h-screen flex flex-col justify-center max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-[60px] py-10 space-y-6 overflow-hidden">
         <div className="flex items-end justify-between border-b border-accent/25 pb-3">
           <div>
-            <p className="text-xs uppercase tracking-[0.2em] text-accent font-semibold flex items-center gap-1.5">
+            <p className="text-xs uppercase tracking-[0.2em] text-[#8a6523] font-semibold flex items-center gap-1.5">
               <Film className="w-3.5 h-3.5" /> Style in Motion
             </p>
             <h2 className="font-heading text-3xl sm:text-4xl font-bold text-primary">
