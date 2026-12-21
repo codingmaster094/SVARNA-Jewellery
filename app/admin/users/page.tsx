@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useState } from "react";
-import { KeyRound, Search, Eye, EyeOff, Shield, X } from "lucide-react";
+import { KeyRound, Search, Eye, EyeOff, Shield, X, UserPlus } from "lucide-react";
 
 interface AdminUserRow {
   _id: string;
@@ -27,6 +27,15 @@ export default function AdminUsersPage() {
   const [modalUser, setModalUser] = useState<AdminUserRow | null>(null);
   const [targetPassword, setTargetPassword] = useState("");
   const [showTargetPass, setShowTargetPass] = useState(false);
+
+  // Create new user form
+  const [newUserName, setNewUserName] = useState("");
+  const [newUserEmail, setNewUserEmail] = useState("");
+  const [newUserPhone, setNewUserPhone] = useState("");
+  const [newUserPassword, setNewUserPassword] = useState("");
+  const [newUserRole, setNewUserRole] = useState<"user" | "admin">("user");
+  const [showNewUserPass, setShowNewUserPass] = useState(false);
+  const [creatingUser, setCreatingUser] = useState(false);
 
   const loadUsers = useCallback(async () => {
     const res = await fetch("/api/admin/users");
@@ -75,6 +84,39 @@ export default function AdminUsersPage() {
       setMsg("Your Admin password has been updated!");
     } else {
       setMsg(json.error || "Could not update password");
+    }
+  };
+
+  const handleCreateUser = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setMsg(null);
+    setCreatingUser(true);
+    try {
+      const res = await fetch("/api/admin/users", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: newUserName,
+          email: newUserEmail,
+          phone: newUserPhone,
+          password: newUserPassword,
+          role: newUserRole,
+        }),
+      });
+      const json = await res.json();
+      if (res.ok) {
+        setMsg(`Created user ${newUserEmail} (${newUserRole})`);
+        setNewUserName("");
+        setNewUserEmail("");
+        setNewUserPhone("");
+        setNewUserPassword("");
+        setNewUserRole("user");
+        loadUsers();
+      } else {
+        setMsg(json.error || "Could not create user");
+      }
+    } finally {
+      setCreatingUser(false);
     }
   };
 
@@ -161,6 +203,79 @@ export default function AdminUsersPage() {
         >
           Update Admin Password
         </button>
+      </form>
+
+      {/* Create New User */}
+      <form
+        onSubmit={handleCreateUser}
+        className="bg-white rounded-2xl p-6 border border-accent/30 space-y-4"
+      >
+        <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted">
+          <UserPlus className="w-4 h-4 text-accent" />
+          <span>Create New User Account</span>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          <input
+            type="text"
+            required
+            minLength={2}
+            value={newUserName}
+            onChange={(e) => setNewUserName(e.target.value)}
+            placeholder="Full Name *"
+            className="px-3.5 py-2.5 rounded-xl border border-accent/40 text-sm"
+          />
+          <input
+            type="email"
+            required
+            value={newUserEmail}
+            onChange={(e) => setNewUserEmail(e.target.value)}
+            placeholder="Email Address *"
+            className="px-3.5 py-2.5 rounded-xl border border-accent/40 text-sm"
+          />
+          <input
+            type="tel"
+            value={newUserPhone}
+            onChange={(e) => setNewUserPhone(e.target.value)}
+            placeholder="Phone (optional)"
+            className="px-3.5 py-2.5 rounded-xl border border-accent/40 text-sm"
+          />
+          <div className="relative">
+            <input
+              type={showNewUserPass ? "text" : "password"}
+              required
+              minLength={6}
+              value={newUserPassword}
+              onChange={(e) => setNewUserPassword(e.target.value)}
+              placeholder="Password (min 6) *"
+              className="w-full pl-3.5 pr-9 py-2.5 rounded-xl border border-accent/40 text-sm"
+            />
+            <button
+              type="button"
+              onClick={() => setShowNewUserPass((v) => !v)}
+              aria-label={showNewUserPass ? "Hide password" : "Show password"}
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted hover:text-primary"
+            >
+              {showNewUserPass ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+            </button>
+          </div>
+          <div className="flex gap-2">
+            <select
+              value={newUserRole}
+              onChange={(e) => setNewUserRole(e.target.value as "user" | "admin")}
+              className="px-3 py-2.5 rounded-xl border border-accent/40 text-sm bg-white"
+            >
+              <option value="user">User</option>
+              <option value="admin">Admin</option>
+            </select>
+            <button
+              type="submit"
+              disabled={creatingUser}
+              className="flex-1 px-4 py-2.5 rounded-xl bg-primary text-cream text-xs font-semibold hover:bg-primary-dark disabled:opacity-60 transition whitespace-nowrap"
+            >
+              {creatingUser ? "Creating..." : "Create User"}
+            </button>
+          </div>
+        </div>
       </form>
 
       {/* Search */}

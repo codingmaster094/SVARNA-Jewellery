@@ -1,5 +1,27 @@
 import { z } from "zod";
 
+const normalizeOptionalPhone = (val: unknown) => {
+  if (typeof val !== "string") return "";
+  const trimmed = val.trim();
+  if (!trimmed) return "";
+  let digits = trimmed.replace(/\D/g, "");
+  if (digits.length === 12 && digits.startsWith("91")) {
+    digits = digits.slice(2);
+  } else if (digits.length === 11 && digits.startsWith("0")) {
+    digits = digits.slice(1);
+  }
+  return digits;
+};
+
+const optionalPhoneField = z.preprocess(
+  normalizeOptionalPhone,
+  z
+    .string()
+    .regex(/^[0-9]{10}$/, "Phone must be a valid 10-digit number")
+    .optional()
+    .or(z.literal(""))
+);
+
 export const registerSchema = z.object({
   name: z.string().trim().min(2, "Name must be at least 2 characters").max(60),
   email: z.string().trim().email("Please enter a valid email address").toLowerCase(),
@@ -7,12 +29,7 @@ export const registerSchema = z.object({
     .string()
     .min(6, "Password must be at least 6 characters")
     .max(100),
-  phone: z
-    .string()
-    .trim()
-    .regex(/^[0-9]{10}$/, "Phone must be a valid 10-digit number")
-    .optional()
-    .or(z.literal("")),
+  phone: optionalPhoneField,
 });
 
 export const loginSchema = z.object({
@@ -46,10 +63,5 @@ export const addressSchema = z.object({
 
 export const profileUpdateSchema = z.object({
   name: z.string().trim().min(2).max(60).optional(),
-  phone: z
-    .string()
-    .trim()
-    .regex(/^[0-9]{10}$/, "Phone must be 10 digits")
-    .optional()
-    .or(z.literal("")),
+  phone: optionalPhoneField,
 });

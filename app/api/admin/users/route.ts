@@ -2,8 +2,13 @@ import { z } from "zod";
 import { connectDB } from "@/lib/db";
 import User from "@/models/User";
 import Order from "@/models/Order";
-import { badRequest, handleApiError, notFound, ok } from "@/lib/api-response";
+import { badRequest, created, handleApiError, notFound, ok } from "@/lib/api-response";
 import { hashPassword, requireAdmin } from "@/lib/auth";
+import { registerSchema } from "@/lib/validators/auth";
+
+const createAdminUserSchema = registerSchema.extend({
+  role: z.enum(["user", "admin"]).optional().default("user"),
+});
 
 const updateUserSchema = z.object({
   userId: z.string().min(1),
@@ -47,6 +52,44 @@ export async function GET() {
         createdAt: u.createdAt,
       })),
     });
+  } catch (err) {
+    return handleApiError(err);
+  }
+}
+
+export async function POST(request: Request) {
+  try {
+    await requireAdmin();
+    const body = await request.json();
+    const parsed = createAdminUserSchema.parse(body);
+
+    await connectDB();
+    const existing = await User.findOne({ email: parsed.email });
+    if (existing) {
+      return badRequest("An account with this email already exists.");
+    }
+
+    const passwordHash = await hashPassword(parsed.password);
+    const user = await User.create({
+      name: parsed.name,
+      email: parsed.email,
+      passwordHash,
+      phone: parsed.phone || "",
+      role: parsed.role,
+    });
+
+    return created(
+      {
+        user: {
+          _id: user._id.toString(),
+          name: user.name,
+          email: user.email,
+          phone: user.phone || "",
+          role: user.role,
+        },
+      },
+      "User created successfully"
+    );
   } catch (err) {
     return handleApiError(err);
   }
