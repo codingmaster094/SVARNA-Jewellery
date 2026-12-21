@@ -31,6 +31,18 @@ export async function GET(request: NextRequest) {
         state: order.shippingAddress.state,
         itemsCount: order.items.reduce((s, i) => s + i.quantity, 0),
         totalAmount: order.totalAmount,
+        paymentMethod: order.payment?.method?.toUpperCase(),
+        items: order.items.map((i) => ({
+          name: i.name,
+          slug: i.slug,
+          image: i.image,
+          price: i.unitPrice,
+          quantity: i.quantity,
+          selectedSize: i.selectedSize,
+          selectedColor: i.selectedColor,
+          customizationFee: i.customizationFee || 0,
+          customization: i.customization,
+        })),
       },
     });
   } catch (err) {

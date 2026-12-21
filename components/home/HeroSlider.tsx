@@ -57,7 +57,7 @@ export default function HeroSlider({ banners }: { banners: BannerItem[] }) {
   }, [slides.length, index, intervalMs]);
 
   return (
-    <section className="relative w-full overflow-hidden min-h-[420px] sm:min-h-[500px] lg:h-[calc(100vh-132px)] lg:min-h-[540px] lg:max-h-[760px] flex items-center bg-[#2E0A16] text-cream">
+    <section className="relative w-full overflow-hidden min-h-[380px] sm:min-h-[450px] lg:h-[510px] xl:h-[560px] flex items-center bg-[#1c1614] text-white">
       {/* Full-bleed background banner image */}
       <AnimatePresence mode="wait">
         <motion.div
@@ -79,12 +79,11 @@ export default function HeroSlider({ banners }: { banners: BannerItem[] }) {
         </motion.div>
       </AnimatePresence>
 
-      {/* Luxury wine-maroon gradient overlay for crisp text legibility */}
-      <div className="absolute inset-0 bg-gradient-to-t from-[#2E0A16]/90 via-primary/55 to-black/25 md:bg-gradient-to-r md:from-[#2E0A16]/85 md:via-primary/45 md:to-transparent" />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#2E0A16]/60 via-transparent to-transparent" />
+      {/* Editorial gradient overlay for crisp text legibility */}
+      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent md:bg-gradient-to-r md:from-black/75 md:via-black/35 md:to-transparent" />
 
       {/* Foreground Content */}
-      <div className="relative z-10 max-w-[1600px] mx-auto w-full px-4 sm:px-8 lg:px-[60px] pt-14 pb-20 md:py-24">
+      <div className="relative z-10 max-w-[1440px] mx-auto w-full px-4 sm:px-16 lg:px-20 pt-12 pb-16 md:py-20">
         <AnimatePresence mode="wait">
           <motion.div
             key={current._id}
@@ -92,35 +91,35 @@ export default function HeroSlider({ banners }: { banners: BannerItem[] }) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.35 }}
-            className="max-w-xl space-y-5"
+            className="max-w-lg space-y-4"
           >
             {current.badgeText && (
-              <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-accent/25 backdrop-blur-sm border border-accent/60 text-accent text-xs font-semibold tracking-widest uppercase">
-                <Sparkles className="w-3.5 h-3.5" />
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[4px] bg-white/15 backdrop-blur-sm border border-white/30 text-blush text-[11px] font-semibold tracking-widest uppercase">
+                <Sparkles className="w-3 h-3 text-accent" />
                 {current.badgeText}
               </span>
             )}
 
-            <h1 className="font-heading text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight text-white drop-shadow-md">
+            <h1 className="font-heading text-3xl sm:text-5xl lg:text-[52px] font-bold leading-tight text-white drop-shadow-md">
               {current.title}
             </h1>
 
             {current.subtitle && (
-              <p className="text-sm sm:text-base text-cream/90 leading-relaxed drop-shadow-sm">
+              <p className="text-xs sm:text-sm md:text-base text-white/90 leading-relaxed drop-shadow-sm">
                 {current.subtitle}
               </p>
             )}
 
-            <div className="flex flex-wrap items-center gap-4 pt-2">
+            <div className="flex flex-wrap items-center gap-3 pt-2">
               <Link
                 href={current.ctaLink || "/shop"}
-                className="px-7 py-3.5 rounded-full bg-accent text-primary font-bold text-sm hover:bg-accent-light transition shadow-lg"
+                className="px-7 py-3 rounded-[4px] bg-white text-[#1a1a1a] font-semibold text-xs uppercase tracking-[0.12em] hover:bg-blush transition shadow-md"
               >
-                {current.ctaText || "Shop Now"}
+                {current.ctaText || "Explore Now"}
               </Link>
               <Link
                 href="/shop"
-                className="px-7 py-3.5 rounded-full bg-white/10 backdrop-blur-sm border border-cream/50 text-cream font-medium text-sm hover:bg-white/20 transition"
+                className="px-6 py-3 rounded-[4px] bg-black/35 backdrop-blur-sm border border-white/55 text-white font-medium text-xs uppercase tracking-[0.12em] hover:bg-white/15 transition"
               >
                 View All Designs
               </Link>
@@ -129,10 +128,29 @@ export default function HeroSlider({ banners }: { banners: BannerItem[] }) {
         </AnimatePresence>
       </div>
 
-      {/* Slider Controls */}
+      {/* ORRA-style Circular Edge Arrows & Centered Dots */}
       {slides.length > 1 && (
-        <div className="absolute bottom-5 inset-x-0 z-20 max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-[60px] flex items-center justify-between">
-          <div className="flex gap-2">
+        <>
+          <button
+            type="button"
+            aria-label="Previous slide"
+            onClick={() =>
+              setIndex((prev) => (prev - 1 + slides.length) % slides.length)
+            }
+            className="hidden sm:flex absolute left-4 lg:left-6 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-white/95 text-[#1a1a1a] shadow-md items-center justify-center hover:bg-white transition"
+          >
+            <ChevronLeft className="w-4 h-4" />
+          </button>
+          <button
+            type="button"
+            aria-label="Next slide"
+            onClick={() => setIndex((prev) => (prev + 1) % slides.length)}
+            className="hidden sm:flex absolute right-4 lg:right-6 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-white/95 text-[#1a1a1a] shadow-md items-center justify-center hover:bg-white transition"
+          >
+            <ChevronRight className="w-4 h-4" />
+          </button>
+
+          <div className="absolute bottom-4 inset-x-0 z-20 flex items-center justify-center gap-2">
             {slides.map((s, i) => (
               <button
                 key={s._id}
@@ -140,32 +158,12 @@ export default function HeroSlider({ banners }: { banners: BannerItem[] }) {
                 aria-label={`Slide ${i + 1}`}
                 onClick={() => setIndex(i)}
                 className={`h-2 rounded-full transition-all ${
-                  i === index % slides.length ? "w-8 bg-accent" : "w-2 bg-white/40"
+                  i === index % slides.length ? "w-6 bg-white" : "w-2 bg-white/45"
                 }`}
               />
             ))}
           </div>
-          <div className="flex gap-2">
-            <button
-              type="button"
-              aria-label="Previous slide"
-              onClick={() =>
-                setIndex((prev) => (prev - 1 + slides.length) % slides.length)
-              }
-              className="p-2 rounded-full bg-black/25 backdrop-blur-sm border border-white/25 hover:bg-black/45 transition"
-            >
-              <ChevronLeft className="w-4 h-4" />
-            </button>
-            <button
-              type="button"
-              aria-label="Next slide"
-              onClick={() => setIndex((prev) => (prev + 1) % slides.length)}
-              className="p-2 rounded-full bg-black/25 backdrop-blur-sm border border-white/25 hover:bg-black/45 transition"
-            >
-              <ChevronRight className="w-4 h-4" />
-            </button>
-          </div>
-        </div>
+        </>
       )}
     </section>
   );

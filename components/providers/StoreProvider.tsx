@@ -10,6 +10,7 @@ import React, {
 } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { CartCustomization, CartItemDTO, UserDTO } from "@/types/store";
+import { isSameCustomization } from "@/lib/utils";
 
 interface ToastMessage {
   id: number;
@@ -234,10 +235,9 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
           (i) =>
             !i.savedForLater &&
             i.productId === input.productId &&
-            i.selectedSize === input.selectedSize &&
-            i.selectedColor === input.selectedColor &&
-            JSON.stringify(i.customization || {}) ===
-              JSON.stringify(input.customization || {})
+            (i.selectedSize || "") === (input.selectedSize || "") &&
+            (i.selectedColor || "") === (input.selectedColor || "") &&
+            isSameCustomization(i.customization, input.customization)
         );
         if (idx >= 0) {
           current[idx].quantity = Math.min(

@@ -9,6 +9,7 @@ import {
   updateCartItemSchema,
 } from "@/lib/validators/cart";
 import { hydrateCartItems } from "@/services/pricing-service";
+import { isSameCustomization } from "@/lib/utils";
 
 async function getHydratedUserCart(userId: string) {
   await connectDB();
@@ -66,8 +67,7 @@ export async function POST(request: Request) {
         i.product.toString() === parsed.productId &&
         (i.selectedSize || "") === (parsed.selectedSize || "") &&
         (i.selectedColor || "") === (parsed.selectedColor || "") &&
-        JSON.stringify(i.customization || {}) ===
-          JSON.stringify(parsed.customization || {})
+        isSameCustomization(i.customization, parsed.customization)
     );
 
     if (existing) {

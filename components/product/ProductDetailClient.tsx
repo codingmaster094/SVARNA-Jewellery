@@ -126,12 +126,14 @@ export default function ProductDetailClient({
       .catch(() => {});
   }, [product._id]);
 
+  const isRingCategory = product.categorySlug === "rings";
+
   const engravingFee =
-    engravingText.trim() && product.customization?.allowEngraving
+    isRingCategory && engravingText.trim() && product.customization?.allowEngraving
       ? product.customization.engravingFee || 199
       : 0;
   const giftWrapFee =
-    giftWrap && product.customization?.allowGiftWrap
+    isRingCategory && giftWrap && product.customization?.allowGiftWrap
       ? product.customization.giftWrapFee || 99
       : 0;
   const customizationFee = engravingFee + giftWrapFee;
@@ -222,6 +224,8 @@ export default function ProductDetailClient({
           images={product.images}
           name={product.name}
           videoUrl={product.videoUrl}
+          engravingText={isRingCategory ? engravingText : ""}
+          engravingColor={selectedColor}
         />
 
         <div className="space-y-6">
@@ -364,82 +368,82 @@ export default function ProductDetailClient({
             </div>
           </div>
 
-          {/* Jewellery Customization */}
-          <div className="p-4 rounded-2xl bg-blush/55 border border-accent/30 space-y-4">
-            <div className="flex items-center gap-2 text-primary font-semibold text-sm">
-              <Sparkles className="w-4 h-4 text-accent" />
-              <span>Personalize Your Jewellery</span>
-            </div>
+          {/* Jewellery Customization — Rings Category Only */}
+          {isRingCategory && (
+            <div className="p-4 rounded-2xl bg-blush/55 border border-accent/30 space-y-4">
+              <div className="flex items-center gap-2 text-primary font-semibold text-sm">
+                <Sparkles className="w-4 h-4 text-accent" />
+                <span>Personalize Your Ring</span>
+              </div>
 
-            {product.customization?.allowEngraving && (
-              <div>
-                <div className="flex justify-between text-xs mb-1">
-                  <label htmlFor="engraving" className="font-medium text-ink">
-                    Custom Engraving (Name / Initials)
-                  </label>
-                  <span className="text-primary font-semibold">
-                    +{formatPrice(product.customization.engravingFee || 199)}
-                  </span>
-                </div>
-                <input
-                  id="engraving"
-                  type="text"
-                  maxLength={product.customization.engravingMaxChars || 16}
-                  value={engravingText}
-                  onChange={(e) => setEngravingText(e.target.value)}
-                  placeholder="e.g. A & R or Svarna"
-                  className="w-full px-3.5 py-2 rounded-xl bg-white border border-accent/40 text-sm focus:outline-none focus:border-primary"
-                />
-                {engravingText.trim() && (
-                  <div className="mt-2 p-2.5 rounded-xl bg-white border border-accent/50 flex items-center justify-between">
-                    <span className="text-xs text-muted">Live Engraving Preview:</span>
-                    <span className="font-script text-xl text-primary px-3 py-0.5 rounded bg-cream border border-accent/30">
-                      {engravingText}
+              {product.customization?.allowEngraving && (
+                <div className="space-y-2.5">
+                  <div className="flex justify-between text-xs">
+                    <label htmlFor="engraving" className="font-medium text-ink">
+                      Custom Engraving (Name / Initials)
+                    </label>
+                    <span className="text-primary font-semibold">
+                      +{formatPrice(product.customization.engravingFee || 199)}
                     </span>
                   </div>
-                )}
-              </div>
-            )}
-
-            {product.customization?.allowRingSize && (
-              <div>
-                <label className="block text-xs font-medium text-ink mb-1">
-                  Custom Ring Size
-                </label>
-                <select
-                  value={ringSize}
-                  onChange={(e) => setRingSize(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl bg-white border border-accent/40 text-sm"
-                >
-                  {(product.customization.ringSizes || ["6", "7", "8", "9", "10"]).map(
-                    (rs) => (
-                      <option key={rs} value={rs}>
-                        Indian Size {rs}
-                      </option>
-                    )
-                  )}
-                </select>
-              </div>
-            )}
-
-            {product.customization?.allowGiftWrap && (
-              <label className="flex items-center justify-between cursor-pointer pt-1">
-                <span className="flex items-center gap-2 text-sm font-medium text-ink">
                   <input
-                    type="checkbox"
-                    checked={giftWrap}
-                    onChange={(e) => setGiftWrap(e.target.checked)}
-                    className="accent-primary w-4 h-4"
+                    id="engraving"
+                    type="text"
+                    maxLength={product.customization.engravingMaxChars || 16}
+                    value={engravingText}
+                    onChange={(e) => setEngravingText(e.target.value)}
+                    placeholder="e.g. A & R or Svarna"
+                    className="w-full px-3.5 py-2 rounded-xl bg-white border border-accent/40 text-sm focus:outline-none focus:border-primary"
                   />
-                  <Gift className="w-4 h-4 text-accent" />
-                  <span>Add Svarna Signature Gift Box &amp; Note</span>
-                </span>
-                <span className="text-xs font-semibold text-primary">
-                  +{formatPrice(product.customization.giftWrapFee || 99)}
-                </span>
-              </label>
-            )}
-          </div>
+
+                  {engravingText.trim() && (
+                    <p className="text-[11px] text-accent font-medium">
+                      Live engraving &ldquo;{engravingText.trim()}&rdquo; previewed directly on the ring image.
+                    </p>
+                  )}
+                </div>
+              )}
+
+              {product.customization?.allowRingSize && (
+                <div>
+                  <label className="block text-xs font-medium text-ink mb-1">
+                    Custom Ring Size
+                  </label>
+                  <select
+                    value={ringSize}
+                    onChange={(e) => setRingSize(e.target.value)}
+                    className="w-full px-3 py-2 rounded-xl bg-white border border-accent/40 text-sm"
+                  >
+                    {(product.customization.ringSizes || ["6", "7", "8", "9", "10"]).map(
+                      (rs) => (
+                        <option key={rs} value={rs}>
+                          Indian Size {rs}
+                        </option>
+                      )
+                    )}
+                  </select>
+                </div>
+              )}
+
+              {product.customization?.allowGiftWrap && (
+                <label className="flex items-center justify-between cursor-pointer pt-1">
+                  <span className="flex items-center gap-2 text-sm font-medium text-ink">
+                    <input
+                      type="checkbox"
+                      checked={giftWrap}
+                      onChange={(e) => setGiftWrap(e.target.checked)}
+                      className="accent-primary w-4 h-4"
+                    />
+                    <Gift className="w-4 h-4 text-accent" />
+                    <span>Add Svarna Signature Gift Box &amp; Note</span>
+                  </span>
+                  <span className="text-xs font-semibold text-primary">
+                    +{formatPrice(product.customization.giftWrapFee || 99)}
+                  </span>
+                </label>
+              )}
+            </div>
+          )}
 
           {/* Quantity & Actions */}
           <div className="flex flex-wrap items-center gap-3">

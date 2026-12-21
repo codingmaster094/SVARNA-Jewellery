@@ -8,12 +8,15 @@ interface ProductGalleryProps {
   images: string[];
   name: string;
   videoUrl?: string;
+  engravingText?: string;
+  engravingColor?: string;
 }
 
 export default function ProductGallery({
   images,
   name,
   videoUrl,
+  engravingText,
 }: ProductGalleryProps) {
   const safeImages =
     images && images.length > 0 ? images : ["/images/placeholder.jpg"];
@@ -47,13 +50,8 @@ export default function ProductGallery({
           />
         ) : (
           <>
-            <Image
-              src={safeImages[selectedIdx]}
-              alt={name}
-              fill
-              priority
-              sizes="(max-width: 768px) 100vw, 50vw"
-              className="object-cover transition-transform duration-200 ease-out"
+            <div
+              className="relative w-full h-full transition-transform duration-200 ease-out"
               style={
                 zoomPos
                   ? {
@@ -62,7 +60,27 @@ export default function ProductGallery({
                     }
                   : undefined
               }
-            />
+            >
+              <Image
+                src={safeImages[selectedIdx]}
+                alt={name}
+                fill
+                priority
+                sizes="(max-width: 768px) 100vw, 50vw"
+                className="object-cover"
+              />
+
+              {/* Live Ring Inner-Band Engraving directly on main product image */}
+              {selectedIdx === 0 && engravingText?.trim() && (
+                <div
+                  className="pointer-events-none absolute left-[71%] top-[57%] -translate-x-1/2 -translate-y-1/2 -rotate-[42deg] min-w-[160px] sm:min-w-[205px] px-8 py-3.5 backdrop-blur-[18px] [mask-image:radial-gradient(ellipse_at_center,black_72%,transparent_100%)] flex items-center justify-center"
+                >
+                  <span className="block text-sm sm:text-lg font-bold tracking-[0.22em] uppercase text-[#3b2a10]/90 drop-shadow-[0_1px_0_rgba(255,255,255,0.4)] whitespace-nowrap leading-none text-center">
+                    {engravingText.trim()}
+                  </span>
+                </div>
+              )}
+            </div>
             <div className="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-white/85 backdrop-blur-sm text-[11px] font-medium text-primary flex items-center gap-1 pointer-events-none">
               <ZoomIn className="w-3.5 h-3.5" /> Hover to zoom
             </div>

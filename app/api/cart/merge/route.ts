@@ -4,6 +4,7 @@ import Product from "@/models/Product";
 import { handleApiError, ok } from "@/lib/api-response";
 import { requireUser } from "@/lib/auth";
 import { mergeCartSchema } from "@/lib/validators/cart";
+import { isSameCustomization } from "@/lib/utils";
 
 export async function POST(request: Request) {
   try {
@@ -26,7 +27,8 @@ export async function POST(request: Request) {
           Boolean(i.savedForLater) === Boolean(guestItem.savedForLater) &&
           i.product.toString() === guestItem.productId &&
           (i.selectedSize || "") === (guestItem.selectedSize || "") &&
-          (i.selectedColor || "") === (guestItem.selectedColor || "")
+          (i.selectedColor || "") === (guestItem.selectedColor || "") &&
+          isSameCustomization(i.customization, guestItem.customization)
       );
 
       if (existing) {

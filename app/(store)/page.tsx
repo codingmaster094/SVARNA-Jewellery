@@ -14,7 +14,15 @@ import HeroSlider, { BannerItem } from "@/components/home/HeroSlider";
 import DealCountdown, { DealProps } from "@/components/home/DealCountdown";
 import ReelsCarousel, { ReelItem } from "@/components/home/ReelsCarousel";
 import TestimonialsAndTrust from "@/components/home/Testimonials";
-import ProductCard from "@/components/product/ProductCard";
+import {
+  ProductCarouselRow,
+  LatestIntroductionsSplit,
+  CollectionsPeekCarousel,
+  MostLovedTabbedCarousel,
+  PromisesStrip,
+  OccasionsSection,
+  HelpAndExploreSection,
+} from "@/components/home/OrraSections";
 import { ProductDTO } from "@/types/store";
 
 export const dynamic = "force-dynamic";
@@ -117,47 +125,37 @@ export default async function HomePage() {
     // Graceful fallback when MONGODB_URI is not configured yet
   }
 
+  const topTwoCategories = categories.slice(0, 2);
+  const nextFourCategories = categories.slice(2, 6);
+  const allProductsCombined = [
+    ...bestSellers,
+    ...newArrivals.filter(
+      (n) => !bestSellers.some((b) => b._id === n._id)
+    ),
+  ];
+
   return (
-    <div className="space-y-16 md:space-y-20 pb-8">
-      <HeroSlider banners={banners} />
-
-      {/* Shop by Category */}
+    <div id="top" className="bg-white">
+      {/* Mobile-Only Story-Style Category Strip (ORRA Mobile Style) */}
       {categories.length > 0 && (
-        <section className="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-[60px] space-y-6">
-          <div className="flex items-end justify-between border-b border-accent/25 pb-3">
-            <div>
-              <p className="text-xs uppercase tracking-[0.2em] text-accent font-semibold">
-                Curated Categories
-              </p>
-              <h2 className="font-heading text-3xl sm:text-4xl font-bold text-primary">
-                Shop by Category
-              </h2>
-            </div>
-            <Link
-              href="/shop"
-              className="text-xs sm:text-sm font-semibold text-primary inline-flex items-center gap-1 hover:underline"
-            >
-              View All <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-9 gap-3 sm:gap-4">
+        <section className="md:hidden bg-white py-3 border-b border-[#f0ece4]">
+          <div className="flex gap-3 overflow-x-auto px-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {categories.map((cat) => (
               <Link
                 key={cat._id}
                 href={`/category/${cat.slug}`}
-                className="group flex flex-col items-center text-center gap-2"
+                className="flex flex-col items-center gap-1.5 shrink-0 w-18"
               >
-                <div className="relative w-full aspect-square rounded-2xl overflow-hidden border border-accent/35 bg-white group-hover:border-primary transition shadow-sm">
+                <div className="relative w-18 h-22 rounded-xl overflow-hidden bg-tile border border-[#ece6dc]">
                   <Image
                     src={cat.image || "/images/placeholder.jpg"}
                     alt={cat.name}
                     fill
-                    sizes="140px"
-                    className="object-cover group-hover:scale-105 transition-transform duration-300"
+                    sizes="72px"
+                    className="object-cover"
                   />
                 </div>
-                <span className="text-xs sm:text-sm font-semibold text-ink group-hover:text-primary transition">
+                <span className="text-[11px] font-medium text-[#1a1a1a] text-center truncate w-full">
                   {cat.name}
                 </span>
               </Link>
@@ -166,117 +164,123 @@ export default async function HomePage() {
         </section>
       )}
 
-      {/* New Arrivals */}
-      {newArrivals.length > 0 && (
-        <section className="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-[60px] space-y-6">
-          <div className="flex items-end justify-between border-b border-accent/25 pb-3">
-            <div>
-              <p className="text-xs uppercase tracking-[0.2em] text-accent font-semibold">
-                Fresh From the Atelier
-              </p>
-              <h2 className="font-heading text-3xl sm:text-4xl font-bold text-primary">
-                New Arrivals
+      {/* 1. Hero Banner Carousel */}
+      <HeroSlider banners={banners} />
+
+      {/* 2. Most-Loved Designs Top Strip (Warm Cream Band) */}
+      <ProductCarouselRow
+        title="Most-Loved Designs"
+        products={bestSellers}
+        bandClass="bg-cream-band"
+        underline
+      />
+
+      {/* 3. Shop By Categories — ORRA Asymmetric 2+4 Bento Grid (White Band) */}
+      {categories.length > 0 && (
+        <section className="bg-white py-12 sm:py-16">
+          <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 space-y-8">
+            <div className="text-center space-y-2">
+              <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#1a1a1a]">
+                Shop By Categories
               </h2>
+              <p className="text-xs sm:text-sm text-muted">
+                Find your perfect sparkle across every signature category.
+              </p>
             </div>
-            <Link
-              href="/shop?sort=newest"
-              className="text-xs sm:text-sm font-semibold text-primary inline-flex items-center gap-1 hover:underline"
-            >
-              Explore New <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
-            {newArrivals.map((p) => (
-              <ProductCard key={p._id} product={p} />
-            ))}
+
+            <div className="space-y-4 sm:space-y-5">
+              {/* Row 1: 2 Wide Landscape Cards */}
+              {topTwoCategories.length > 0 && (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+                  {topTwoCategories.map((cat) => (
+                    <Link
+                      key={cat._id}
+                      href={`/category/${cat.slug}`}
+                      className="group relative aspect-[16/9] sm:aspect-[16/8.5] rounded-xl overflow-hidden bg-tile shadow-sm"
+                    >
+                      <Image
+                        src={cat.image || "/images/placeholder.jpg"}
+                        alt={cat.name}
+                        fill
+                        sizes="(max-width: 640px) 100vw, 50vw"
+                        className="object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
+                      <div className="absolute bottom-5 left-5 sm:bottom-6 sm:left-6 text-white space-y-1">
+                        <h3 className="font-heading text-xl sm:text-2xl font-bold">
+                          {cat.name}
+                        </h3>
+                        <span className="inline-flex items-center gap-1 text-[11px] uppercase tracking-widest font-semibold text-white/90 group-hover:text-accent transition">
+                          Explore <ArrowRight className="w-3.5 h-3.5" />
+                        </span>
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+              )}
+
+              {/* Row 2: 4 Smaller Cards */}
+              {nextFourCategories.length > 0 && (
+                <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+                  {nextFourCategories.map((cat) => (
+                    <Link
+                      key={cat._id}
+                      href={`/category/${cat.slug}`}
+                      className="group relative aspect-[4/3] rounded-xl overflow-hidden bg-tile shadow-sm"
+                    >
+                      <Image
+                        src={cat.image || "/images/placeholder.jpg"}
+                        alt={cat.name}
+                        fill
+                        sizes="(max-width: 1024px) 50vw, 25vw"
+                        className="object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
+                      <div className="absolute bottom-4 left-4 text-white space-y-0.5">
+                        <h3 className="font-heading text-lg sm:text-xl font-bold">
+                          {cat.name}
+                        </h3>
+                        <span className="inline-flex items-center gap-1 text-[10px] uppercase tracking-widest font-semibold text-white/90 group-hover:text-accent transition">
+                          Explore <ArrowRight className="w-3 h-3" />
+                        </span>
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
           </div>
         </section>
       )}
 
-      {/* Deal of the Day */}
+      {/* 4. Latest Introductions (2-Column Split on Warm Cream Band) */}
+      <LatestIntroductionsSplit products={newArrivals} />
+
+      {/* 5. Our Collections (Center-Focused Peek Carousel on White Band) */}
+      <CollectionsPeekCarousel collections={collections} />
+
+      {/* 6. Our Most Loved Designs (Interactive Pill Tabs + Carousel on Cream Band) */}
+      <MostLovedTabbedCarousel products={allProductsCombined} />
+
+      {/* 7. Deal of the Day */}
       <DealCountdown deals={dealsData} />
 
-      {/* Best Sellers */}
-      {bestSellers.length > 0 && (
-        <section className="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-[60px] space-y-6">
-          <div className="flex items-end justify-between border-b border-accent/25 pb-3">
-            <div>
-              <p className="text-xs uppercase tracking-[0.2em] text-accent font-semibold">
-                Most Loved by Patrons
-              </p>
-              <h2 className="font-heading text-3xl sm:text-4xl font-bold text-primary">
-                Best Sellers
-              </h2>
-            </div>
-            <Link
-              href="/shop?sort=popularity"
-              className="text-xs sm:text-sm font-semibold text-primary inline-flex items-center gap-1 hover:underline"
-            >
-              Shop All Best Sellers <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
-            {bestSellers.map((p) => (
-              <ProductCard key={p._id} product={p} />
-            ))}
-          </div>
-        </section>
-      )}
+      {/* 8. Svarna Reels & Lookbook */}
+      <div id="reels" className="bg-white py-10">
+        <ReelsCarousel reels={reels} />
+      </div>
 
-      {/* Curated Collections */}
-      {collections.length > 0 && (
-        <section className="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-[60px] space-y-6">
-          <div className="flex items-end justify-between border-b border-accent/25 pb-3">
-            <div>
-              <p className="text-xs uppercase tracking-[0.2em] text-accent font-semibold">
-                Signature Edits
-              </p>
-              <h2 className="font-heading text-3xl sm:text-4xl font-bold text-primary">
-                Curated Collections
-              </h2>
-            </div>
-            <Link
-              href="/collections"
-              className="text-xs sm:text-sm font-semibold text-primary inline-flex items-center gap-1 hover:underline"
-            >
-              All Collections <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
+      {/* 9. Svarna Promises — 6 Circular Gold-Bordered Badges */}
+      <PromisesStrip />
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-            {collections.map((col) => (
-              <Link
-                key={col._id}
-                href={`/collections/${col.slug}`}
-                className="group relative aspect-[3/4] rounded-2xl overflow-hidden border border-accent/35 shadow-sm"
-              >
-                <Image
-                  src={col.bannerImage || "/images/placeholder.jpg"}
-                  alt={col.name}
-                  fill
-                  sizes="260px"
-                  className="object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/20 to-transparent" />
-                <div className="absolute bottom-4 inset-x-4 text-white">
-                  <h3 className="font-heading text-2xl font-bold">{col.name}</h3>
-                  {col.tagline && (
-                    <p className="text-xs text-cream/85 mt-0.5 line-clamp-2">
-                      {col.tagline}
-                    </p>
-                  )}
-                </div>
-              </Link>
-            ))}
-          </div>
-        </section>
-      )}
+      {/* 10. Extraordinary Gifts for Every Occasion */}
+      <OccasionsSection />
 
-      {/* Instagram Reels */}
-      <ReelsCarousel reels={reels} />
-
-      {/* Testimonials & Trust */}
+      {/* 11. Hear From Our Customers */}
       <TestimonialsAndTrust />
+
+      {/* 12. Help CTA Cards + Explore More Timeless Designs (6-col Gold Pills) */}
+      <HelpAndExploreSection categories={categories} />
     </div>
   );
 }

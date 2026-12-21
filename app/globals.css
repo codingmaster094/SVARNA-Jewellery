@@ -1,16 +1,18 @@
 @import "tailwindcss";
 
 :root {
-  --svarna-primary: #5B1A2E;
-  --svarna-primary-dark: #431120;
-  --svarna-accent: #C9A227;
-  --svarna-accent-light: #DFC05C;
-  --svarna-bg: #FFF9F2;
-  --svarna-secondary-bg: #F8E6E4;
-  --svarna-text: #2B2B2B;
-  --svarna-muted: #6E5D5B;
-  --svarna-sale: #C2185B;
-  --svarna-border: rgba(201, 162, 39, 0.28);
+  --svarna-primary: #1a1a1a;
+  --svarna-primary-dark: #000000;
+  --svarna-accent: #c69f62;
+  --svarna-accent-light: #d8b882;
+  --svarna-bg: #ffffff;
+  --svarna-secondary-bg: #f5e7d6;
+  --svarna-cream-band: #faf8f3;
+  --svarna-tile-bg: #f5f5f5;
+  --svarna-text: #1a1a1a;
+  --svarna-muted: #666666;
+  --svarna-sale: #1a8f3c;
+  --svarna-border: #e5dfd5;
 }
 
 @theme inline {
@@ -20,6 +22,8 @@
   --color-accent-light: var(--svarna-accent-light);
   --color-cream: var(--svarna-bg);
   --color-blush: var(--svarna-secondary-bg);
+  --color-cream-band: var(--svarna-cream-band);
+  --color-tile: var(--svarna-tile-bg);
   --color-ink: var(--svarna-text);
   --color-muted: var(--svarna-muted);
   --color-sale: var(--svarna-sale);

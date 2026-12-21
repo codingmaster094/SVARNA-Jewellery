@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { Mail, ShieldCheck, Globe, Share2, PlayCircle } from "lucide-react";
+import { Mail, Share2, Globe, PlayCircle, MessageCircle } from "lucide-react";
 
 export default function Footer() {
   const [email, setEmail] = useState("");
@@ -16,126 +16,165 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-primary text-cream/90 border-t border-accent/40 mt-16 pb-20 md:pb-0">
-      <div className="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-[60px] py-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
-        {/* Brand */}
-        <div className="lg:col-span-2 space-y-4">
-          <div>
-            <h3 className="font-heading text-3xl font-bold tracking-[0.15em] text-white">
-              SVARNA
-            </h3>
-            <p className="font-script text-xl text-accent mt-0.5">
-              Jewellery that tells your story
-            </p>
-          </div>
-          <p className="text-sm text-cream/75 leading-relaxed max-w-sm">
-            Handcrafted women&apos;s jewellery celebrating Indian heritage and
-            modern minimalism. From timeless bridal sets to everyday minimal gold.
+    <footer className="bg-black text-white mt-0 pb-20 md:pb-0">
+      {/* Top Lead / Newsletter Block (ORRA Style) */}
+      <div className="border-b border-white/15">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-12 text-center space-y-4">
+          <h2 className="font-heading text-2xl sm:text-3xl font-bold text-white">
+            Find Your Perfect Jewellery
+          </h2>
+          <p className="text-xs sm:text-sm text-white/70 max-w-xl mx-auto">
+            Discover timeless designs with personalized guidance and exclusive
+            early access to our seasonal collections.
           </p>
 
-          {/* Newsletter */}
-          <form onSubmit={handleSubscribe} className="pt-2 max-w-sm">
-            <p className="text-xs uppercase tracking-widest text-accent font-semibold mb-2">
-              Join the Svarna Circle
-            </p>
+          <form
+            onSubmit={handleSubscribe}
+            className="max-w-md mx-auto pt-2"
+          >
             {subscribed ? (
-              <p className="text-sm text-accent font-medium">
-                ✨ Welcome! Check your inbox for an exclusive 10% off code.
+              <p className="text-sm text-accent font-medium py-2">
+                Thank you! Check your inbox for your exclusive 10% off welcome code.
               </p>
             ) : (
-              <div className="flex gap-2">
+              <div className="flex flex-col sm:flex-row items-stretch">
                 <input
                   type="email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Enter your email"
-                  className="min-w-0 flex-1 px-4 py-2.5 rounded-full bg-white/10 border border-accent/40 text-sm text-white placeholder:text-cream/50 focus:outline-none focus:border-accent"
+                  placeholder="Enter your email address"
+                  className="min-w-0 flex-1 px-4 py-3 rounded-md sm:rounded-r-none bg-transparent border border-white/35 text-sm text-white placeholder:text-white/50 focus:outline-none focus:border-accent"
                 />
                 <button
                   type="submit"
-                  aria-label="Subscribe"
-                  className="px-5 py-2.5 rounded-full bg-accent text-primary font-semibold text-sm hover:bg-accent-light transition"
+                  className="mt-2 sm:mt-0 px-6 py-3 rounded-md sm:rounded-l-none bg-white text-black font-semibold text-sm hover:bg-blush transition whitespace-nowrap"
                 >
-                  Join
+                  Join Svarna
                 </button>
               </div>
             )}
           </form>
         </div>
+      </div>
 
-        {/* Categories */}
+      {/* Main 5-Column Footer Grid */}
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10">
+        {/* Brand Heritage */}
+        <div className="space-y-4">
+          <div>
+            <h3 className="font-heading text-2xl font-bold tracking-[0.18em] text-white">
+              SVARNA
+            </h3>
+            <p className="text-[11px] uppercase tracking-[0.2em] text-accent mt-1">
+              Fine Jewellery Atelier
+            </p>
+          </div>
+          <p className="text-xs text-white/65 leading-relaxed">
+            Handcrafted women&apos;s jewellery celebrating Indian heritage and
+            modern minimalism. From timeless bridal sets to everyday elegance.
+          </p>
+        </div>
+
+        {/* Shop */}
         <div>
-          <h4 className="font-heading text-lg font-semibold text-white mb-4">
-            Categories
+          <h4 className="font-heading text-base font-bold text-white mb-4">
+            Shop
           </h4>
-          <ul className="space-y-2.5 text-sm text-cream/75">
-            <li><Link href="/category/necklaces" className="hover:text-accent transition">Necklaces</Link></li>
-            <li><Link href="/category/earrings" className="hover:text-accent transition">Earrings</Link></li>
-            <li><Link href="/category/rings" className="hover:text-accent transition">Rings</Link></li>
-            <li><Link href="/category/bangles" className="hover:text-accent transition">Bangles &amp; Kadas</Link></li>
-            <li><Link href="/category/bridal-sets" className="hover:text-accent transition">Bridal Sets</Link></li>
-            <li><Link href="/category/gifting" className="hover:text-accent transition">Gifting</Link></li>
+          <ul className="space-y-2.5 text-xs text-white/70">
+            <li><Link href="/category/rings" className="hover:text-white transition">Rings</Link></li>
+            <li><Link href="/category/earrings" className="hover:text-white transition">Earrings</Link></li>
+            <li><Link href="/category/necklaces" className="hover:text-white transition">Necklaces</Link></li>
+            <li><Link href="/category/bangles" className="hover:text-white transition">Bangles &amp; Bracelets</Link></li>
+            <li><Link href="/category/bridal-sets" className="hover:text-white transition">Bridal Sets</Link></li>
           </ul>
         </div>
 
-        {/* Quick Links */}
+        {/* About Svarna */}
         <div>
-          <h4 className="font-heading text-lg font-semibold text-white mb-4">
-            Quick Links
+          <h4 className="font-heading text-base font-bold text-white mb-4">
+            About Svarna
           </h4>
-          <ul className="space-y-2.5 text-sm text-cream/75">
-            <li><Link href="/shop" className="hover:text-accent transition">All Jewellery</Link></li>
-            <li><Link href="/collections" className="hover:text-accent transition">Collections</Link></li>
-            <li><Link href="/shop?offerOnly=true" className="hover:text-accent transition">Special Offers</Link></li>
-            <li><Link href="/track-order" className="hover:text-accent transition">Track Your Order</Link></li>
-            <li><Link href="/account" className="hover:text-accent transition">My Account</Link></li>
+          <ul className="space-y-2.5 text-xs text-white/70">
+            <li><Link href="/collections" className="hover:text-white transition">Our Collections</Link></li>
+            <li><Link href="/shop" className="hover:text-white transition">All Jewellery</Link></li>
+            <li><Link href="/shop?offerOnly=true" className="hover:text-white transition">Special Offers</Link></li>
+            <li><Link href="/collections/gifting" className="hover:text-white transition">Gifting Guide</Link></li>
+            <li><Link href="/track-order" className="hover:text-white transition">Track Your Order</Link></li>
           </ul>
         </div>
 
-        {/* Support & Policies */}
+        {/* Customer Service */}
         <div>
-          <h4 className="font-heading text-lg font-semibold text-white mb-4">
-            Customer Care
+          <h4 className="font-heading text-base font-bold text-white mb-4">
+            Customer Service
           </h4>
-          <ul className="space-y-2.5 text-sm text-cream/75">
-            <li className="flex items-center gap-2">
-              <Mail className="w-4 h-4 text-accent" />
-              <span>care@svarnajewels.in</span>
-            </li>
-            <li>Mon – Sat, 10 AM – 7 PM IST</li>
-            <li><Link href="/track-order" className="hover:text-accent transition">Shipping &amp; Delivery</Link></li>
-            <li><Link href="/shop" className="hover:text-accent transition">7-Day Easy Returns</Link></li>
-            <li><Link href="/shop" className="hover:text-accent transition">Jewellery Care Guide</Link></li>
+          <ul className="space-y-2.5 text-xs text-white/70">
+            <li><Link href="/account" className="hover:text-white transition">My Account</Link></li>
+            <li><Link href="/account/orders" className="hover:text-white transition">7 Days Return &amp; Exchange</Link></li>
+            <li><Link href="/account/wishlist" className="hover:text-white transition">My Wishlist</Link></li>
+            <li><Link href="/cart" className="hover:text-white transition">Shopping Bag</Link></li>
+            <li><Link href="/track-order" className="hover:text-white transition">Shipping &amp; Delivery</Link></li>
           </ul>
+        </div>
 
-          <div className="flex items-center gap-3 mt-5">
-            <a href="#instagram" aria-label="Instagram" className="p-2 rounded-full bg-white/10 hover:bg-accent hover:text-primary transition">
-              <Share2 className="w-4 h-4" />
+        {/* Contact Us */}
+        <div className="space-y-4">
+          <h4 className="font-heading text-base font-bold text-white">
+            Contact Us
+          </h4>
+          <div className="space-y-2 text-xs text-white/70">
+            <p className="text-white font-semibold text-sm">1800-266-1888</p>
+            <p>care@svarnajewels.in</p>
+            <p>Mon – Sat, 10:00 AM – 7:00 PM IST</p>
+          </div>
+          <div className="flex items-center gap-2.5 pt-2">
+            <a
+              href="mailto:care@svarnajewels.in"
+              aria-label="Email Svarna"
+              className="w-8 h-8 rounded-full border border-white/30 flex items-center justify-center text-white/80 hover:border-white hover:text-white transition"
+            >
+              <Mail className="w-3.5 h-3.5" />
             </a>
-            <a href="#facebook" aria-label="Website" className="p-2 rounded-full bg-white/10 hover:bg-accent hover:text-primary transition">
-              <Globe className="w-4 h-4" />
+            <a
+              href="#reels"
+              aria-label="Svarna Reels"
+              className="w-8 h-8 rounded-full border border-white/30 flex items-center justify-center text-white/80 hover:border-white hover:text-white transition"
+            >
+              <PlayCircle className="w-3.5 h-3.5" />
             </a>
-            <a href="#youtube" aria-label="YouTube" className="p-2 rounded-full bg-white/10 hover:bg-accent hover:text-primary transition">
-              <PlayCircle className="w-4 h-4" />
+            <a
+              href="#top"
+              aria-label="Share Svarna"
+              className="w-8 h-8 rounded-full border border-white/30 flex items-center justify-center text-white/80 hover:border-white hover:text-white transition"
+            >
+              <Share2 className="w-3.5 h-3.5" />
+            </a>
+            <a
+              href="#top"
+              aria-label="Global Store"
+              className="w-8 h-8 rounded-full border border-white/30 flex items-center justify-center text-white/80 hover:border-white hover:text-white transition"
+            >
+              <Globe className="w-3.5 h-3.5" />
+            </a>
+            <a
+              href="#top"
+              aria-label="Chat Support"
+              className="w-8 h-8 rounded-full border border-white/30 flex items-center justify-center text-white/80 hover:border-white hover:text-white transition"
+            >
+              <MessageCircle className="w-3.5 h-3.5" />
             </a>
           </div>
         </div>
       </div>
 
-      {/* Bottom Bar */}
-      <div className="border-t border-white/10 bg-primary-dark/60">
-        <div className="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-[60px] py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-cream/70">
-          <p>© {new Date().getFullYear()} Svarna Jewellery. All rights reserved.</p>
-          <div className="flex items-center gap-3 flex-wrap justify-center">
-            <span className="inline-flex items-center gap-1 text-accent">
-              <ShieldCheck className="w-4 h-4" /> 100% Secure Payments
-            </span>
-            <span className="px-2 py-0.5 rounded bg-white/10">UPI</span>
-            <span className="px-2 py-0.5 rounded bg-white/10">Cards</span>
-            <span className="px-2 py-0.5 rounded bg-white/10">Razorpay</span>
-            <span className="px-2 py-0.5 rounded bg-white/10">COD</span>
-          </div>
+      {/* Bottom Copyright Bar */}
+      <div className="border-t border-white/15">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-white/55">
+          <span>
+            &copy; {new Date().getFullYear()} Svarna Jewellery. All Rights Reserved.
+          </span>
+          <span>100% Certified · Insured Pan-India Delivery · Easy Returns</span>
         </div>
       </div>
     </footer>
