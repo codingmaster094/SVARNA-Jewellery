@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronLeft, ChevronRight, Sparkles } from "lucide-react";
+import { Sparkles } from "lucide-react";
 
 export interface BannerItem {
   _id: string;
@@ -57,7 +57,7 @@ export default function HeroSlider({ banners }: { banners: BannerItem[] }) {
   }, [slides.length, index, intervalMs]);
 
   return (
-    <section className="relative w-full overflow-hidden min-h-[380px] sm:min-h-[450px] lg:h-[510px] xl:h-[560px] flex items-center bg-[#1c1614] text-white">
+    <section className="relative w-full overflow-hidden min-h-[520px] sm:min-h-[600px] lg:h-[calc(100vh-116px)] lg:min-h-[640px] flex items-center bg-[#1c1614] text-white">
       {/* Full-bleed background banner image */}
       <AnimatePresence mode="wait">
         <motion.div
@@ -128,42 +128,21 @@ export default function HeroSlider({ banners }: { banners: BannerItem[] }) {
         </AnimatePresence>
       </div>
 
-      {/* ORRA-style Circular Edge Arrows & Centered Dots */}
+      {/* Centered Slide Dots (Auto-slide active) */}
       {slides.length > 1 && (
-        <>
-          <button
-            type="button"
-            aria-label="Previous slide"
-            onClick={() =>
-              setIndex((prev) => (prev - 1 + slides.length) % slides.length)
-            }
-            className="hidden sm:flex absolute left-4 lg:left-6 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-white/95 text-[#1a1a1a] shadow-md items-center justify-center hover:bg-white transition"
-          >
-            <ChevronLeft className="w-4 h-4" />
-          </button>
-          <button
-            type="button"
-            aria-label="Next slide"
-            onClick={() => setIndex((prev) => (prev + 1) % slides.length)}
-            className="hidden sm:flex absolute right-4 lg:right-6 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-white/95 text-[#1a1a1a] shadow-md items-center justify-center hover:bg-white transition"
-          >
-            <ChevronRight className="w-4 h-4" />
-          </button>
-
-          <div className="absolute bottom-4 inset-x-0 z-20 flex items-center justify-center gap-2">
-            {slides.map((s, i) => (
-              <button
-                key={s._id}
-                type="button"
-                aria-label={`Slide ${i + 1}`}
-                onClick={() => setIndex(i)}
-                className={`h-2 rounded-full transition-all ${
-                  i === index % slides.length ? "w-6 bg-white" : "w-2 bg-white/45"
-                }`}
-              />
-            ))}
-          </div>
-        </>
+        <div className="absolute bottom-4 inset-x-0 z-20 flex items-center justify-center gap-2">
+          {slides.map((s, i) => (
+            <button
+              key={s._id}
+              type="button"
+              aria-label={`Slide ${i + 1}`}
+              onClick={() => setIndex(i)}
+              className={`h-2 rounded-full transition-all ${
+                i === index % slides.length ? "w-6 bg-white" : "w-2 bg-white/45"
+              }`}
+            />
+          ))}
+        </div>
       )}
     </section>
   );

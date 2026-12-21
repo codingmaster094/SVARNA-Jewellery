@@ -14,6 +14,7 @@ import {
   Sparkles,
   Ruler,
   CheckCircle2,
+  Camera,
 } from "lucide-react";
 import { ProductDTO } from "@/types/store";
 import { useStore } from "@/components/providers/StoreProvider";
@@ -21,6 +22,7 @@ import { formatPrice } from "@/lib/utils";
 import ProductGallery from "@/components/product/ProductGallery";
 import ProductCard from "@/components/product/ProductCard";
 import RingSizeGuideModal from "@/components/product/RingSizeGuideModal";
+import EarringTryOnModal from "@/components/product/EarringTryOnModal";
 
 interface ReviewItem {
   _id: string;
@@ -127,6 +129,8 @@ export default function ProductDetailClient({
   }, [product._id]);
 
   const isRingCategory = product.categorySlug === "rings";
+  const isEarringCategory = product.categorySlug === "earrings";
+  const [tryOnOpen, setTryOnOpen] = useState(false);
   const showRingPersonalization =
     isRingCategory && Boolean(product.customization?.allowEngraving);
 
@@ -446,6 +450,18 @@ export default function ProductDetailClient({
             </div>
           )}
 
+          {/* Virtual Earring Try-On (Tanishq-style Model + Live Camera) */}
+          {isEarringCategory && (
+            <button
+              type="button"
+              onClick={() => setTryOnOpen(true)}
+              className="w-full sm:w-auto px-6 py-3 rounded-full bg-cream-band border border-accent text-[#1a1a1a] text-sm font-semibold hover:bg-blush transition inline-flex items-center justify-center gap-2 shadow-sm"
+            >
+              <Camera className="w-4 h-4 text-accent" />
+              <span>Try It On (Model &amp; Live Camera)</span>
+            </button>
+          )}
+
           {/* Quantity & Actions */}
           <div className="flex flex-wrap items-center gap-3">
             <div className="inline-flex items-center border border-accent/40 rounded-full bg-white px-2">
@@ -721,6 +737,17 @@ export default function ProductDetailClient({
         open={sizeGuideOpen}
         onClose={() => setSizeGuideOpen(false)}
       />
+
+      {isEarringCategory && (
+        <EarringTryOnModal
+          open={tryOnOpen}
+          onClose={() => setTryOnOpen(false)}
+          productName={product.name}
+          earringImage={product.images?.[0] || "/images/placeholder.jpg"}
+          price={unitFinalPrice}
+          onAddToBag={() => handleAdd(false)}
+        />
+      )}
     </div>
   );
 }
