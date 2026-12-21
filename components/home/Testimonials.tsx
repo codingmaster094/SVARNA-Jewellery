@@ -1,4 +1,7 @@
+"use client";
+
 import React from "react";
+import { motion } from "framer-motion";
 import { Star } from "lucide-react";
 
 const TESTIMONIALS = [
@@ -28,7 +31,7 @@ const TESTIMONIALS = [
 export default function TestimonialsAndTrust() {
   return (
     <section className="bg-cream-band py-12 sm:py-16">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 space-y-8">
+      <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 space-y-8">
         <div className="text-center space-y-2">
           <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#1a1a1a]">
             Hear From Our Customers
@@ -39,10 +42,15 @@ export default function TestimonialsAndTrust() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
-          {TESTIMONIALS.map((t) => (
-            <div
+          {TESTIMONIALS.map((t, idx) => (
+            <motion.div
               key={t.name}
-              className="bg-white rounded-xl p-6 border border-[#ebe3d5] shadow-sm flex flex-col justify-between gap-5"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.45, delay: idx * 0.08 }}
+              whileHover={{ y: -4 }}
+              className="bg-white rounded-xl p-6 border border-[#ebe3d5] shadow-sm hover:shadow-md transition flex flex-col justify-between gap-5"
             >
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
@@ -75,7 +83,7 @@ export default function TestimonialsAndTrust() {
                   <p className="text-[11px] text-muted">{t.city}</p>
                 </div>
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>

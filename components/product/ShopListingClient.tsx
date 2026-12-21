@@ -260,7 +260,7 @@ export default function ShopListingClient({
             </div>
           ) : (
             <div
-              className={`grid grid-cols-2 sm:grid-cols-3 gap-4 sm:gap-6 transition-opacity duration-200 ${
+              className={`grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-3.5 sm:gap-5 transition-opacity duration-200 ${
                 loading ? "opacity-60" : "opacity-100"
               }`}
             >

@@ -83,7 +83,7 @@ export default function HeroSlider({ banners }: { banners: BannerItem[] }) {
       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent md:bg-gradient-to-r md:from-black/75 md:via-black/35 md:to-transparent" />
 
       {/* Foreground Content */}
-      <div className="relative z-10 max-w-[1440px] mx-auto w-full px-4 sm:px-16 lg:px-20 pt-12 pb-16 md:py-20">
+      <div className="relative z-10 max-w-[1600px] mx-auto w-full px-4 sm:px-16 lg:px-20 pt-12 pb-16 md:py-20">
         <AnimatePresence mode="wait">
           <motion.div
             key={current._id}

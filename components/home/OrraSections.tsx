@@ -3,6 +3,7 @@
 import React, { useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { motion, useScroll, useTransform, useMotionValueEvent } from "framer-motion";
 import {
   ChevronLeft,
   ChevronRight,
@@ -86,7 +87,7 @@ export function ProductCarouselRow({
 
   return (
     <section className={`${bandClass} py-12 sm:py-14`}>
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 space-y-7">
+      <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 space-y-7">
         <div className="text-center space-y-2">
           <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#1a1a1a]">
             {title}
@@ -110,7 +111,7 @@ export function ProductCarouselRow({
             {products.map((p) => (
               <div
                 key={p._id}
-                className="w-[46%] sm:w-[31%] lg:w-[23.5%] shrink-0 snap-start"
+                className="w-[45%] sm:w-[30%] md:w-[23.5%] lg:w-[18.8%] shrink-0 snap-start"
               >
                 <ProductCard product={p} />
               </div>
@@ -136,7 +137,7 @@ export function LatestIntroductionsSplit({
 
   return (
     <section className="bg-cream-band py-12 sm:py-16">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+      <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
         {/* Left Vertical Editorial Promo Banner */}
         <Link
           href="/shop?sort=newest"
@@ -194,7 +195,7 @@ export function LatestIntroductionsSplit({
               {products.map((p) => (
                 <div
                   key={p._id}
-                  className="w-[47%] sm:w-[32%] lg:w-[31.5%] shrink-0 snap-start"
+                  className="w-[45%] sm:w-[30%] lg:w-[23.5%] shrink-0 snap-start"
                 >
                   <ProductCard product={p} />
                 </div>
@@ -246,12 +247,114 @@ const FEATURED_COLLECTION_SLIDES = [
   },
 ];
 
+export function ShopByCategoriesSection({
+  categories,
+}: {
+  categories: CategoryTile[];
+}) {
+  if (categories.length === 0) return null;
+
+  const topTwoCategories = categories.slice(0, 2);
+  const nextFourCategories = categories.slice(2, 6);
+
+  return (
+    <section className="bg-white py-12 sm:py-16 overflow-hidden">
+      <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 space-y-8">
+        <div className="text-center space-y-2">
+          <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#1a1a1a]">
+            Shop By Categories
+          </h2>
+          <p className="text-xs sm:text-sm text-muted">
+            Find your perfect sparkle across every signature category.
+          </p>
+        </div>
+
+        <div className="space-y-4 sm:space-y-5">
+          {topTwoCategories.length > 0 && (
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+              {topTwoCategories.map((cat, idx) => (
+                <motion.div
+                  key={cat._id}
+                  initial={{ opacity: 0, x: idx === 0 ? -48 : 48, rotateY: idx === 0 ? 6 : -6 }}
+                  whileInView={{ opacity: 1, x: 0, rotateY: 0 }}
+                  viewport={{ once: true, amount: 0.25 }}
+                  transition={{ duration: 0.65, ease: "easeOut" }}
+                >
+                  <Link
+                    href={`/category/${cat.slug}`}
+                    className="group relative block aspect-[16/9] sm:aspect-[16/8.5] rounded-xl overflow-hidden bg-tile shadow-sm hover:shadow-xl border border-transparent hover:border-accent/50 transition-all"
+                  >
+                    <Image
+                      src={cat.image || "/images/placeholder.jpg"}
+                      alt={cat.name}
+                      fill
+                      sizes="(max-width: 640px) 100vw, 50vw"
+                      className="object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
+                    <div className="absolute bottom-5 left-5 sm:bottom-6 sm:left-6 text-white space-y-1">
+                      <h3 className="font-heading text-xl sm:text-2xl font-bold">
+                        {cat.name}
+                      </h3>
+                      <span className="inline-flex items-center gap-1 text-[11px] uppercase tracking-widest font-semibold text-white/90 group-hover:text-accent transition">
+                        Explore <ArrowRight className="w-3.5 h-3.5" />
+                      </span>
+                    </div>
+                  </Link>
+                </motion.div>
+              ))}
+            </div>
+          )}
+
+          {nextFourCategories.length > 0 && (
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+              {nextFourCategories.map((cat, idx) => (
+                <motion.div
+                  key={cat._id}
+                  initial={{ opacity: 0, y: 36, rotateX: 8 }}
+                  whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.55, delay: idx * 0.08, ease: "easeOut" }}
+                  whileHover={{ y: -6 }}
+                >
+                  <Link
+                    href={`/category/${cat.slug}`}
+                    className="group relative block aspect-[4/3] rounded-xl overflow-hidden bg-tile shadow-sm hover:shadow-xl border border-transparent hover:border-accent/50 transition-all"
+                  >
+                    <Image
+                      src={cat.image || "/images/placeholder.jpg"}
+                      alt={cat.name}
+                      fill
+                      sizes="(max-width: 1024px) 50vw, 25vw"
+                      className="object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
+                    <div className="absolute bottom-4 left-4 text-white space-y-0.5">
+                      <h3 className="font-heading text-lg sm:text-xl font-bold">
+                        {cat.name}
+                      </h3>
+                      <span className="inline-flex items-center gap-1 text-[10px] uppercase tracking-widest font-semibold text-white/90 group-hover:text-accent transition">
+                        Explore <ArrowRight className="w-3 h-3" />
+                      </span>
+                    </div>
+                  </Link>
+                </motion.div>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function CollectionsPeekCarousel({
   collections,
 }: {
   collections: CollectionTile[];
 }) {
-  const [activeIdx, setActiveIdx] = useState(2);
+  const [activeIdx, setActiveIdx] = useState(0);
+  const containerRef = useRef<HTMLDivElement>(null);
   const slides =
     FEATURED_COLLECTION_SLIDES.length > 0
       ? FEATURED_COLLECTION_SLIDES
@@ -263,6 +366,18 @@ export function CollectionsPeekCarousel({
         }));
 
   const total = slides.length;
+
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start start", "end end"],
+  });
+
+  useMotionValueEvent(scrollYProgress, "change", (latest) => {
+    if (total <= 1) return;
+    const nextIdx = Math.min(total - 1, Math.max(0, Math.floor(latest * total)));
+    setActiveIdx(nextIdx);
+  });
+
   if (total === 0) return null;
 
   const getCircularOffset = (idx: number) => {
@@ -273,19 +388,20 @@ export function CollectionsPeekCarousel({
   };
 
   return (
-    <section className="bg-white py-12 sm:py-16 overflow-hidden">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 space-y-8">
-        <div className="text-center space-y-2">
-          <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#1a1a1a]">
-            Our Collections
-          </h2>
-          <p className="text-xs sm:text-sm text-muted max-w-xl mx-auto">
-            Signature jewellery edits crafted to celebrate every milestone.
-          </p>
-        </div>
+    <section ref={containerRef} className="relative lg:h-[300vh] bg-white">
+      <div className="lg:sticky lg:top-0 lg:h-screen flex flex-col justify-center overflow-hidden py-12 sm:py-16">
+        <div className="max-w-[1600px] w-full mx-auto px-4 sm:px-6 lg:px-10 space-y-8">
+          <div className="text-center space-y-2">
+            <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#1a1a1a]">
+              Our Collections
+            </h2>
+            <p className="text-xs sm:text-sm text-muted max-w-xl mx-auto">
+              Signature jewellery edits crafted to celebrate every milestone.
+            </p>
+          </div>
 
-        {/* 3D Stacked Center-Focused Carousel (ORRA Style) */}
-        <div className="relative h-[220px] sm:h-[310px] lg:h-[384px] w-full overflow-hidden">
+          {/* 3D Stacked Center-Focused Carousel (ORRA Style) */}
+          <div className="relative h-[220px] sm:h-[310px] lg:h-[384px] w-full overflow-hidden">
           {slides.map((slide, idx) => {
             const offset = getCircularOffset(idx);
             const absOffset = Math.abs(offset);
@@ -391,6 +507,7 @@ export function CollectionsPeekCarousel({
             </button>
           </div>
         )}
+        </div>
       </div>
     </section>
   );
@@ -441,7 +558,7 @@ export function MostLovedTabbedCarousel({
 
   return (
     <section className="bg-cream-band py-12 sm:py-16">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 space-y-7">
+      <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 space-y-7">
         <div className="text-center space-y-2">
           <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#1a1a1a]">
             Our Most Loved Designs
@@ -486,7 +603,7 @@ export function MostLovedTabbedCarousel({
               {visibleProducts.map((p) => (
                 <div
                   key={p._id}
-                  className="w-[46%] sm:w-[31%] lg:w-[23.5%] shrink-0 snap-start"
+                  className="w-[45%] sm:w-[30%] md:w-[23.5%] lg:w-[18.8%] shrink-0 snap-start"
                 >
                   <ProductCard product={p} />
                 </div>
@@ -511,7 +628,7 @@ const PROMISES = [
 export function PromisesStrip() {
   return (
     <section className="bg-cream-band py-12 sm:py-14 border-y border-[#eee6da]">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 space-y-8">
+      <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 space-y-8">
         <div className="text-center space-y-2">
           <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#1a1a1a]">
             Svarna Promises – Excellence You Can Trust
@@ -519,17 +636,25 @@ export function PromisesStrip() {
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-5 text-center">
-          {PROMISES.map((item) => {
+          {PROMISES.map((item, idx) => {
             const Icon = item.icon;
             return (
-              <div key={item.label} className="flex flex-col items-center gap-3">
-                <div className="w-16 h-16 rounded-full bg-white border border-accent/60 shadow-sm flex items-center justify-center">
+              <motion.div
+                key={item.label}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{ duration: 0.45, delay: idx * 0.06 }}
+                whileHover={{ y: -4 }}
+                className="flex flex-col items-center gap-3 group"
+              >
+                <div className="w-16 h-16 rounded-full bg-white border border-accent/60 shadow-sm flex items-center justify-center group-hover:border-[#1a1a1a] group-hover:shadow-md transition">
                   <Icon className="w-7 h-7 text-accent stroke-[1.5]" />
                 </div>
                 <p className="text-xs sm:text-[13px] font-medium text-[#1a1a1a] leading-snug max-w-[130px]">
                   {item.label}
                 </p>
-              </div>
+              </motion.div>
             );
           })}
         </div>
@@ -564,7 +689,7 @@ const OCCASIONS = [
 export function OccasionsSection() {
   return (
     <section className="bg-white py-12 sm:py-16">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 space-y-8">
+      <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 space-y-8">
         <div className="text-center space-y-2">
           <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#1a1a1a]">
             Extraordinary Gifts for Every Occasion
@@ -575,26 +700,33 @@ export function OccasionsSection() {
         </div>
 
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-          {OCCASIONS.map((occ) => (
-            <Link
+          {OCCASIONS.map((occ, idx) => (
+            <motion.div
               key={occ.name}
-              href={occ.href}
-              className="group relative aspect-[3/4] rounded-xl overflow-hidden shadow-sm"
+              initial={{ opacity: 0, scale: 0.94, y: 20 }}
+              whileInView={{ opacity: 1, scale: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.5, delay: idx * 0.08 }}
             >
-              <Image
-                src={occ.image}
-                alt={occ.name}
-                fill
-                sizes="(max-width: 1024px) 50vw, 25vw"
-                className="object-cover group-hover:scale-105 transition-transform duration-500"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
-              <div className="absolute bottom-4 inset-x-4 flex justify-center">
-                <span className="px-5 py-2 rounded-lg bg-[#f6ece0]/95 text-[#1a1a1a] font-heading text-sm sm:text-base font-bold shadow-sm">
-                  {occ.name}
-                </span>
-              </div>
-            </Link>
+              <Link
+                href={occ.href}
+                className="group relative block aspect-[3/4] rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow"
+              >
+                <Image
+                  src={occ.image}
+                  alt={occ.name}
+                  fill
+                  sizes="(max-width: 1024px) 50vw, 25vw"
+                  className="object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+                <div className="absolute bottom-4 inset-x-4 flex justify-center">
+                  <span className="px-5 py-2 rounded-lg bg-[#f6ece0]/95 text-[#1a1a1a] font-heading text-sm sm:text-base font-bold shadow-sm group-hover:bg-white transition">
+                    {occ.name}
+                  </span>
+                </div>
+              </Link>
+            </motion.div>
           ))}
         </div>
       </div>
@@ -613,7 +745,7 @@ export function HelpAndExploreSection({
     <>
       {/* Concierge Help Cards (White Band) */}
       <section className="bg-white py-12 sm:py-14">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 space-y-7">
+        <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 space-y-7">
           <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#1a1a1a] text-center">
             Find Your Perfect Sparkle – We&apos;re Here to Help!
           </h2>
@@ -665,31 +797,39 @@ export function HelpAndExploreSection({
       {/* Explore More Timeless Designs (6-Column Gold Pill Category Grid) */}
       {topSix.length > 0 && (
         <section className="bg-cream-band py-12 sm:py-16">
-          <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 space-y-8">
+          <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 space-y-8">
             <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#1a1a1a] text-center">
               Explore More Timeless Designs
             </h2>
 
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 sm:gap-5">
-              {topSix.map((cat) => (
-                <Link
+              {topSix.map((cat, idx) => (
+                <motion.div
                   key={cat._id}
-                  href={`/category/${cat.slug}`}
-                  className="group relative pb-4"
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.45, delay: idx * 0.06 }}
+                  whileHover={{ y: -4 }}
                 >
-                  <div className="relative aspect-square rounded-xl overflow-hidden bg-white border border-[#ebe3d5] shadow-sm">
-                    <Image
-                      src={cat.image || "/images/placeholder.jpg"}
-                      alt={cat.name}
-                      fill
-                      sizes="220px"
-                      className="object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                  </div>
-                  <span className="absolute bottom-0 left-1/2 -translate-x-1/2 px-4 py-1.5 rounded-full bg-accent text-white text-xs font-semibold whitespace-nowrap shadow-md group-hover:bg-black transition">
-                    {cat.name}
-                  </span>
-                </Link>
+                  <Link
+                    href={`/category/${cat.slug}`}
+                    className="group relative block pb-4"
+                  >
+                    <div className="relative aspect-square rounded-xl overflow-hidden bg-white border border-[#ebe3d5] shadow-sm group-hover:shadow-md transition">
+                      <Image
+                        src={cat.image || "/images/placeholder.jpg"}
+                        alt={cat.name}
+                        fill
+                        sizes="220px"
+                        className="object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                    </div>
+                    <span className="absolute bottom-0 left-1/2 -translate-x-1/2 px-4 py-1.5 rounded-full bg-[#1a1a1a] text-white text-xs font-semibold whitespace-nowrap shadow-md group-hover:bg-[#8e6828] transition">
+                      {cat.name}
+                    </span>
+                  </Link>
+                </motion.div>
               ))}
             </div>
           </div>

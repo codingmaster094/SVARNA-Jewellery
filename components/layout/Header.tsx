@@ -131,7 +131,7 @@ export default function Header() {
       }`}
     >
       {/* Tier 1: White Utility Bar */}
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 h-16 md:h-[72px] flex items-center justify-between gap-4">
+      <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 h-16 md:h-[72px] flex items-center justify-between gap-4">
         {/* Left: Hamburger (mobile) + Logo */}
         <div className="flex items-center gap-2">
           <button
@@ -354,7 +354,7 @@ export default function Header() {
 
       {/* Tier 2: Warm Sand Category Navigation Bar (Desktop) */}
       <div className="hidden lg:block relative bg-blush border-t border-[#ebd9c3]">
-        <nav className="max-w-[1440px] mx-auto px-6 h-11 flex items-center justify-center gap-7 xl:gap-9 text-[12px] font-medium tracking-[0.08em] uppercase text-[#1a1a1a]">
+        <nav className="max-w-[1600px] mx-auto px-6 h-11 flex items-center justify-center gap-7 xl:gap-9 text-[12px] font-medium tracking-[0.08em] uppercase text-[#1a1a1a]">
           <div
             className="h-full flex items-center"
             onMouseEnter={openMegaMenu}

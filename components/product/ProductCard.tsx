@@ -24,8 +24,8 @@ export default function ProductCard({ product }: { product: ProductDTO }) {
 
   return (
     <div className="group flex flex-col">
-      {/* ORRA-style soft gray/off-white portrait tile */}
-      <div className="relative aspect-[4/5] bg-tile rounded-[10px] overflow-hidden">
+      {/* ORRA-style soft gray/off-white compact square tile */}
+      <div className="relative aspect-square bg-tile rounded-[10px] overflow-hidden">
         <Link href={`/product/${product.slug}`} className="block w-full h-full">
           <Image
             src={product.images?.[0] || "/images/placeholder.jpg"}

@@ -1,7 +1,6 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight } from "lucide-react";
 import { connectDB } from "@/lib/db";
 import Banner from "@/models/Banner";
 import Category from "@/models/Category";
@@ -16,6 +15,7 @@ import ReelsCarousel, { ReelItem } from "@/components/home/ReelsCarousel";
 import TestimonialsAndTrust from "@/components/home/Testimonials";
 import {
   ProductCarouselRow,
+  ShopByCategoriesSection,
   LatestIntroductionsSplit,
   CollectionsPeekCarousel,
   MostLovedTabbedCarousel,
@@ -23,6 +23,11 @@ import {
   OccasionsSection,
   HelpAndExploreSection,
 } from "@/components/home/OrraSections";
+import ScrollZoomShowcase from "@/components/home/ScrollZoomShowcase";
+import {
+  ParallaxIntroSection,
+  StickyChaptersShowcase,
+} from "@/components/home/VeroniqueSections";
 import { ProductDTO } from "@/types/store";
 
 export const dynamic = "force-dynamic";
@@ -129,8 +134,6 @@ export default async function HomePage() {
     // Graceful fallback when MONGODB_URI is not configured yet
   }
 
-  const topTwoCategories = categories.slice(0, 2);
-  const nextFourCategories = categories.slice(2, 6);
   const allProductsCombined =
     mostLovedCatalog.length > 0
       ? mostLovedCatalog
@@ -182,86 +185,20 @@ export default async function HomePage() {
         underline
       />
 
-      {/* 3. Shop By Categories — ORRA Asymmetric 2+4 Bento Grid (White Band) */}
-      {categories.length > 0 && (
-        <section className="bg-white py-12 sm:py-16">
-          <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 space-y-8">
-            <div className="text-center space-y-2">
-              <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#1a1a1a]">
-                Shop By Categories
-              </h2>
-              <p className="text-xs sm:text-sm text-muted">
-                Find your perfect sparkle across every signature category.
-              </p>
-            </div>
-
-            <div className="space-y-4 sm:space-y-5">
-              {/* Row 1: 2 Wide Landscape Cards */}
-              {topTwoCategories.length > 0 && (
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
-                  {topTwoCategories.map((cat) => (
-                    <Link
-                      key={cat._id}
-                      href={`/category/${cat.slug}`}
-                      className="group relative aspect-[16/9] sm:aspect-[16/8.5] rounded-xl overflow-hidden bg-tile shadow-sm"
-                    >
-                      <Image
-                        src={cat.image || "/images/placeholder.jpg"}
-                        alt={cat.name}
-                        fill
-                        sizes="(max-width: 640px) 100vw, 50vw"
-                        className="object-cover group-hover:scale-105 transition-transform duration-500"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
-                      <div className="absolute bottom-5 left-5 sm:bottom-6 sm:left-6 text-white space-y-1">
-                        <h3 className="font-heading text-xl sm:text-2xl font-bold">
-                          {cat.name}
-                        </h3>
-                        <span className="inline-flex items-center gap-1 text-[11px] uppercase tracking-widest font-semibold text-white/90 group-hover:text-accent transition">
-                          Explore <ArrowRight className="w-3.5 h-3.5" />
-                        </span>
-                      </div>
-                    </Link>
-                  ))}
-                </div>
-              )}
-
-              {/* Row 2: 4 Smaller Cards */}
-              {nextFourCategories.length > 0 && (
-                <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-                  {nextFourCategories.map((cat) => (
-                    <Link
-                      key={cat._id}
-                      href={`/category/${cat.slug}`}
-                      className="group relative aspect-[4/3] rounded-xl overflow-hidden bg-tile shadow-sm"
-                    >
-                      <Image
-                        src={cat.image || "/images/placeholder.jpg"}
-                        alt={cat.name}
-                        fill
-                        sizes="(max-width: 1024px) 50vw, 25vw"
-                        className="object-cover group-hover:scale-105 transition-transform duration-500"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
-                      <div className="absolute bottom-4 left-4 text-white space-y-0.5">
-                        <h3 className="font-heading text-lg sm:text-xl font-bold">
-                          {cat.name}
-                        </h3>
-                        <span className="inline-flex items-center gap-1 text-[10px] uppercase tracking-widest font-semibold text-white/90 group-hover:text-accent transition">
-                          Explore <ArrowRight className="w-3 h-3" />
-                        </span>
-                      </div>
-                    </Link>
-                  ))}
-                </div>
-              )}
-            </div>
-          </div>
-        </section>
-      )}
+      {/* 3. Shop By Categories — Scroll Zoom Bento Grid (White Band) */}
+      <ShopByCategoriesSection categories={categories} />
 
       {/* 4. Latest Introductions (2-Column Split on Warm Cream Band) */}
       <LatestIntroductionsSplit products={newArrivals} />
+
+      {/* Scroll-Triggered Parallax Intro Frames (Veronique-et-Cie Style) */}
+      <ParallaxIntroSection />
+
+      {/* Scroll-Triggered Zoom Product Showcase (Veronique-et-Cie Style) */}
+      <ScrollZoomShowcase />
+
+      {/* Sticky Split-Reveal Product Chapters (Veronique-et-Cie Style) */}
+      <StickyChaptersShowcase />
 
       {/* 5. Our Collections (Center-Focused Peek Carousel on White Band) */}
       <CollectionsPeekCarousel collections={collections} />
@@ -280,17 +217,24 @@ export default async function HomePage() {
         <ReelsCarousel reels={reels} />
       </div>
 
-      {/* 9. Svarna Promises — 6 Circular Gold-Bordered Badges */}
-      <PromisesStrip />
+      {/* 9–12. Sticky Section-Over-Section Curtain Stack */}
+      <div className="relative">
+        <div className="lg:sticky lg:top-0 z-10">
+          <PromisesStrip />
+        </div>
 
-      {/* 10. Extraordinary Gifts for Every Occasion */}
-      <OccasionsSection />
+        <div className="relative lg:sticky lg:top-0 z-20 rounded-t-3xl overflow-hidden shadow-[0_-18px_45px_rgba(0,0,0,0.08)]">
+          <OccasionsSection />
+        </div>
 
-      {/* 11. Hear From Our Customers */}
-      <TestimonialsAndTrust />
+        <div className="relative lg:sticky lg:top-0 z-30 rounded-t-3xl overflow-hidden shadow-[0_-18px_45px_rgba(0,0,0,0.08)]">
+          <TestimonialsAndTrust />
+        </div>
 
-      {/* 12. Help CTA Cards + Explore More Timeless Designs (6-col Gold Pills) */}
-      <HelpAndExploreSection categories={categories} />
+        <div className="relative z-40 rounded-t-3xl overflow-hidden shadow-[0_-18px_45px_rgba(0,0,0,0.1)] bg-white">
+          <HelpAndExploreSection categories={categories} />
+        </div>
+      </div>
     </div>
   );
 }
