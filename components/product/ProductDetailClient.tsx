@@ -127,13 +127,15 @@ export default function ProductDetailClient({
   }, [product._id]);
 
   const isRingCategory = product.categorySlug === "rings";
+  const showRingPersonalization =
+    isRingCategory && Boolean(product.customization?.allowEngraving);
 
   const engravingFee =
-    isRingCategory && engravingText.trim() && product.customization?.allowEngraving
-      ? product.customization.engravingFee || 199
+    showRingPersonalization && engravingText.trim()
+      ? product.customization?.engravingFee || 199
       : 0;
   const giftWrapFee =
-    isRingCategory && giftWrap && product.customization?.allowGiftWrap
+    showRingPersonalization && giftWrap && product.customization?.allowGiftWrap
       ? product.customization.giftWrapFee || 99
       : 0;
   const customizationFee = engravingFee + giftWrapFee;
@@ -224,8 +226,7 @@ export default function ProductDetailClient({
           images={product.images}
           name={product.name}
           videoUrl={product.videoUrl}
-          engravingText={isRingCategory ? engravingText : ""}
-          engravingColor={selectedColor}
+          engravingText={showRingPersonalization ? engravingText : ""}
         />
 
         <div className="space-y-6">
@@ -368,8 +369,8 @@ export default function ProductDetailClient({
             </div>
           </div>
 
-          {/* Jewellery Customization — Rings Category Only */}
-          {isRingCategory && (
+          {/* Jewellery Customization — Rings with Inner-Band Engraving Only */}
+          {showRingPersonalization && (
             <div className="p-4 rounded-2xl bg-blush/55 border border-accent/30 space-y-4">
               <div className="flex items-center gap-2 text-primary font-semibold text-sm">
                 <Sparkles className="w-4 h-4 text-accent" />
