@@ -1,9 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Play, X, Film } from "lucide-react";
+import { Film } from "lucide-react";
 
 export interface ReelItem {
   _id: string;
@@ -17,9 +17,22 @@ export interface ReelItem {
   } | null;
 }
 
-export default function ReelsCarousel({ reels }: { reels: ReelItem[] }) {
-  const [activeReel, setActiveReel] = useState<ReelItem | null>(null);
+function getReelHref(reel: ReelItem): string {
+  if (reel.product?.slug) return `/product/${reel.product.slug}`;
+  const t = `${reel.title} ${reel.caption || ""}`.toLowerCase();
+  if (t.includes("gift")) return "/category/gifting";
+  if (t.includes("bridal")) return "/category/bridal-sets";
+  if (t.includes("jhumka") || t.includes("earring")) return "/category/earrings";
+  if (t.includes("necklace")) return "/category/necklaces";
+  if (t.includes("bangle") || t.includes("kada")) return "/category/bangles";
+  if (t.includes("bracelet")) return "/category/bracelets";
+  if (t.includes("anklet")) return "/category/anklets";
+  if (t.includes("maang")) return "/category/maangtikka";
+  if (t.includes("ring") || t.includes("diamond")) return "/category/rings";
+  return "/shop";
+}
 
+export default function ReelsCarousel({ reels }: { reels: ReelItem[] }) {
   if (reels.length === 0) return null;
 
   return (
@@ -37,23 +50,31 @@ export default function ReelsCarousel({ reels }: { reels: ReelItem[] }) {
 
       <div className="flex gap-4 overflow-x-auto pb-3 snap-x">
         {reels.map((reel) => (
-          <button
+          <Link
             key={reel._id}
-            type="button"
-            onClick={() => setActiveReel(reel)}
-            className="group relative w-52 sm:w-60 aspect-[9/14] rounded-2xl overflow-hidden border border-accent/30 bg-black shrink-0 snap-start text-left shadow-md"
+            href={getReelHref(reel)}
+            className="group relative w-52 sm:w-60 aspect-[9/14] rounded-2xl overflow-hidden border border-accent/30 bg-black shrink-0 snap-start text-left shadow-md block"
           >
-            <Image
-              src={reel.thumbnailUrl}
-              alt={reel.title}
-              fill
-              sizes="240px"
-              className="object-cover group-hover:scale-105 transition-transform duration-500 opacity-90"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/90 text-primary flex items-center justify-center shadow-lg group-hover:scale-110 transition">
-              <Play className="w-5 h-5 fill-primary ml-0.5" />
-            </div>
+            {reel.videoUrl ? (
+              <video
+                src={reel.videoUrl}
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="auto"
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+            ) : (
+              <Image
+                src={reel.thumbnailUrl}
+                alt={reel.title}
+                fill
+                sizes="240px"
+                className="object-cover group-hover:scale-105 transition-transform duration-500 opacity-90"
+              />
+            )}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent pointer-events-none" />
             <div className="absolute bottom-3 inset-x-3 text-white">
               <p className="font-semibold text-sm line-clamp-1">{reel.title}</p>
               {reel.caption && (
@@ -62,60 +83,9 @@ export default function ReelsCarousel({ reels }: { reels: ReelItem[] }) {
                 </p>
               )}
             </div>
-          </button>
+          </Link>
         ))}
       </div>
-
-      {/* Modal Player */}
-      {activeReel && (
-        <div className="fixed inset-0 z-[85] flex items-center justify-center p-4">
-          <div
-            className="fixed inset-0 bg-black/75 backdrop-blur-sm"
-            onClick={() => setActiveReel(null)}
-          />
-          <div className="relative z-10 w-full max-w-sm bg-primary rounded-3xl overflow-hidden border border-accent/50 shadow-2xl">
-            <button
-              type="button"
-              onClick={() => setActiveReel(null)}
-              aria-label="Close video"
-              className="absolute top-3 right-3 z-20 p-2 rounded-full bg-black/50 text-white hover:bg-black/80"
-            >
-              <X className="w-5 h-5" />
-            </button>
-            <div className="aspect-[9/14] bg-black">
-              <video
-                src={activeReel.videoUrl}
-                poster={activeReel.thumbnailUrl}
-                controls
-                autoPlay
-                playsInline
-                className="w-full h-full object-cover"
-              />
-            </div>
-            <div className="p-4 bg-white flex items-center justify-between gap-3">
-              <div className="min-w-0">
-                <p className="font-semibold text-sm text-primary truncate">
-                  {activeReel.title}
-                </p>
-                {activeReel.caption && (
-                  <p className="text-xs text-muted truncate">
-                    {activeReel.caption}
-                  </p>
-                )}
-              </div>
-              {activeReel.product?.slug && (
-                <Link
-                  href={`/product/${activeReel.product.slug}`}
-                  onClick={() => setActiveReel(null)}
-                  className="px-4 py-2 rounded-full bg-primary text-cream text-xs font-semibold shrink-0"
-                >
-                  Shop Piece
-                </Link>
-              )}
-            </div>
-          </div>
-        </div>
-      )}
     </section>
   );
 }
