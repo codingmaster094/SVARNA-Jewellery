@@ -48,8 +48,10 @@ export default function EarringTryOnModal({
   const [offsetX, setOffsetX] = useState(0);
   const [cameraError, setCameraError] = useState<string | null>(null);
   const [cameraReady, setCameraReady] = useState(false);
+  const [selfieUrl, setSelfieUrl] = useState<string | null>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const streamRef = useRef<MediaStream | null>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const stopCamera = () => {
     if (streamRef.current) {
@@ -70,16 +72,30 @@ export default function EarringTryOnModal({
       setCameraError(null);
       setCameraReady(false);
       try {
-        if (!navigator.mediaDevices?.getUserMedia) {
+        if (typeof window !== "undefined" && !window.isSecureContext) {
           setCameraError(
-            "Camera access is not supported in this browser. Please use Try on Model."
+            "Live camera streaming requires HTTPS (works on Vercel & localhost). On local HTTP, tap 'Take Selfie / Upload Photo' below!"
           );
           return;
         }
-        const stream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: "user", width: { ideal: 720 }, height: { ideal: 960 } },
-          audio: false,
-        });
+        if (!navigator.mediaDevices?.getUserMedia) {
+          setCameraError(
+            "Camera streaming is not supported in this browser. Tap 'Take Selfie / Upload Photo' below!"
+          );
+          return;
+        }
+        let stream: MediaStream;
+        try {
+          stream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: "user" },
+            audio: false,
+          });
+        } catch {
+          stream = await navigator.mediaDevices.getUserMedia({
+            video: true,
+            audio: false,
+          });
+        }
         if (cancelled) {
           stream.getTracks().forEach((t) => t.stop());
           return;
@@ -87,13 +103,19 @@ export default function EarringTryOnModal({
         streamRef.current = stream;
         if (videoRef.current) {
           videoRef.current.srcObject = stream;
-          await videoRef.current.play();
+          try {
+            await videoRef.current.play();
+          } catch {
+            // autoPlay attribute handles playback on some mobile browsers
+          }
           setCameraReady(true);
         }
-      } catch {
+      } catch (err) {
         if (!cancelled) {
+          const msg =
+            err instanceof Error ? err.message : "Camera permission denied";
           setCameraError(
-            "Camera permission denied or no camera found. You can still try on with our Model!"
+            `Could not start live camera (${msg}). You can tap 'Take Selfie / Upload Photo' below or switch to Model View!`
           );
         }
       }
@@ -207,34 +229,68 @@ export default function EarringTryOnModal({
               </>
             ) : (
               <>
-                <video
-                  ref={videoRef}
-                  autoPlay
-                  playsInline
-                  muted
-                  className="w-full h-full object-cover scale-x-[-1]"
+                {selfieUrl ? (
+                  <Image
+                    src={selfieUrl}
+                    alt="Your selfie try-on"
+                    fill
+                    unoptimized
+                    sizes="480px"
+                    className="object-cover"
+                  />
+                ) : (
+                  <video
+                    ref={videoRef}
+                    autoPlay
+                    playsInline
+                    muted
+                    className="w-full h-full object-cover scale-x-[-1]"
+                  />
+                )}
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  accept="image/*"
+                  capture="user"
+                  className="hidden"
+                  onChange={(e) => {
+                    const file = e.target.files?.[0];
+                    if (file) {
+                      setSelfieUrl(URL.createObjectURL(file));
+                      setCameraError(null);
+                    }
+                  }}
                 />
-                {!cameraReady && !cameraError && (
+                {!selfieUrl && !cameraReady && !cameraError && (
                   <div className="absolute inset-0 flex items-center justify-center text-white text-xs">
                     Starting camera...
                   </div>
                 )}
-                {cameraError && (
+                {!selfieUrl && cameraError && (
                   <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-black/80 text-white space-y-3">
                     <Camera className="w-8 h-8 text-accent" />
                     <p className="text-xs sm:text-sm leading-relaxed">
                       {cameraError}
                     </p>
-                    <button
-                      type="button"
-                      onClick={() => setMode("model")}
-                      className="px-4 py-2 rounded-full bg-white text-black text-xs font-semibold"
-                    >
-                      Switch to Model View
-                    </button>
+                    <div className="flex flex-wrap items-center justify-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => fileInputRef.current?.click()}
+                        className="px-4 py-2 rounded-full bg-accent text-black text-xs font-semibold"
+                      >
+                        Take Selfie / Upload Photo
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setMode("model")}
+                        className="px-4 py-2 rounded-full bg-white text-black text-xs font-semibold"
+                      >
+                        Model View
+                      </button>
+                    </div>
                   </div>
                 )}
-                {cameraReady && (
+                {(cameraReady || selfieUrl) && (
                   <>
                     {/* Subtle Face Alignment Guide */}
                     <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
