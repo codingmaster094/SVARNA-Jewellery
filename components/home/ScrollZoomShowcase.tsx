@@ -51,7 +51,7 @@ export default function ScrollZoomShowcase() {
         >
           <div>
             <p className="text-[11px] uppercase tracking-[0.22em] text-accent font-semibold mb-2">
-              The Svarna Atelier
+              The Svarna Studio
             </p>
             <h2 className="font-heading text-2xl sm:text-4xl lg:text-5xl font-bold leading-tight">
               Where Heirloom Craftsmanship Comes Alive
@@ -76,7 +76,7 @@ export default function ScrollZoomShowcase() {
             >
               <Image
                 src={src}
-                alt="Svarna atelier piece"
+                alt="Svarna studio piece"
                 fill
                 sizes="180px"
                 className="object-cover"
@@ -96,7 +96,7 @@ export default function ScrollZoomShowcase() {
             >
               <Image
                 src={src}
-                alt="Svarna atelier piece"
+                alt="Svarna studio piece"
                 fill
                 sizes="180px"
                 className="object-cover"

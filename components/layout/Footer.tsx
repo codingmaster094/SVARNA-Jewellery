@@ -68,7 +68,7 @@ export default function Footer() {
               SVARNA
             </h3>
             <p className="text-[11px] uppercase tracking-[0.2em] text-accent mt-1">
-              Fine Jewellery Atelier
+              Fine Jewellery Studio
             </p>
           </div>
           <p className="text-xs text-white/65 leading-relaxed">

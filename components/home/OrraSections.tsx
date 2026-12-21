@@ -172,7 +172,7 @@ export function LatestIntroductionsSplit({
           <div className="flex items-end justify-between">
             <div>
               <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#1a1a1a]">
-                Fresh From Our Atelier
+                Fresh From Our Studio
               </h2>
               <p className="text-xs sm:text-sm text-muted mt-1">
                 Handcrafted new designs curated for timeless elegance.

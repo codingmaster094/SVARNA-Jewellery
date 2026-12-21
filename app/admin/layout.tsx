@@ -57,7 +57,7 @@ export default async function AdminLayout({
                 SVARNA
               </p>
               <p className="text-[10px] uppercase tracking-widest text-accent mt-1">
-                Admin Atelier
+                Admin Panel
               </p>
             </div>
           </div>
