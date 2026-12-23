@@ -6,7 +6,7 @@ import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, Sparkles } from "lucide-react";
 
-export const MEGA_CATEGORIES = [
+export const MEGA_CATEGORIES = [  
   {
     name: "Necklaces",
     slug: "necklaces",
