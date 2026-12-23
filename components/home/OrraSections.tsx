@@ -87,7 +87,7 @@ export function ProductCarouselRow({
 
   return (
     <section className={`${bandClass} py-12 sm:py-14`}>
-      <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 space-y-7">
+      <div className="w-full px-4 sm:px-6 lg:px-[60px] space-y-7">
         <div className="text-center space-y-2">
           <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#1a1a1a]">
             {title}
@@ -137,7 +137,7 @@ export function LatestIntroductionsSplit({
 
   return (
     <section className="bg-cream-band py-12 sm:py-16">
-      <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+      <div className="w-full px-4 sm:px-6 lg:px-[60px] grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
         {/* Left Vertical Editorial Promo Banner */}
         <Link
           href="/shop?sort=newest"
@@ -295,7 +295,7 @@ export function ShopByCategoriesSection({
 
   return (
     <section className="bg-white py-12 sm:py-16 overflow-hidden">
-      <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 space-y-8">
+      <div className="w-full px-4 sm:px-6 lg:px-[60px] space-y-8">
         <div className="text-center space-y-2.5">
           <div className="flex items-center justify-center gap-4 max-w-md mx-auto">
             <span className="h-px flex-1 bg-[#1a1a1a]/30" />
@@ -384,7 +384,7 @@ export function CollectionsPeekCarousel({
   return (
     <section ref={containerRef} className="relative lg:h-[300vh] bg-white">
       <div className="lg:sticky lg:top-0 lg:h-screen flex flex-col justify-center overflow-hidden py-12 sm:py-16">
-        <div className="max-w-[1600px] w-full mx-auto px-4 sm:px-6 lg:px-10 space-y-8">
+        <div className="max-w-[1600px] w-full mx-auto px-4 sm:px-6 lg:px-[60px] space-y-8">
           <div className="text-center space-y-2">
             <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#1a1a1a]">
               Our Collections
@@ -557,7 +557,7 @@ export function MostLovedTabbedCarousel({
 
   return (
     <section className="bg-cream-band py-12 sm:py-16">
-      <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 space-y-7">
+      <div className="w-full px-4 sm:px-6 lg:px-[60px] space-y-7">
         <div className="text-center space-y-2">
           <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#1a1a1a]">
             Our Most Loved Designs
@@ -627,7 +627,7 @@ const PROMISES = [
 export function PromisesStrip() {
   return (
     <section className="bg-cream-band py-12 sm:py-14 border-y border-[#eee6da]">
-      <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 space-y-8">
+      <div className="w-full px-4 sm:px-6 lg:px-[60px] space-y-8">
         <div className="text-center space-y-2">
           <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#1a1a1a]">
             Svarna Promises – Excellence You Can Trust
@@ -688,7 +688,7 @@ const OCCASIONS = [
 export function OccasionsSection() {
   return (
     <section className="bg-white py-12 sm:py-16">
-      <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 space-y-8">
+      <div className="w-full px-4 sm:px-6 lg:px-[60px] space-y-8">
         <div className="text-center space-y-2">
           <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#1a1a1a]">
             Extraordinary Gifts for Every Occasion
@@ -744,7 +744,7 @@ export function HelpAndExploreSection({
     <>
       {/* Concierge Help Cards (White Band) */}
       <section className="bg-white py-12 sm:py-14">
-        <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 space-y-7">
+        <div className="w-full px-4 sm:px-6 lg:px-[60px] space-y-7">
           <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#1a1a1a] text-center">
             Find Your Perfect Sparkle – We&apos;re Here to Help!
           </h2>
@@ -796,7 +796,7 @@ export function HelpAndExploreSection({
       {/* Explore More Timeless Designs (6-Column Gold Pill Category Grid) */}
       {topSix.length > 0 && (
         <section className="bg-cream-band py-12 sm:py-16">
-          <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 space-y-8">
+          <div className="w-full px-4 sm:px-6 lg:px-[60px] space-y-8">
             <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#1a1a1a] text-center">
               Explore More Timeless Designs
             </h2>

@@ -47,7 +47,7 @@ export default function HeroSlider({ banners }: { banners: BannerItem[] }) {
   }, [slides.length, index, intervalMs]);
 
   return (
-    <section className="relative w-full overflow-hidden min-h-[520px] sm:min-h-[600px] lg:h-[calc(100vh-116px)] lg:min-h-[640px] flex items-center bg-[#1c1614] text-white">
+    <section className="relative w-full overflow-hidden min-h-[520px] sm:min-h-[600px] lg:h-[calc(100vh-116px)] lg:min-h-[640px] flex items-end bg-[#1c1614] text-white">
       {/* Full-bleed background banner image */}
       <AnimatePresence mode="wait">
         <motion.div
@@ -74,7 +74,7 @@ export default function HeroSlider({ banners }: { banners: BannerItem[] }) {
       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent md:bg-gradient-to-r md:from-black/75 md:via-black/35 md:to-transparent" />
 
       {/* Foreground Content */}
-      <div className="relative z-10 max-w-[1600px] mx-auto w-full px-4 sm:px-16 lg:px-20 pt-12 pb-16 md:py-20">
+      <div className="relative z-10 w-full px-4 sm:px-6 lg:px-[60px] pb-12 md:pb-16">
         <AnimatePresence mode="wait">
           <motion.div
             key={current._id}
@@ -84,12 +84,7 @@ export default function HeroSlider({ banners }: { banners: BannerItem[] }) {
             transition={{ duration: 0.35 }}
             className="max-w-lg space-y-4"
           >
-            {current.badgeText && (
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[4px] bg-white/15 backdrop-blur-sm border border-white/30 text-blush text-[11px] font-semibold tracking-widest uppercase">
-                <Sparkles className="w-3 h-3 text-accent" />
-                {current.badgeText}
-              </span>
-            )}
+
 
             <h1 className="font-heading text-3xl sm:text-5xl lg:text-[52px] font-bold leading-tight text-white drop-shadow-md">
               {current.title}

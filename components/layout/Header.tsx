@@ -137,7 +137,7 @@ export default function Header() {
     >
       {/* Tier 1: Transparent at top on Home, Solid White on scroll or inner pages */}
       <div className={`w-full ${isTransparent ? "bg-transparent" : "bg-white"}`}>
-        <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 h-16 md:h-[72px] flex items-center justify-between gap-4">
+        <div className="w-full px-4 sm:px-6 lg:px-[60px] h-16 md:h-[72px] flex items-center justify-between gap-4">
         {/* Left: Hamburger (mobile) + Logo */}
         <div className="flex items-center gap-2">
           <button

@@ -19,7 +19,7 @@ export default function Footer() {
     <footer className="bg-black text-white mt-0 pb-20 md:pb-0">
       {/* Top Lead / Newsletter Block (ORRA Style) */}
       <div className="border-b border-white/15">
-        <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 py-12 text-center space-y-4">
+        <div className="w-full px-4 sm:px-6 lg:px-[60px] py-12 text-center space-y-4">
           <h2 className="font-heading text-2xl sm:text-3xl font-bold text-white">
             Find Your Perfect Jewellery
           </h2>
@@ -60,7 +60,7 @@ export default function Footer() {
       </div>
 
       {/* Main 5-Column Footer Grid */}
-      <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10">
+      <div className="w-full px-4 sm:px-6 lg:px-[60px] py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10">
         {/* Brand Heritage */}
         <div className="space-y-4">
           <div>
@@ -171,7 +171,7 @@ export default function Footer() {
 
       {/* Bottom Copyright Bar */}
       <div className="border-t border-white/15">
-        <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-white/55">
+        <div className="w-full px-4 sm:px-6 lg:px-[60px] py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-white/55">
           <span>
             &copy; {new Date().getFullYear()} Svarna Jewellery. All Rights Reserved.
           </span>
