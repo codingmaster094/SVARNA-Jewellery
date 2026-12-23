@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
 import {
   Search,
   Heart,
@@ -51,8 +51,11 @@ interface Suggestion {
 
 export default function Header() {
   const router = useRouter();
+  const pathname = usePathname();
+  const isHome = pathname === "/";
   const { user, cartCount, setMiniCartOpen, wishlistIds, logout } = useStore();
   const [scrolled, setScrolled] = useState(false);
+  const isTransparent = isHome && !scrolled;
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [megaMenuOpen, setMegaMenuOpen] = useState(false);
   const [profileMenuOpen, setProfileMenuOpen] = useState(false);
@@ -127,18 +130,12 @@ export default function Header() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 w-full ${
-        scrolled
-          ? "bg-white text-[#1a1a1a] shadow-md"
-          : "bg-transparent text-white"
+      className={`${isHome ? "fixed top-0 left-0 right-0" : "sticky top-0"} z-50 w-full ${
+        isTransparent ? "bg-transparent text-white" : "bg-white text-[#1a1a1a] shadow-md"
       }`}
     >
-      {/* Tier 1: Transparent at top, Solid White on scroll */}
-      <div
-        className={`w-full ${
-          scrolled ? "bg-white" : "bg-transparent"
-        }`}
-      >
+      {/* Tier 1: Transparent at top on Home, Solid White on scroll or inner pages */}
+      <div className={`w-full ${isTransparent ? "bg-transparent" : "bg-white"}`}>
         <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 h-16 md:h-[72px] flex items-center justify-between gap-4">
         {/* Left: Hamburger (mobile) + Logo */}
         <div className="flex items-center gap-2">
@@ -392,6 +389,14 @@ export default function Header() {
           </button>
         </form>
       </div>
+
+      {/* MegaMenu Dropdown */}
+      <MegaMenu
+        open={megaMenuOpen}
+        onClose={() => setMegaMenuOpen(false)}
+        onMouseEnter={openMegaMenu}
+        onMouseLeave={closeMegaMenuDelayed}
+      />
 
       {/* Tier 2: Moved into Tier 1 */}
       <div className="hidden">
