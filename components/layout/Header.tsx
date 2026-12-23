@@ -80,6 +80,7 @@ export default function Header() {
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
@@ -149,14 +150,22 @@ export default function Header() {
           </button>
 
           <Link href="/" className="flex items-center shrink-0 group">
-            <div className="relative w-28 h-11 sm:w-36 sm:h-14 md:w-44 md:h-16 overflow-hidden">
+            <div className="relative w-48 h-14 sm:w-56 sm:h-16 md:w-64 md:h-20">
               <Image
-                src="/images/svarna-logo.png"
+                key={isTransparent ? "logo-white" : "logo-gold"}
+                src={
+                  isTransparent
+                    ? "/images/svarna-logo-white.png?v=2"
+                    : "/images/svarna-logo.png?v=2"
+                }
                 alt="Svarna Jewellery"
                 fill
                 priority
-                sizes="180px"
-                className="object-contain mix-blend-multiply scale-[1.8] group-hover:scale-[1.86] transition-transform duration-200"
+                unoptimized
+                sizes="256px"
+                className={`object-contain scale-125 group-hover:scale-[1.3] transition-transform duration-200 ${
+                  isTransparent ? "" : "mix-blend-multiply"
+                }`}
               />
             </div>
           </Link>
