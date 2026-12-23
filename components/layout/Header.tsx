@@ -127,12 +127,18 @@ export default function Header() {
 
   return (
     <header
-      className={`sticky top-0 z-50 w-full bg-white transition-shadow duration-300 ${
-        scrolled ? "shadow-md" : "border-b border-[#ece7df]"
+      className={`fixed top-0 left-0 right-0 z-50 w-full ${
+        scrolled
+          ? "bg-white text-[#1a1a1a] shadow-md"
+          : "bg-transparent text-white"
       }`}
     >
-      {/* Tier 1: Solid White Utility Bar */}
-      <div className="w-full bg-white border-b border-[#ece7df]">
+      {/* Tier 1: Transparent at top, Solid White on scroll */}
+      <div
+        className={`w-full ${
+          scrolled ? "bg-white" : "bg-transparent"
+        }`}
+      >
         <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 h-16 md:h-[72px] flex items-center justify-between gap-4">
         {/* Left: Hamburger (mobile) + Logo */}
         <div className="flex items-center gap-2">
@@ -159,8 +165,40 @@ export default function Header() {
           </Link>
         </div>
 
-        {/* Center: Pill Search Bar (Desktop) */}
-        <div ref={searchRef} className="relative flex-1 max-w-md hidden md:block">
+        {/* Center: Navigation Menu (Desktop) */}
+        <nav className="hidden lg:flex items-center justify-center gap-5 xl:gap-7 text-[11px] font-medium tracking-[0.08em] uppercase">
+          <div
+            className="h-full flex items-center"
+            onMouseEnter={openMegaMenu}
+            onMouseLeave={closeMegaMenuDelayed}
+          >
+            <button
+              type="button"
+              onClick={() => setMegaMenuOpen((prev) => !prev)}
+              className="flex items-center gap-1 hover:opacity-75 transition py-2"
+            >
+              <span>Shop Jewellery</span>
+              <ChevronDown
+                className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                  megaMenuOpen ? "rotate-180" : ""
+                }`}
+              />
+            </button>
+          </div>
+
+          {SECONDARY_NAV.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="hover:opacity-75 transition whitespace-nowrap"
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+
+        {/* Hidden search ref placeholder */}
+        <div ref={searchRef} className="hidden">
           <form onSubmit={handleSearchSubmit} className="relative">
             <input
               type="text"
@@ -216,7 +254,7 @@ export default function Header() {
         <div className="flex items-center gap-2 sm:gap-5">
           <Link
             href="/track-order"
-            className="hidden lg:inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-wider uppercase text-[#1a1a1a] hover:text-accent transition"
+            className="hidden lg:inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-wider uppercase hover:text-accent transition"
           >
             <MapPin className="w-4 h-4" />
             <span>Track</span>
@@ -226,7 +264,7 @@ export default function Header() {
             href="/account/wishlist"
             prefetch={false}
             aria-label="Wishlist"
-            className="relative p-1.5 rounded-full hover:bg-tile text-[#1a1a1a] transition"
+            className="relative p-1.5 rounded-full hover:bg-black/10 transition"
           >
             <Heart className="w-5 h-5 stroke-[1.6]" />
             {wishlistIds.length > 0 && (
@@ -240,7 +278,7 @@ export default function Header() {
             type="button"
             onClick={() => setMiniCartOpen(true)}
             aria-label="Open shopping bag"
-            className="relative p-1.5 rounded-full hover:bg-tile text-[#1a1a1a] transition"
+            className="relative p-1.5 rounded-full hover:bg-black/10 transition"
           >
             <ShoppingBag className="w-5 h-5 stroke-[1.6]" />
             {cartCount > 0 && (
@@ -355,8 +393,8 @@ export default function Header() {
         </form>
       </div>
 
-      {/* Tier 2: Primary Color Category Navigation Bar (Desktop) */}
-      <div className="hidden lg:block relative bg-primary border-t border-primary/80">
+      {/* Tier 2: Moved into Tier 1 */}
+      <div className="hidden">
         <nav className="max-w-[1600px] mx-auto px-6 h-11 flex items-center justify-center gap-7 xl:gap-9 text-[12px] font-medium tracking-[0.08em] uppercase text-white">
           <div
             className="h-full flex items-center"
