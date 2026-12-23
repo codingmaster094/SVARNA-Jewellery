@@ -1,3 +1,4 @@
+@import url("https://api.fontshare.com/v2/css?f[]=switzer@300,400,500,600,700&display=swap");
 @import "tailwindcss";
 
 :root {
@@ -39,12 +40,12 @@ html {
 body {
   background-color: var(--svarna-bg);
   color: var(--svarna-text);
-  font-family: var(--font-poppins), system-ui, sans-serif;
+  font-family: "Switzer", system-ui, sans-serif;
   overflow-x: hidden;
 }
 
 h1, h2, h3, h4, .font-heading {
-  font-family: var(--font-cormorant), Georgia, serif;
+  font-family: "Switzer", system-ui, sans-serif;
 }
 
 .font-script {

@@ -28,6 +28,7 @@ interface AdminProduct {
   sizes: string[];
   variants?: VariantRow[];
   images: string[];
+  colorImages?: Array<{ color: string; images: string[] }>;
 }
 
 const EMPTY_FORM = {
@@ -42,6 +43,9 @@ const EMPTY_FORM = {
   color: "Gold",
   sizesText: "Free Size",
   imageUrl: "",
+  goldImagesText: "",
+  roseGoldImagesText: "",
+  silverImagesText: "",
 };
 
 export default function AdminProductsPage() {
@@ -90,6 +94,41 @@ export default function AdminProductsPage() {
     }
   };
 
+  const handleColorUpload = async (
+    field: "goldImagesText" | "roseGoldImagesText" | "silverImagesText",
+    files: FileList | null
+  ) => {
+    if (!files || files.length === 0) return;
+    setUploading(true);
+    setMsg("");
+    const uploadedUrls: string[] = [];
+    for (const file of Array.from(files)) {
+      const fd = new FormData();
+      fd.append("file", file);
+      const res = await fetch("/api/admin/upload", { method: "POST", body: fd });
+      const json = await res.json();
+      if (json.success && json.data?.url) {
+        uploadedUrls.push(json.data.url);
+      }
+    }
+    if (uploadedUrls.length > 0) {
+      setForm((prev) => {
+        const existing = prev[field]
+          .split(",")
+          .map((s) => s.trim())
+          .filter(Boolean);
+        return {
+          ...prev,
+          [field]: [...existing, ...uploadedUrls].join(", "),
+        };
+      });
+      setMsg(`Uploaded ${uploadedUrls.length} image(s)!`);
+    } else {
+      setMsg("Upload failed");
+    }
+    setUploading(false);
+  };
+
   const openCreate = () => {
     setEditingId(null);
     setForm(EMPTY_FORM);
@@ -111,9 +150,17 @@ export default function AdminProductsPage() {
       color: p.color || "Gold",
       sizesText: (p.sizes || ["Free Size"]).join(", "),
       imageUrl: p.images?.[0] || "",
+      goldImagesText:
+        p.colorImages?.find((c) => c.color === "Gold")?.images?.join(", ") || "",
+      roseGoldImagesText:
+        p.colorImages?.find((c) => c.color === "Rose Gold")?.images?.join(", ") ||
+        "",
+      silverImagesText:
+        p.colorImages?.find((c) => c.color === "Silver")?.images?.join(", ") || "",
     });
     setVariants(p.variants || []);
     setShowForm(true);
+    document.querySelector("main")?.scrollTo({ top: 0, behavior: "smooth" });
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
@@ -132,6 +179,30 @@ export default function AdminProductsPage() {
       .map((s) => s.trim())
       .filter(Boolean);
 
+    const colorImages = [
+      {
+        color: "Gold",
+        images: form.goldImagesText
+          .split(",")
+          .map((s) => s.trim())
+          .filter(Boolean),
+      },
+      {
+        color: "Rose Gold",
+        images: form.roseGoldImagesText
+          .split(",")
+          .map((s) => s.trim())
+          .filter(Boolean),
+      },
+      {
+        color: "Silver",
+        images: form.silverImagesText
+          .split(",")
+          .map((s) => s.trim())
+          .filter(Boolean),
+      },
+    ].filter((c) => c.images.length > 0);
+
     const payload = {
       name: form.name,
       description: form.description,
@@ -144,7 +215,8 @@ export default function AdminProductsPage() {
       color: form.color,
       sizes: sizes.length > 0 ? sizes : ["Free Size"],
       variants,
-      images: [form.imageUrl || "/images/products/1g1.jpg"],
+      images: [form.imageUrl || colorImages[0]?.images[0] || "/images/placeholder.jpg"],
+      colorImages,
     };
 
     const url = editingId
@@ -345,13 +417,15 @@ export default function AdminProductsPage() {
               <label className="block text-xs font-semibold uppercase tracking-wider text-muted">
                 Primary Finish / Color
               </label>
-              <input
-                type="text"
-                placeholder="e.g. Gold, Rose Gold, Silver"
+              <select
                 value={form.color}
                 onChange={(e) => setForm({ ...form, color: e.target.value })}
-                className="w-full px-3.5 py-2 rounded-xl border border-accent/40 text-sm"
-              />
+                className="w-full px-3.5 py-2 rounded-xl border border-accent/40 text-sm bg-white"
+              >
+                <option value="Gold">Gold</option>
+                <option value="Rose Gold">Rose Gold</option>
+                <option value="Silver">Silver</option>
+              </select>
             </div>
 
             <div className="space-y-1">
@@ -401,6 +475,93 @@ export default function AdminProductsPage() {
                     className="hidden"
                   />
                 </label>
+              </div>
+            </div>
+
+            <div className="sm:col-span-2 lg:col-span-3 grid grid-cols-1 md:grid-cols-3 gap-3">
+              <div className="space-y-1">
+                <label className="block text-xs font-semibold uppercase tracking-wider text-muted">
+                  Gold Images
+                </label>
+                <div className="flex gap-2">
+                  <input
+                    value={form.goldImagesText}
+                    onChange={(e) =>
+                      setForm({ ...form, goldImagesText: e.target.value })
+                    }
+                    placeholder="/images/rings/..._1.jpg, ..."
+                    className="flex-1 min-w-0 px-3 py-2 rounded-xl border border-accent/40 text-xs"
+                  />
+                  <label className="px-3 py-2 rounded-xl border border-primary text-primary text-xs font-semibold cursor-pointer inline-flex items-center gap-1 hover:bg-blush shrink-0">
+                    <Upload className="w-3.5 h-3.5" />
+                    <span>{uploading ? "..." : "Upload"}</span>
+                    <input
+                      type="file"
+                      multiple
+                      accept="image/*"
+                      onChange={(e) =>
+                        handleColorUpload("goldImagesText", e.target.files)
+                      }
+                      className="hidden"
+                    />
+                  </label>
+                </div>
+              </div>
+              <div className="space-y-1">
+                <label className="block text-xs font-semibold uppercase tracking-wider text-muted">
+                  Rose Gold Images
+                </label>
+                <div className="flex gap-2">
+                  <input
+                    value={form.roseGoldImagesText}
+                    onChange={(e) =>
+                      setForm({ ...form, roseGoldImagesText: e.target.value })
+                    }
+                    placeholder="/images/rings/..._6.jpg, ..."
+                    className="flex-1 min-w-0 px-3 py-2 rounded-xl border border-accent/40 text-xs"
+                  />
+                  <label className="px-3 py-2 rounded-xl border border-primary text-primary text-xs font-semibold cursor-pointer inline-flex items-center gap-1 hover:bg-blush shrink-0">
+                    <Upload className="w-3.5 h-3.5" />
+                    <span>{uploading ? "..." : "Upload"}</span>
+                    <input
+                      type="file"
+                      multiple
+                      accept="image/*"
+                      onChange={(e) =>
+                        handleColorUpload("roseGoldImagesText", e.target.files)
+                      }
+                      className="hidden"
+                    />
+                  </label>
+                </div>
+              </div>
+              <div className="space-y-1">
+                <label className="block text-xs font-semibold uppercase tracking-wider text-muted">
+                  Silver Images
+                </label>
+                <div className="flex gap-2">
+                  <input
+                    value={form.silverImagesText}
+                    onChange={(e) =>
+                      setForm({ ...form, silverImagesText: e.target.value })
+                    }
+                    placeholder="/images/rings/..._11.jpg, ..."
+                    className="flex-1 min-w-0 px-3 py-2 rounded-xl border border-accent/40 text-xs"
+                  />
+                  <label className="px-3 py-2 rounded-xl border border-primary text-primary text-xs font-semibold cursor-pointer inline-flex items-center gap-1 hover:bg-blush shrink-0">
+                    <Upload className="w-3.5 h-3.5" />
+                    <span>{uploading ? "..." : "Upload"}</span>
+                    <input
+                      type="file"
+                      multiple
+                      accept="image/*"
+                      onChange={(e) =>
+                        handleColorUpload("silverImagesText", e.target.files)
+                      }
+                      className="hidden"
+                    />
+                  </label>
+                </div>
               </div>
             </div>
 

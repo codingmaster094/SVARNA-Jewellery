@@ -209,26 +209,91 @@ export default function AdminBannersPage() {
                 }
                 className="px-3 py-2 rounded-xl border border-accent/40 text-sm"
               />
-              <input
-                type="text"
-                required
-                placeholder="CTA Link (/collections/bridal)"
-                value={bannerForm.ctaLink}
-                onChange={(e) =>
-                  setBannerForm({ ...bannerForm, ctaLink: e.target.value })
-                }
-                className="px-3 py-2 rounded-xl border border-accent/40 text-sm"
-              />
-              <input
-                type="text"
-                required
-                placeholder="Image URL"
-                value={bannerForm.image}
-                onChange={(e) =>
-                  setBannerForm({ ...bannerForm, image: e.target.value })
-                }
-                className="px-3 py-2 rounded-xl border border-accent/40 text-sm"
-              />
+              <div className="flex gap-1.5">
+                <select
+                  value={
+                    [
+                      "/shop",
+                      "/category/rings",
+                      "/category/necklaces",
+                      "/category/earrings",
+                      "/category/bangles",
+                      "/category/bracelets",
+                      "/category/pendants",
+                      "/collections",
+                      "/shop?offerOnly=true",
+                      "/track-order",
+                    ].includes(bannerForm.ctaLink)
+                      ? bannerForm.ctaLink
+                      : "custom"
+                  }
+                  onChange={(e) => {
+                    if (e.target.value !== "custom") {
+                      setBannerForm({ ...bannerForm, ctaLink: e.target.value });
+                    }
+                  }}
+                  className="px-2.5 py-2 rounded-xl border border-accent/40 text-xs bg-white shrink-0"
+                >
+                  <option value="custom">Custom URL</option>
+                  <option value="/shop">All Jewellery (/shop)</option>
+                  <option value="/category/rings">Rings</option>
+                  <option value="/category/necklaces">Necklaces</option>
+                  <option value="/category/earrings">Studs</option>
+                  <option value="/category/bangles">Bangles</option>
+                  <option value="/category/bracelets">Bracelets</option>
+                  <option value="/category/pendants">Pendants</option>
+                  <option value="/collections">Collections</option>
+                  <option value="/shop?offerOnly=true">Offers</option>
+                  <option value="/track-order">Track Order</option>
+                </select>
+                <input
+                  type="text"
+                  required
+                  placeholder="CTA Link (/shop or custom URL)"
+                  value={bannerForm.ctaLink}
+                  onChange={(e) =>
+                    setBannerForm({ ...bannerForm, ctaLink: e.target.value })
+                  }
+                  className="flex-1 min-w-0 px-3 py-2 rounded-xl border border-accent/40 text-sm"
+                />
+              </div>
+              <div className="flex gap-1.5">
+                <input
+                  type="text"
+                  required
+                  placeholder="Image URL"
+                  value={bannerForm.image}
+                  onChange={(e) =>
+                    setBannerForm({ ...bannerForm, image: e.target.value })
+                  }
+                  className="flex-1 min-w-0 px-3 py-2 rounded-xl border border-accent/40 text-sm"
+                />
+                <label className="px-3 py-2 rounded-xl border border-primary text-primary text-xs font-semibold cursor-pointer inline-flex items-center hover:bg-blush shrink-0">
+                  Upload
+                  <input
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
+                    onChange={async (e) => {
+                      const file = e.target.files?.[0];
+                      if (!file) return;
+                      const fd = new FormData();
+                      fd.append("file", file);
+                      const res = await fetch("/api/admin/upload", {
+                        method: "POST",
+                        body: fd,
+                      });
+                      const json = await res.json();
+                      if (json.success && json.data?.url) {
+                        setBannerForm((prev) => ({
+                          ...prev,
+                          image: json.data.url,
+                        }));
+                      }
+                    }}
+                  />
+                </label>
+              </div>
               <input
                 type="text"
                 placeholder="Intro Video URL (.mp4, optional)"
@@ -323,26 +388,80 @@ export default function AdminBannersPage() {
               }
               className="w-full px-3 py-2 rounded-xl border border-accent/40 text-sm"
             />
-            <input
-              type="text"
-              required
-              placeholder="MP4 Video URL or /videos/... *"
-              value={reelForm.videoUrl}
-              onChange={(e) =>
-                setReelForm({ ...reelForm, videoUrl: e.target.value })
-              }
-              className="w-full px-3 py-2 rounded-xl border border-accent/40 text-sm"
-            />
-            <input
-              type="text"
-              required
-              placeholder="Thumbnail Image URL *"
-              value={reelForm.thumbnailUrl}
-              onChange={(e) =>
-                setReelForm({ ...reelForm, thumbnailUrl: e.target.value })
-              }
-              className="w-full px-3 py-2 rounded-xl border border-accent/40 text-sm"
-            />
+            <div className="flex gap-1.5">
+              <input
+                type="text"
+                required
+                placeholder="MP4 Video URL or /videos/... *"
+                value={reelForm.videoUrl}
+                onChange={(e) =>
+                  setReelForm({ ...reelForm, videoUrl: e.target.value })
+                }
+                className="flex-1 min-w-0 px-3 py-2 rounded-xl border border-accent/40 text-sm"
+              />
+              <label className="px-3 py-2 rounded-xl border border-primary text-primary text-xs font-semibold cursor-pointer inline-flex items-center hover:bg-blush shrink-0">
+                Upload
+                <input
+                  type="file"
+                  accept="video/mp4,video/*"
+                  className="hidden"
+                  onChange={async (e) => {
+                    const file = e.target.files?.[0];
+                    if (!file) return;
+                    const fd = new FormData();
+                    fd.append("file", file);
+                    const res = await fetch("/api/admin/upload", {
+                      method: "POST",
+                      body: fd,
+                    });
+                    const json = await res.json();
+                    if (json.success && json.data?.url) {
+                      setReelForm((prev) => ({
+                        ...prev,
+                        videoUrl: json.data.url,
+                      }));
+                    }
+                  }}
+                />
+              </label>
+            </div>
+            <div className="flex gap-1.5">
+              <input
+                type="text"
+                required
+                placeholder="Thumbnail Image URL *"
+                value={reelForm.thumbnailUrl}
+                onChange={(e) =>
+                  setReelForm({ ...reelForm, thumbnailUrl: e.target.value })
+                }
+                className="flex-1 min-w-0 px-3 py-2 rounded-xl border border-accent/40 text-sm"
+              />
+              <label className="px-3 py-2 rounded-xl border border-primary text-primary text-xs font-semibold cursor-pointer inline-flex items-center hover:bg-blush shrink-0">
+                Upload
+                <input
+                  type="file"
+                  accept="image/*"
+                  className="hidden"
+                  onChange={async (e) => {
+                    const file = e.target.files?.[0];
+                    if (!file) return;
+                    const fd = new FormData();
+                    fd.append("file", file);
+                    const res = await fetch("/api/admin/upload", {
+                      method: "POST",
+                      body: fd,
+                    });
+                    const json = await res.json();
+                    if (json.success && json.data?.url) {
+                      setReelForm((prev) => ({
+                        ...prev,
+                        thumbnailUrl: json.data.url,
+                      }));
+                    }
+                  }}
+                />
+              </label>
+            </div>
             <input
               type="text"
               placeholder="Caption (optional)"

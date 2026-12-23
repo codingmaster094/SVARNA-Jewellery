@@ -6,6 +6,15 @@ export const adminProductSchema = z.object({
   description: z.string().trim().min(5),
   shortDescription: z.string().trim().max(300).optional().default(""),
   images: z.array(z.string().min(1)).min(1, "At least one image is required"),
+  colorImages: z
+    .array(
+      z.object({
+        color: z.string().trim().min(1),
+        images: z.array(z.string().min(1)).default([]),
+      })
+    )
+    .optional()
+    .default([]),
   videoUrl: z.string().trim().optional().default(""),
   price: z.number().min(1),
   mrp: z.number().min(1),

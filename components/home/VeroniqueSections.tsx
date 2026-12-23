@@ -104,7 +104,7 @@ const CHAPTERS: ChapterItem[] = [
     eyebrow: "Chapter I · Bridal",
     title: "Royal Bridal Heritage",
     description:
-      "Luminous Kundan and antique gold-plated heirloom sets crafted for your wedding pheras and sangeet.",
+      "Certified lab-grown diamond solitaires, tennis necklaces, and fine gold rings crafted for your forever moments.",
     bannerImage: "/images/banners/make-something-new.avif",
     href: "/collections/bridal",
     products: [
