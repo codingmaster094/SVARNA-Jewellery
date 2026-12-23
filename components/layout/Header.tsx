@@ -31,10 +31,11 @@ const COLLECTIONS = [
 
 const SECONDARY_NAV = [
   { label: "Necklaces", href: "/category/necklaces" },
-  { label: "Earrings", href: "/category/earrings" },
+  { label: "Studs", href: "/category/earrings" },
   { label: "Rings", href: "/category/rings" },
   { label: "Bangles", href: "/category/bangles" },
-  { label: "Bridal Sets", href: "/category/bridal-sets" },
+  { label: "Bracelets", href: "/category/bracelets" },
+  { label: "Pendants", href: "/category/pendants" },
   { label: "Collections", href: "/collections" },
   { label: "Offers", href: "/shop?offerOnly=true" },
 ];
@@ -130,8 +131,9 @@ export default function Header() {
         scrolled ? "shadow-md" : "border-b border-[#ece7df]"
       }`}
     >
-      {/* Tier 1: White Utility Bar */}
-      <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 h-16 md:h-[72px] flex items-center justify-between gap-4">
+      {/* Tier 1: Solid White Utility Bar */}
+      <div className="w-full bg-white border-b border-[#ece7df]">
+        <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 h-16 md:h-[72px] flex items-center justify-between gap-4">
         {/* Left: Hamburger (mobile) + Logo */}
         <div className="flex items-center gap-2">
           <button
@@ -165,7 +167,7 @@ export default function Header() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               onFocus={() => suggestions.length > 0 && setShowSuggestions(true)}
-              placeholder="Search Necklaces, Rings, Earrings..."
+              placeholder="Search Necklaces, Rings, Studs..."
               aria-label="Search jewellery"
               className="w-full pl-5 pr-11 py-2.5 text-sm bg-[#fafafa] border border-[#e0dcd4] rounded-full focus:outline-none focus:border-accent focus:bg-white transition"
             />
@@ -330,6 +332,7 @@ export default function Header() {
           </div>
         </div>
       </div>
+      </div>
 
       {/* Mobile Full-Width Search Row (ORRA Mobile Style) */}
       <div className="md:hidden px-4 pb-3 bg-white">
@@ -352,9 +355,9 @@ export default function Header() {
         </form>
       </div>
 
-      {/* Tier 2: Warm Sand Category Navigation Bar (Desktop) */}
-      <div className="hidden lg:block relative bg-blush border-t border-[#ebd9c3]">
-        <nav className="max-w-[1600px] mx-auto px-6 h-11 flex items-center justify-center gap-7 xl:gap-9 text-[12px] font-medium tracking-[0.08em] uppercase text-[#1a1a1a]">
+      {/* Tier 2: Primary Color Category Navigation Bar (Desktop) */}
+      <div className="hidden lg:block relative bg-primary border-t border-primary/80">
+        <nav className="max-w-[1600px] mx-auto px-6 h-11 flex items-center justify-center gap-7 xl:gap-9 text-[12px] font-medium tracking-[0.08em] uppercase text-white">
           <div
             className="h-full flex items-center"
             onMouseEnter={openMegaMenu}

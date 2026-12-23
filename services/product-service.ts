@@ -37,14 +37,29 @@ export async function queryProducts(filters: ProductFilterInput) {
   }
   if (filters.material) {
     const materials = filters.material.split(",").map((m) => m.trim());
-    query.material = { $in: materials.map((m) => new RegExp(`^${m}$`, "i")) };
+    const matRegexes = materials.map((m) => new RegExp(`^${m}$`, "i"));
+    query.$and = [
+      ...(Array.isArray(query.$and) ? query.$and : []),
+      {
+        $or: [
+          { material: { $in: matRegexes } },
+          { "colorImages.color": { $in: matRegexes } },
+        ],
+      },
+    ];
   }
   if (filters.occasion) {
     const occasions = filters.occasion.split(",").map((o) => o.trim());
     query.occasion = { $in: occasions.map((o) => new RegExp(`^${o}$`, "i")) };
   }
   if (filters.color) {
-    query.color = new RegExp(filters.color, "i");
+    const colorRegex = new RegExp(`^${filters.color}$`, "i");
+    query.$and = [
+      ...(Array.isArray(query.$and) ? query.$and : []),
+      {
+        $or: [{ color: colorRegex }, { "colorImages.color": colorRegex }],
+      },
+    ];
   }
   if (filters.size) {
     query.sizes = filters.size;

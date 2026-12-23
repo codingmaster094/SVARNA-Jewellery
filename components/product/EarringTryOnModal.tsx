@@ -23,14 +23,6 @@ const MODEL_PRESETS = [
     defaultY: 36,
     singleEar: true,
   },
-  {
-    id: "model-2",
-    label: "Classic Studio",
-    src: "/images/hero-banner-2.jpg",
-    defaultX: 30,
-    defaultY: 40,
-    singleEar: true,
-  },
 ];
 
 export default function EarringTryOnModal({

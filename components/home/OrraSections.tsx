@@ -144,7 +144,7 @@ export function LatestIntroductionsSplit({
           className="lg:col-span-4 relative aspect-[4/3] lg:aspect-[3/4] rounded-xl overflow-hidden group shadow-sm"
         >
           <Image
-            src="/images/hero-banner-2.jpg"
+            src="/images/banners/latest-introductions.avif"
             alt="Latest Introductions"
             fill
             sizes="(max-width: 1024px) 100vw, 33vw"
@@ -247,101 +247,95 @@ const FEATURED_COLLECTION_SLIDES = [
   },
 ];
 
+const SHOP_CATEGORY_CARDS = [
+  {
+    name: "Rings",
+    href: "/category/rings",
+    image:
+      "https://thejewelhouse.com/cdn/shop/files/Which_ring_is_your_favorite.jpg?v=1784546010&width=600",
+  },
+  {
+    name: "Pendants",
+    href: "/category/pendants",
+    image:
+      "https://thejewelhouse.com/cdn/shop/files/ChatGPT_Image_Jul_20_2026_05_02_21_PM.png?v=1784547171&width=600",
+  },
+  {
+    name: "Studs",
+    href: "/category/earrings",
+    image:
+      "https://thejewelhouse.com/cdn/shop/files/ChatGPT_Image_Jul_20_2026_05_58_02_PM.png?v=1784550505&width=600",
+  },
+  {
+    name: "Necklaces",
+    href: "/category/necklaces",
+    image:
+      "https://thejewelhouse.com/cdn/shop/files/ChatGPT_Image_Jul_20_2026_05_24_12_PM.png?v=1784548475&width=600",
+  },
+  {
+    name: "Bracelets",
+    href: "/category/bracelets",
+    image:
+      "https://thejewelhouse.com/cdn/shop/files/ChatGPT_Image_Jul_20_2026_05_34_02_PM.png?v=1784549110&width=600",
+  },
+  {
+    name: "Bangles",
+    href: "/category/bangles",
+    image:
+      "https://thejewelhouse.com/cdn/shop/files/ChatGPT_Image_Jul_20_2026_05_30_39_PM.png?v=1784548882&width=600",
+  },
+];
+
 export function ShopByCategoriesSection({
   categories,
 }: {
   categories: CategoryTile[];
 }) {
-  if (categories.length === 0) return null;
-
-  const topTwoCategories = categories.slice(0, 2);
-  const nextFourCategories = categories.slice(2, 6);
+  void categories;
 
   return (
     <section className="bg-white py-12 sm:py-16 overflow-hidden">
       <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 space-y-8">
-        <div className="text-center space-y-2">
-          <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#1a1a1a]">
-            Shop By Categories
-          </h2>
-          <p className="text-xs sm:text-sm text-muted">
-            Find your perfect sparkle across every signature category.
+        <div className="text-center space-y-2.5">
+          <div className="flex items-center justify-center gap-4 max-w-md mx-auto">
+            <span className="h-px flex-1 bg-[#1a1a1a]/30" />
+            <h2 className="font-heading text-lg sm:text-xl font-semibold tracking-[0.18em] text-[#1a1a1a] uppercase whitespace-nowrap">
+              SHOP BY CATEGORY
+            </h2>
+            <span className="h-px flex-1 bg-[#1a1a1a]/30" />
+          </div>
+          <p className="text-xs sm:text-sm text-[#4a4a4a]">
+            Experience the sparkle of Diamond jewellery and indulge in the magic of every place
           </p>
         </div>
 
-        <div className="space-y-4 sm:space-y-5">
-          {topTwoCategories.length > 0 && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
-              {topTwoCategories.map((cat, idx) => (
-                <motion.div
-                  key={cat._id}
-                  initial={{ opacity: 0, x: idx === 0 ? -48 : 48, rotateY: idx === 0 ? 6 : -6 }}
-                  whileInView={{ opacity: 1, x: 0, rotateY: 0 }}
-                  viewport={{ once: true, amount: 0.25 }}
-                  transition={{ duration: 0.65, ease: "easeOut" }}
-                >
-                  <Link
-                    href={`/category/${cat.slug}`}
-                    className="group relative block aspect-[16/9] sm:aspect-[16/8.5] rounded-xl overflow-hidden bg-tile shadow-sm hover:shadow-xl border border-transparent hover:border-accent/50 transition-all"
-                  >
-                    <Image
-                      src={cat.image || "/images/placeholder.jpg"}
-                      alt={cat.name}
-                      fill
-                      sizes="(max-width: 640px) 100vw, 50vw"
-                      className="object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
-                    <div className="absolute bottom-5 left-5 sm:bottom-6 sm:left-6 text-white space-y-1">
-                      <h3 className="font-heading text-xl sm:text-2xl font-bold">
-                        {cat.name}
-                      </h3>
-                      <span className="inline-flex items-center gap-1 text-[11px] uppercase tracking-widest font-semibold text-white/90 group-hover:text-accent transition">
-                        Explore <ArrowRight className="w-3.5 h-3.5" />
-                      </span>
-                    </div>
-                  </Link>
-                </motion.div>
-              ))}
-            </div>
-          )}
-
-          {nextFourCategories.length > 0 && (
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-              {nextFourCategories.map((cat, idx) => (
-                <motion.div
-                  key={cat._id}
-                  initial={{ opacity: 0, y: 36, rotateX: 8 }}
-                  whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.55, delay: idx * 0.08, ease: "easeOut" }}
-                  whileHover={{ y: -6 }}
-                >
-                  <Link
-                    href={`/category/${cat.slug}`}
-                    className="group relative block aspect-[4/3] rounded-xl overflow-hidden bg-tile shadow-sm hover:shadow-xl border border-transparent hover:border-accent/50 transition-all"
-                  >
-                    <Image
-                      src={cat.image || "/images/placeholder.jpg"}
-                      alt={cat.name}
-                      fill
-                      sizes="(max-width: 1024px) 50vw, 25vw"
-                      className="object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
-                    <div className="absolute bottom-4 left-4 text-white space-y-0.5">
-                      <h3 className="font-heading text-lg sm:text-xl font-bold">
-                        {cat.name}
-                      </h3>
-                      <span className="inline-flex items-center gap-1 text-[10px] uppercase tracking-widest font-semibold text-white/90 group-hover:text-accent transition">
-                        Explore <ArrowRight className="w-3 h-3" />
-                      </span>
-                    </div>
-                  </Link>
-                </motion.div>
-              ))}
-            </div>
-          )}
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5 sm:gap-4">
+          {SHOP_CATEGORY_CARDS.map((card, idx) => (
+            <motion.div
+              key={card.name}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.45, delay: idx * 0.05, ease: "easeOut" }}
+            >
+              <Link
+                href={card.href}
+                className="group relative block aspect-[3/4] rounded-lg overflow-hidden bg-[#f5f2ed] shadow-sm hover:shadow-lg transition-all"
+              >
+                <Image
+                  src={card.image}
+                  alt={card.name}
+                  fill
+                  sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 16vw"
+                  className="object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
+                <h3 className="absolute bottom-3.5 inset-x-3 text-center font-heading text-sm sm:text-[15px] font-semibold tracking-[0.14em] uppercase text-white">
+                  {card.name}
+                </h3>
+              </Link>
+            </motion.div>
+          ))}
         </div>
       </div>
     </section>
@@ -521,7 +515,7 @@ export function CollectionsPeekCarousel({
 const FILTER_TABS = [
   { label: "All", slug: "all" },
   { label: "Necklaces", slug: "necklaces" },
-  { label: "Earrings", slug: "earrings" },
+  { label: "Studs", slug: "earrings" },
   { label: "Rings", slug: "rings" },
   { label: "Bangles", slug: "bangles" },
   { label: "Bridal Sets", slug: "bridal-sets" },
@@ -672,22 +666,22 @@ const OCCASIONS = [
   {
     name: "Wedding",
     href: "/collections/bridal",
-    image: "/images/products/50-pavan-wedding-gold-set1.jpg",
+    image: "/images/necklaces/20-pointer-round-lab-grown-diamond-tennis-necklace_1.jpg",
   },
   {
     name: "Festive",
     href: "/collections/festive",
-    image: "/images/products/AKSHAINIE-GOLD-JHUMKA.jpg",
+    image: "/images/bangles/classic-round-30-pointer-solitaire-diamond-lab-grown-diamond-bangle_1.jpg",
   },
   {
     name: "Anniversary",
     href: "/shop?occasion=Anniversary",
-    image: "/images/hero-banner-2.jpg",
+    image: "/images/rings/asscher-10ct-solitaire-lab-grown-diamond-ring-with-baguette-diamond-accents_1.jpg",
   },
   {
     name: "Daily Elegance",
     href: "/collections/daily-wear",
-    image: "/images/hero-banner.jpg",
+    image: "/images/pendants/butterfly-bloom-marquise-pear-lab-grown-diamond-pendant_1.png",
   },
 ];
 
@@ -823,11 +817,30 @@ export function HelpAndExploreSection({
                   >
                     <div className="relative aspect-square rounded-xl overflow-hidden bg-white border border-[#ebe3d5] shadow-sm group-hover:shadow-md transition">
                       <Image
-                        src={cat.image || "/images/placeholder.jpg"}
+                        src={
+                          (
+                            {
+                              pendants:
+                                "/images/pendants/butterfly-bloom-marquise-pear-lab-grown-diamond-pendant_1.png",
+                              necklaces:
+                                "/images/necklaces/20-pointer-round-lab-grown-diamond-tennis-necklace_1.jpg",
+                              earrings:
+                                "/images/earrings/3ct-oval-lab-grown-diamond-stud-earrings_1.png",
+                              rings:
+                                "/images/rings/asscher-10ct-solitaire-lab-grown-diamond-ring-with-baguette-diamond-accents_1.jpg",
+                              bracelets:
+                                "/images/bracelets/1-ct-each-round-lab-grown-diamond-tennis-bracelet_1.png",
+                              bangles:
+                                "/images/bangles/classic-round-30-pointer-solitaire-diamond-lab-grown-diamond-bangle_1.jpg",
+                            } as Record<string, string>
+                          )[cat.slug] ||
+                          cat.image ||
+                          "/images/placeholder.jpg"
+                        }
                         alt={cat.name}
                         fill
                         sizes="220px"
-                        className="object-cover group-hover:scale-105 transition-transform duration-500"
+                        className="object-contain p-3 group-hover:scale-105 transition-transform duration-500"
                       />
                     </div>
                     <span className="absolute bottom-0 left-1/2 -translate-x-1/2 px-4 py-1.5 rounded-full bg-[#1a1a1a] text-white text-xs font-semibold whitespace-nowrap shadow-md group-hover:bg-[#8e6828] transition">

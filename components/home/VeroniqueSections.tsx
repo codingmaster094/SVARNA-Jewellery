@@ -30,7 +30,7 @@ export function ParallaxIntroSection() {
               className="relative w-full h-[124%] -top-[12%]"
             >
               <Image
-                src="/images/products/50-pavan-wedding-gold-set1.jpg"
+                src="/images/necklaces/20-pointer-round-lab-grown-diamond-tennis-necklace_1.jpg"
                 alt="Handcrafted Bridal Heritage"
                 fill
                 sizes="(max-width: 1024px) 100vw, 480px"
@@ -70,7 +70,7 @@ export function ParallaxIntroSection() {
               className="relative w-full h-[124%] -top-[12%]"
             >
               <Image
-                src="/images/products/AKSHAINIE-GOLD-JHUMKA.jpg"
+                src="/images/earrings/3ct-oval-lab-grown-diamond-stud-earrings_1.png"
                 alt="Festive Gold Jhumka"
                 fill
                 sizes="(max-width: 1024px) 100vw, 340px"
@@ -105,23 +105,23 @@ const CHAPTERS: ChapterItem[] = [
     title: "Royal Bridal Heritage",
     description:
       "Luminous Kundan and antique gold-plated heirloom sets crafted for your wedding pheras and sangeet.",
-    bannerImage: "/images/hero-banner.jpg",
+    bannerImage: "/images/banners/make-something-new.avif",
     href: "/collections/bridal",
     products: [
       {
         name: "50 Pavan Wedding Gold Set",
         slug: "50-pavan-wedding-gold-set1",
-        image: "/images/products/50-pavan-wedding-gold-set1.jpg",
+        image: "/images/rings/asscher-10ct-solitaire-lab-grown-diamond-ring-with-baguette-diamond-accents_1.jpg",
       },
       {
         name: "Ranvita Diamond Ring",
         slug: "ranvita-diamond-ring",
-        image: "/images/products/RANVITA-DIAMOND-RING.jpg",
+        image: "/images/rings/oval-4ct-solitaire-lab-grown-diamond-ring-with-round-diamond-band_1.jpg",
       },
       {
         name: "Danusiya Navaratna Ring",
         slug: "danusiya-navaratna-ring",
-        image: "/images/products/danusiya-navaratna-ring.jpg",
+        image: "/images/rings/princess-3ct-classic-solitaire-ring_1.png",
       },
     ],
   },
@@ -131,23 +131,23 @@ const CHAPTERS: ChapterItem[] = [
     title: "Gardens of Gold & Glow",
     description:
       "Sculpted jhumkas, statement necklaces, and radiant bangles made to shimmer under festive lights.",
-    bannerImage: "/images/hero-banner-2.jpg",
+    bannerImage: "/images/banners/bangles-editorial.avif",
     href: "/collections/festive",
     products: [
       {
         name: "Neena Kyra Gold Necklace",
         slug: "neena-kyra-gold-necklace",
-        image: "/images/hero-banner-2.jpg",
+        image: "/images/bangles/classic-round-30-pointer-solitaire-diamond-lab-grown-diamond-bangle_1.jpg",
       },
       {
         name: "Akshainie Gold Jhumka",
         slug: "akshainie-gold-jhumka",
-        image: "/images/products/AKSHAINIE-GOLD-JHUMKA.jpg",
+        image: "/images/rings/asscher-10ct-solitaire-lab-grown-diamond-ring-with-baguette-diamond-accents_1.jpg",
       },
       {
         name: "Ava Emerald Ring",
         slug: "ava-emerald-ring",
-        image: "/images/products/AVA-EMERALD-RING.jpg",
+        image: "/images/bangles/classic-round-30-pointer-solitaire-diamond-lab-grown-diamond-bangle_1.jpg",
       },
     ],
   },

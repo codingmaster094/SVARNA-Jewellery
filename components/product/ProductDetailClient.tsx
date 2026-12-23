@@ -55,13 +55,17 @@ export default function ProductDetailClient({
       ...((product.variants || []).map((v) => v.size).filter(Boolean) as string[]),
     ])
   );
-  const availableColors = Array.from(
-    new Set([
-      product.color || "Gold",
-      "Rose Gold",
-      ...((product.variants || []).map((v) => v.color).filter(Boolean) as string[]),
-    ])
-  );
+  const availableColors =
+    product.colorImages && product.colorImages.length > 0
+      ? product.colorImages.map((c) => c.color)
+      : Array.from(
+          new Set([
+            product.color || "Gold",
+            ...((product.variants || [])
+              .map((v) => v.color)
+              .filter(Boolean) as string[]),
+          ])
+        );
 
   const [selectedSize, setSelectedSize] = useState(
     availableSizes[0] || "Free Size"
@@ -106,7 +110,7 @@ export default function ProductDetailClient({
       try {
         const raw = localStorage.getItem(RECENT_KEY);
         const list: ProductDTO[] = raw ? JSON.parse(raw) : [];
-        setRecentlyViewed(list.filter((p) => p._id !== product._id).slice(0, 5));
+        setRecentlyViewed(list.filter((p) => p._id !== product._id).slice(0, 4));
         const updated = [
           product,
           ...list.filter((p) => p._id !== product._id),
@@ -131,8 +135,7 @@ export default function ProductDetailClient({
   const isRingCategory = product.categorySlug === "rings";
   const isEarringCategory = product.categorySlug === "earrings";
   const [tryOnOpen, setTryOnOpen] = useState(false);
-  const showRingPersonalization =
-    isRingCategory && Boolean(product.customization?.allowEngraving);
+  const showRingPersonalization = false;
 
   const engravingFee =
     showRingPersonalization && engravingText.trim()
@@ -227,7 +230,13 @@ export default function ProductDetailClient({
       {/* Top Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14">
         <ProductGallery
-          images={product.images}
+          images={
+            product.colorImages?.find((c) => c.color === selectedColor)?.images
+              ?.length
+              ? product.colorImages.find((c) => c.color === selectedColor)!
+                  .images
+              : product.images
+          }
           name={product.name}
           videoUrl={product.videoUrl}
           engravingText={showRingPersonalization ? engravingText : ""}
@@ -331,21 +340,35 @@ export default function ProductDetailClient({
                 <span className="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">
                   Finish / Color
                 </span>
-                <div className="flex flex-wrap gap-2">
-                  {availableColors.map((c) => (
-                    <button
-                      key={c}
-                      type="button"
-                      onClick={() => setSelectedColor(c)}
-                      className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition ${
-                        selectedColor === c
-                          ? "bg-primary text-cream border-primary shadow-sm"
-                          : "bg-white border-accent/35 hover:border-primary"
-                      }`}
-                    >
-                      {c}
-                    </button>
-                  ))}
+                <div className="flex flex-wrap items-center gap-3">
+                  {availableColors.map((c) => {
+                    const metallicMap: Record<string, string> = {
+                      "Rose Gold":
+                        "conic-gradient(from 135deg, #f7d6c6, #c9856b, #fce5d8, #b06c53, #f7d6c6)",
+                      Silver:
+                        "conic-gradient(from 135deg, #f3f4f6, #9ca3af, #ffffff, #6b7280, #f3f4f6)",
+                      Gold:
+                        "conic-gradient(from 135deg, #f5e6b3, #c8a24b, #f7e9bc, #b38728, #f5e6b3)",
+                    };
+                    const active = selectedColor === c;
+                    return (
+                      <button
+                        key={c}
+                        type="button"
+                        onClick={() => setSelectedColor(c)}
+                        title={c}
+                        aria-label={`Select ${c} color`}
+                        className={`w-7 h-7 rounded-full transition-all ${
+                          active
+                            ? "ring-[1.5px] ring-offset-2 ring-black scale-105"
+                            : "hover:scale-105"
+                        }`}
+                        style={{
+                          background: metallicMap[c] || metallicMap.Gold,
+                        }}
+                      />
+                    );
+                  })}
                 </div>
               </div>
             </div>
@@ -578,7 +601,7 @@ export default function ProductDetailClient({
               </h2>
             </div>
           </div>
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
             {completeTheLook.map((p) => (
               <ProductCard key={p._id} product={p} />
             ))}
@@ -592,7 +615,7 @@ export default function ProductDetailClient({
           <h2 className="font-heading text-3xl font-bold text-primary border-b border-accent/25 pb-3">
             You May Also Adore
           </h2>
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
             {relatedProducts.map((p) => (
               <ProductCard key={p._id} product={p} />
             ))}
@@ -606,7 +629,7 @@ export default function ProductDetailClient({
           <h2 className="font-heading text-2xl font-bold text-primary border-b border-accent/25 pb-3">
             Recently Viewed
           </h2>
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
             {recentlyViewed.map((p) => (
               <ProductCard key={p._id} product={p} />
             ))}

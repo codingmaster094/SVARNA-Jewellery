@@ -7,10 +7,10 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 
 const SIDE_IMAGES = [
-  "/images/products/50-pavan-wedding-gold-set1.jpg",
-  "/images/products/AKSHAINIE-GOLD-JHUMKA.jpg",
-  "/images/products/AVA-EMERALD-RING.jpg",
-  "/images/products/RANVITA-DIAMOND-RING.jpg",
+  "/images/necklaces/20-pointer-round-lab-grown-diamond-tennis-necklace_1.jpg",
+  "/images/earrings/3ct-oval-lab-grown-diamond-stud-earrings_1.png",
+  "/images/rings/asscher-10ct-solitaire-lab-grown-diamond-ring-with-baguette-diamond-accents_1.jpg",
+  "/images/pendants/butterfly-bloom-marquise-pear-lab-grown-diamond-pendant_1.png",
 ];
 
 export default function ScrollZoomShowcase() {
@@ -114,7 +114,7 @@ export default function ScrollZoomShowcase() {
           className="relative w-[92vw] max-w-[1160px] h-[66vh] sm:h-[74vh] overflow-hidden shadow-2xl border border-white/15 z-10"
         >
           <Image
-            src="/images/hero-banner-2.jpg"
+            src="/images/banners/studio-appointment.avif"
             alt="Neena Kyra Gold Necklace Showcase"
             fill
             sizes="1160px"

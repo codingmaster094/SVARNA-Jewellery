@@ -36,6 +36,7 @@ export interface IProduct extends Document {
   material: string;
   occasion: string;
   color: string;
+  colorImages?: Array<{ color: string; images: string[] }>;
   sizes: string[];
   variants: IProductVariant[];
   customization: ICustomizationConfig;
@@ -91,6 +92,15 @@ const ProductSchema = new Schema<IProduct>(
       trim: true,
     },
     color: { type: String, default: "Gold", trim: true },
+    colorImages: {
+      type: [
+        {
+          color: { type: String, required: true, trim: true },
+          images: { type: [String], default: [] },
+        },
+      ],
+      default: [],
+    },
     sizes: { type: [String], default: ["Free Size"] },
     variants: { type: [ProductVariantSchema], default: [] },
     customization: {

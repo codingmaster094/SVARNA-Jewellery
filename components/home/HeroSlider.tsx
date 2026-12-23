@@ -21,23 +21,13 @@ export interface BannerItem {
 const DEFAULT_BANNERS: BannerItem[] = [
   {
     _id: "b1",
-    title: "The Royal Bridal Edit",
+    title: "Timeless Diamond Elegance",
     subtitle:
-      "Heirloom Kundan & Antique Gold-Plated Sets crafted for your forever.",
-    ctaText: "Explore Bridal",
-    ctaLink: "/collections/bridal",
-    image: "/images/hero-banner.jpg",
+      "Handcrafted Lab-Grown Diamond Necklaces, Rings & Studs crafted for your forever.",
+    ctaText: "Shop Collection",
+    ctaLink: "/shop",
+    image: "/images/hero-banner-diamond.png",
     badgeText: "NEW SEASON",
-  },
-  {
-    _id: "b2",
-    title: "Neena Kyra Gold Necklace",
-    subtitle:
-      "Handcrafted statement gold-plated necklace designed to illuminate every celebration.",
-    ctaText: "Shop Necklace",
-    ctaLink: "/product/neena-kyra-gold-necklace",
-    image: "/images/hero-banner-2.jpg",
-    badgeText: "FEATURED PIECE",
   },
 ];
 
@@ -74,7 +64,8 @@ export default function HeroSlider({ banners }: { banners: BannerItem[] }) {
             fill
             priority
             sizes="100vw"
-            className="object-cover object-[72%_center] md:object-center"
+            className="object-cover object-[72%_20%] md:object-[center_20%] scale-[1.18] origin-top-left"
+            style={{ left: "-104px", top: "-114px" }}
           />
         </motion.div>
       </AnimatePresence>

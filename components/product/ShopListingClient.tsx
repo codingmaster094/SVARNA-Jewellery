@@ -17,6 +17,7 @@ interface ShopListingClientProps {
   hideCategory?: boolean;
   fixedCategory?: string;
   fixedCollection?: string;
+  hideHeader?: boolean;
 }
 
 export default function ShopListingClient({
@@ -29,6 +30,7 @@ export default function ShopListingClient({
   hideCategory = false,
   fixedCategory,
   fixedCollection,
+  hideHeader = false,
 }: ShopListingClientProps) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -102,7 +104,16 @@ export default function ShopListingClient({
       setFilters(next);
       fetchFiltered(next, false);
     }, 0);
-    return () => clearTimeout(timer);
+    const availableColors = Array.from(
+    new Set(
+      products.flatMap((p) => [
+        p.color,
+        ...(p.colorImages?.map((c) => c.color) || []),
+      ]).filter(Boolean)
+    )
+  );
+
+  return () => clearTimeout(timer);
   }, [searchParams, fetchFiltered]);
 
   const handleChangeFilter = (key: string, value: string | null) => {
@@ -128,19 +139,32 @@ export default function ShopListingClient({
     ? `Search: "${filters.search}"`
     : title;
 
+  const availableColors = Array.from(
+    new Set(
+      products.flatMap((p) => [
+        p.color,
+        ...(p.colorImages?.map((c) => c.color) || []),
+      ]).filter(Boolean)
+    )
+  );
+
   return (
     <div className="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-[60px] py-8 md:py-12">
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-accent/25 pb-6 mb-8">
-        <div>
-          <p className="text-xs uppercase tracking-[0.2em] text-accent font-semibold">
-            Svarna Fine Collection
-          </p>
-          <h1 className="font-heading text-3xl sm:text-4xl font-bold text-primary mt-1">
-            {displayTitle}
-          </h1>
-          {subtitle && <p className="text-sm text-muted mt-1">{subtitle}</p>}
-        </div>
+        {!hideHeader ? (
+          <div>
+            <p className="text-xs uppercase tracking-[0.2em] text-accent font-semibold">
+              Svarna Fine Collection
+            </p>
+            <h1 className="font-heading text-3xl sm:text-4xl font-bold text-primary mt-1">
+              {displayTitle}
+            </h1>
+            {subtitle && <p className="text-sm text-muted mt-1">{subtitle}</p>}
+          </div>
+        ) : (
+          <div />
+        )}
 
         <div className="flex flex-wrap items-center gap-3">
           {/* Quick Search inline */}
@@ -193,6 +217,7 @@ export default function ShopListingClient({
               onChangeFilter={handleChangeFilter}
               onReset={handleReset}
               hideCategory={hideCategory}
+              availableColors={availableColors}
             />
           </div>
         </aside>
@@ -260,12 +285,19 @@ export default function ShopListingClient({
             </div>
           ) : (
             <div
-              className={`grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-3.5 sm:gap-5 transition-opacity duration-200 ${
+              className={`grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6 transition-opacity duration-200 ${
                 loading ? "opacity-60" : "opacity-100"
               }`}
             >
               {products.map((product) => (
-                <ProductCard key={product._id} product={product} />
+                <ProductCard
+                  key={`${product._id}-${filters.color || filters.material || "default"}`}
+                  product={product}
+                  activeColor={
+                    filters.color ||
+                    (filters.material === "Silver" ? "Silver" : undefined)
+                  }
+                />
               ))}
             </div>
           )}
@@ -276,7 +308,16 @@ export default function ShopListingClient({
               {Array.from({ length: totalPages }).map((_, idx) => {
                 const p = idx + 1;
                 const active = p === page;
-                return (
+                const availableColors = Array.from(
+    new Set(
+      products.flatMap((p) => [
+        p.color,
+        ...(p.colorImages?.map((c) => c.color) || []),
+      ]).filter(Boolean)
+    )
+  );
+
+  return (
                   <button
                     key={p}
                     type="button"

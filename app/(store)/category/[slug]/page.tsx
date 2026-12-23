@@ -83,16 +83,38 @@ export default async function CategoryPage({
     // Graceful fallback when DB is not yet configured
   }
 
+  const CATEGORY_BANNERS: Record<string, string> = {
+    rings: "/images/banners/cat-rings.avif",
+    necklaces: "/images/banners/cat-necklaces.avif",
+    earrings: "/images/banners/cat-earrings.avif",
+    bangles: "/images/banners/cat-bangles.webp",
+    pendants: "/images/banners/cat-pendants.avif",
+    bracelets: "/images/banners/cat-bracelets.avif",
+  };
+  const bannerSrc = CATEGORY_BANNERS[slug];
+
   return (
-    <ShopListingClient
-      title={categoryName}
-      subtitle={categoryDesc}
-      products={data.products}
-      total={data.total}
-      page={data.page}
-      totalPages={data.totalPages}
-      hideCategory
-      fixedCategory={slug}
-    />
+    <>
+      {bannerSrc && (
+        <div className="w-full max-w-[1905px] mx-auto overflow-hidden">
+          <img
+            src={bannerSrc}
+            alt={`${categoryName} Collection Banner`}
+            className="w-full h-auto sm:h-[295px] object-cover object-center block"
+          />
+        </div>
+      )}
+      <ShopListingClient
+        title={categoryName}
+        subtitle={categoryDesc}
+        products={data.products}
+        total={data.total}
+        page={data.page}
+        totalPages={data.totalPages}
+        hideCategory
+        fixedCategory={slug}
+        hideHeader={Boolean(bannerSrc)}
+      />
+    </>
   );
 }

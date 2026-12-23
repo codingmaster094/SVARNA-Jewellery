@@ -26,6 +26,7 @@ export interface ProductDTO {
   material: string;
   occasion: string;
   color: string;
+  colorImages?: Array<{ color: string; images: string[] }>;
   sizes: string[];
   variants?: Array<{
     _id?: string;

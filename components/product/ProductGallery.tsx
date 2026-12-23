@@ -24,9 +24,49 @@ export default function ProductGallery({
   const [showVideo, setShowVideo] = useState(false);
 
   return (
-    <div className="space-y-4">
+    <div className="flex flex-col-reverse md:flex-row gap-3 md:gap-4">
+      {/* Thumbnails (left on desktop, bottom on mobile) */}
+      <div className="flex md:flex-col items-center gap-2.5 overflow-x-auto md:overflow-y-auto md:max-h-[540px] pb-1 md:pb-0 shrink-0">
+        {safeImages.map((img, idx) => (
+          <button
+            key={`${img}-${idx}`}
+            type="button"
+            onClick={() => {
+              setShowVideo(false);
+              setSelectedIdx(idx);
+            }}
+            className={`relative w-16 h-16 md:w-20 md:h-20 rounded-xl overflow-hidden border-2 shrink-0 transition ${
+              !showVideo && selectedIdx === idx
+                ? "border-primary ring-2 ring-accent/40"
+                : "border-accent/25 opacity-75 hover:opacity-100"
+            }`}
+          >
+            <Image
+              src={img}
+              alt={`${name} view ${idx + 1}`}
+              fill
+              sizes="80px"
+              className="object-cover"
+            />
+          </button>
+        ))}
+
+        {videoUrl && (
+          <button
+            type="button"
+            onClick={() => setShowVideo(true)}
+            className={`w-16 h-16 md:w-20 md:h-20 rounded-xl border-2 shrink-0 flex flex-col items-center justify-center gap-1 bg-blush/70 text-primary text-xs font-semibold transition ${
+              showVideo ? "border-primary" : "border-accent/25"
+            }`}
+          >
+            <Play className="w-5 h-5" />
+            <span>Video</span>
+          </button>
+        )}
+      </div>
+
       {/* Main Display */}
-      <div className="relative aspect-[4/5] rounded-2xl overflow-hidden bg-white border border-accent/30 luxury-shadow">
+      <div className="flex-1 relative aspect-square md:max-h-[540px] rounded-2xl overflow-hidden bg-white border border-accent/30 luxury-shadow">
         {showVideo && videoUrl ? (
           <video
             src={videoUrl}
@@ -58,46 +98,6 @@ export default function ProductGallery({
               </div>
             )}
           </div>
-        )}
-      </div>
-
-      {/* Thumbnails */}
-      <div className="flex items-center gap-3 overflow-x-auto pb-1">
-        {safeImages.map((img, idx) => (
-          <button
-            key={`${img}-${idx}`}
-            type="button"
-            onClick={() => {
-              setShowVideo(false);
-              setSelectedIdx(idx);
-            }}
-            className={`relative w-20 h-20 rounded-xl overflow-hidden border-2 shrink-0 transition ${
-              !showVideo && selectedIdx === idx
-                ? "border-primary ring-2 ring-accent/40"
-                : "border-accent/25 opacity-75 hover:opacity-100"
-            }`}
-          >
-            <Image
-              src={img}
-              alt={`${name} view ${idx + 1}`}
-              fill
-              sizes="80px"
-              className="object-cover"
-            />
-          </button>
-        ))}
-
-        {videoUrl && (
-          <button
-            type="button"
-            onClick={() => setShowVideo(true)}
-            className={`w-20 h-20 rounded-xl border-2 shrink-0 flex flex-col items-center justify-center gap-1 bg-blush/70 text-primary text-xs font-semibold transition ${
-              showVideo ? "border-primary" : "border-accent/25"
-            }`}
-          >
-            <Play className="w-5 h-5" />
-            <span>Video</span>
-          </button>
         )}
       </div>
     </div>

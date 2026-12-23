@@ -10,68 +10,50 @@ export const MEGA_CATEGORIES = [
   {
     name: "Necklaces",
     slug: "necklaces",
-    desc: "Chokers & harams",
-    image: "/images/products/ADIYA-KYRA-GOLD-NECKLACE.jpg",
+    desc: "Tennis & diamond necklaces",
+    image: "/images/necklaces/20-pointer-round-lab-grown-diamond-tennis-necklace_1.jpg",
   },
   {
-    name: "Earrings",
+    name: "Studs",
     slug: "earrings",
-    desc: "Jhumkas & studs",
-    image: "/images/products/AKSHAINIE-GOLD-JHUMKA.jpg",
+    desc: "Solitaire & diamond studs",
+    image: "/images/earrings/3ct-oval-lab-grown-diamond-stud-earrings_1.png",
   },
   {
     name: "Rings",
     slug: "rings",
     desc: "Solitaires & bands",
-    image: "/images/products/AVA-EMERALD-RING.jpg",
-  },
-  {
-    name: "Bracelets",
-    slug: "bracelets",
-    desc: "Chains & cuffs",
-    image: "/images/products/CINZIA-BLUE-SAPPHIRE-BRACELET.jpg",
+    image: "/images/rings/asscher-10ct-solitaire-lab-grown-diamond-ring-with-baguette-diamond-accents_1.jpg",
   },
   {
     name: "Bangles",
     slug: "bangles",
-    desc: "Kadas & bangles",
-    image: "/images/products/bombay-jewellery1.jpg",
+    desc: "Diamond bangles & kadas",
+    image: "/images/bangles/classic-round-30-pointer-solitaire-diamond-lab-grown-diamond-bangle_1.jpg",
   },
   {
-    name: "Anklets",
-    slug: "anklets",
-    desc: "Silver & payals",
-    image: "/images/products/anklet06.jpg",
+    name: "Bracelets",
+    slug: "bracelets",
+    desc: "Tennis & diamond bracelets",
+    image: "/images/bracelets/1-ct-each-round-lab-grown-diamond-tennis-bracelet_1.png",
   },
   {
-    name: "Maangtikka",
-    slug: "maangtikka",
-    desc: "Passa & naths",
-    image: "/images/products/ARWA-MUDHRA-GOLD-NATH.jpg",
-  },
-  {
-    name: "Bridal Sets",
-    slug: "bridal-sets",
-    desc: "Wedding sets",
-    image: "/images/products/50-pavan-wedding-gold-set1.jpg",
-  },
-  {
-    name: "Gifting",
-    slug: "gifting",
-    desc: "Gifts under ₹999",
-    image: "/images/products/avian-butterfly-diamond-pendant.jpg",
+    name: "Pendants",
+    slug: "pendants",
+    desc: "Solitaire & floral pendants",
+    image: "/images/pendants/butterfly-bloom-marquise-pear-lab-grown-diamond-pendant_1.png",
   },
 ];
 
 const COLLECTIONS = [
-  { name: "Bridal Edit", slug: "bridal" },
+  { name: "Solitaire Edit", slug: "solitaire" },
   { name: "Festive Glow", slug: "festive" },
+  { name: "Bridal Edit", slug: "bridal" },
   { name: "Daily Wear", slug: "daily-wear" },
-  { name: "Minimal Gold", slug: "minimal-gold" },
-  { name: "Gift Under ₹999", slug: "gift-under-999" },
+  { name: "Gifting", slug: "gifting" },
 ];
 
-const MATERIALS = ["Gold-plated", "Kundan", "Silver", "Pearl", "Oxidised"];
+const MATERIALS = ["18K Gold & Lab-Grown Diamond", "Gold-plated", "Silver"];
 
 export default function MegaMenu({
   open,
@@ -191,7 +173,7 @@ export default function MegaMenu({
                   className="group relative flex-1 min-h-[200px] rounded-2xl overflow-hidden border border-accent/40 shadow-md"
                 >
                   <Image
-                    src="/images/products/dulhan-jewellery1.jpg"
+                    src="/images/necklaces/20-pointer-round-lab-grown-diamond-tennis-necklace_1.jpg"
                     alt="The Royal Bridal Edit"
                     fill
                     sizes="260px"
@@ -220,7 +202,7 @@ export default function MegaMenu({
                 >
                   <div className="relative w-11 h-11 rounded-xl overflow-hidden shrink-0 border border-accent/30">
                     <Image
-                      src="/images/products/CELINE-RUBY-PENDANT.jpg"
+                      src="/images/pendants/butterfly-bloom-marquise-pear-lab-grown-diamond-pendant_1.png"
                       alt="Festive Offers"
                       fill
                       sizes="44px"

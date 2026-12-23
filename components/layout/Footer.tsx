@@ -84,7 +84,7 @@ export default function Footer() {
           </h4>
           <ul className="space-y-2.5 text-xs text-white/70">
             <li><Link href="/category/rings" className="hover:text-white transition">Rings</Link></li>
-            <li><Link href="/category/earrings" className="hover:text-white transition">Earrings</Link></li>
+            <li><Link href="/category/earrings" className="hover:text-white transition">Studs</Link></li>
             <li><Link href="/category/necklaces" className="hover:text-white transition">Necklaces</Link></li>
             <li><Link href="/category/bangles" className="hover:text-white transition">Bangles &amp; Bracelets</Link></li>
             <li><Link href="/category/bridal-sets" className="hover:text-white transition">Bridal Sets</Link></li>

@@ -6,7 +6,7 @@ import { X, RotateCcw } from "lucide-react";
 const CATEGORIES = [
   { label: "All Categories", value: "" },
   { label: "Necklaces", value: "necklaces" },
-  { label: "Earrings", value: "earrings" },
+  { label: "Studs", value: "earrings" },
   { label: "Rings", value: "rings" },
   { label: "Bracelets", value: "bracelets" },
   { label: "Bangles", value: "bangles" },
@@ -27,6 +27,7 @@ interface FilterSidebarProps {
   onReset: () => void;
   hideCategory?: boolean;
   onClose?: () => void;
+  availableColors?: string[];
 }
 
 export default function FilterSidebar({
@@ -35,6 +36,7 @@ export default function FilterSidebar({
   onReset,
   hideCategory = false,
   onClose,
+  availableColors,
 }: FilterSidebarProps) {
   const toggleMulti = (key: string, item: string) => {
     const current = (filters[key] || "")
@@ -47,6 +49,36 @@ export default function FilterSidebar({
       : [...current, item];
     onChangeFilter(key, next.length > 0 ? next.join(",") : null);
   };
+
+  const activeCat = filters.category || "";
+  const baseColors = ["Gold", "Rose Gold", "Silver"];
+  const colorOptions =
+    availableColors && availableColors.length > 0
+      ? baseColors.filter((c) => availableColors.includes(c))
+      : baseColors;
+  const materialOptions = [
+    "18K Gold & Lab-Grown Diamond",
+    "Gold-plated",
+    "Silver",
+  ];
+  const occasionOptions = [
+    "Engagement & Festive",
+    "Bridal",
+    "Festive",
+    "Daily Wear",
+    "Party",
+    "Gifting",
+  ];
+  const sizeOptions =
+    activeCat === "rings"
+      ? ["6", "7", "8", "9", "10"]
+      : activeCat === "bangles"
+        ? ["2.4", "2.6", "2.8"]
+        : activeCat === "necklaces" || activeCat === "pendants"
+          ? ["Free Size", "16 in", "18 in"]
+          : activeCat === "earrings"
+            ? ["Free Size"]
+            : ["Free Size", "6", "7", "8", "9", "10", "16 in", "18 in", "2.4", "2.6", "2.8"];
 
   const selectedMaterials = (filters.material || "").split(",");
   const selectedOccasions = (filters.occasion || "").split(",");
@@ -125,7 +157,7 @@ export default function FilterSidebar({
       <div>
         <p className="font-semibold text-ink mb-2">Metal / Material</p>
         <div className="space-y-1.5">
-          {MATERIALS.map((mat) => (
+          {materialOptions.map((mat) => (
             <label key={mat} className="flex items-center gap-2 cursor-pointer">
               <input
                 type="checkbox"
@@ -143,7 +175,7 @@ export default function FilterSidebar({
       <div>
         <p className="font-semibold text-ink mb-2">Occasion</p>
         <div className="space-y-1.5">
-          {OCCASIONS.map((occ) => (
+          {occasionOptions.map((occ) => (
             <label key={occ} className="flex items-center gap-2 cursor-pointer">
               <input
                 type="checkbox"
@@ -161,7 +193,7 @@ export default function FilterSidebar({
       <div>
         <p className="font-semibold text-ink mb-2">Color</p>
         <div className="flex flex-wrap gap-1.5">
-          {COLORS.map((c) => {
+          {colorOptions.map((c) => {
             const active = filters.color === c;
             return (
               <button
@@ -185,7 +217,7 @@ export default function FilterSidebar({
       <div>
         <p className="font-semibold text-ink mb-2">Size</p>
         <div className="flex flex-wrap gap-1.5">
-          {SIZES.map((s) => {
+          {sizeOptions.map((s) => {
             const active = filters.size === s;
             return (
               <button

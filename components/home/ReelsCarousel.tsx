@@ -23,7 +23,8 @@ function getReelHref(reel: ReelItem): string {
   const t = `${reel.title} ${reel.caption || ""}`.toLowerCase();
   if (t.includes("gift")) return "/category/gifting";
   if (t.includes("bridal")) return "/category/bridal-sets";
-  if (t.includes("jhumka") || t.includes("earring")) return "/category/earrings";
+  if (t.includes("pendant")) return "/category/pendants";
+  if (t.includes("jhumka") || t.includes("earring") || t.includes("stud")) return "/category/earrings";
   if (t.includes("necklace")) return "/category/necklaces";
   if (t.includes("bangle") || t.includes("kada")) return "/category/bangles";
   if (t.includes("bracelet")) return "/category/bracelets";
@@ -47,7 +48,7 @@ function FanOutReelCard({
   const centerIndex = (total - 1) / 2;
   const offsetSlots = idx - centerIndex;
   // Spread out from center (0px) to horizontal row positions as user scrolls
-  const targetX = offsetSlots * 245;
+  const targetX = offsetSlots * 286;
   const startThreshold = Math.min(0.65, idx * 0.08);
   const endThreshold = Math.min(0.95, startThreshold + 0.35);
 
@@ -71,7 +72,7 @@ function FanOutReelCard({
         rotate,
         zIndex: total - idx,
       }}
-      className="absolute left-1/2 -translate-x-1/2 w-52 sm:w-56 aspect-[9/14] rounded-2xl overflow-hidden border border-accent/40 bg-black shadow-xl"
+      className="absolute left-1/2 -translate-x-1/2 w-60 sm:w-64 aspect-[9/16] rounded-2xl overflow-hidden border border-accent/40 bg-black shadow-xl"
     >
       <Link href={getReelHref(reel)} className="group block w-full h-full relative">
         {reel.videoUrl ? (
@@ -82,6 +83,13 @@ function FanOutReelCard({
             loop
             playsInline
             preload="auto"
+            onTimeUpdate={(e) => {
+              const v = e.currentTarget;
+              const cutoff = Math.min(v.duration - 5, v.duration * 0.75);
+              if (v.duration > 6 && v.currentTime >= cutoff) {
+                v.currentTime = 0;
+              }
+            }}
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
           />
         ) : (
@@ -134,7 +142,7 @@ export default function ReelsCarousel({ reels }: { reels: ReelItem[] }) {
         </div>
 
         {/* Desktop: Center-stacked -> fan-out on scroll */}
-        <div className="hidden lg:flex relative h-[380px] w-full items-center justify-center">
+        <div className="hidden lg:flex relative h-[460px] w-full items-center justify-center">
           {reels.map((reel, idx) => (
             <FanOutReelCard
               key={reel._id}
@@ -162,6 +170,13 @@ export default function ReelsCarousel({ reels }: { reels: ReelItem[] }) {
                   loop
                   playsInline
                   preload="auto"
+                  onTimeUpdate={(e) => {
+                    const v = e.currentTarget;
+                    const cutoff = Math.min(v.duration - 5, v.duration * 0.75);
+                    if (v.duration > 6 && v.currentTime >= cutoff) {
+                      v.currentTime = 0;
+                    }
+                  }}
                   className="w-full h-full object-cover"
                 />
               ) : (
