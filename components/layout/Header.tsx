@@ -258,13 +258,7 @@ export default function Header() {
 
         {/* Right: Utility Icons */}
         <div className="flex items-center gap-2 sm:gap-5">
-          <Link
-            href="/track-order"
-            className="hidden lg:inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-wider uppercase hover:text-accent transition"
-          >
-            <MapPin className="w-4 h-4" />
-            <span>Track</span>
-          </Link>
+
 
           <Link
             href="/account/wishlist"
@@ -342,6 +336,13 @@ export default function Header() {
                   className="flex items-center gap-2 px-4 py-2 text-sm hover:bg-cream-band"
                 >
                   <Package className="w-4 h-4 text-accent" /> My Orders
+                </Link>
+                <Link
+                  href="/track-order"
+                  onClick={() => setProfileMenuOpen(false)}
+                  className="flex items-center gap-2.5 px-4 py-2 text-sm text-[#1a1a1a] hover:bg-cream-band transition"
+                >
+                  <MapPin className="w-4 h-4 text-accent" /> Track Order
                 </Link>
                 <Link
                   href="/account/wishlist"

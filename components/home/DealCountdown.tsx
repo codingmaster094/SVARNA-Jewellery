@@ -50,7 +50,18 @@ export default function DealCountdown({
 
   return (
     <section className="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-[60px]">
-      <div className="rounded-3xl bg-gradient-to-r from-blush via-cream to-blush border border-accent/40 p-6 sm:p-10 grid grid-cols-1 md:grid-cols-2 gap-8 items-center luxury-shadow">
+      <div
+        className="group relative overflow-hidden rounded-3xl border border-[#b8860b]/50 p-6 sm:p-10 grid grid-cols-1 md:grid-cols-2 gap-8 items-center shadow-xl"
+        style={{
+          background:
+            "linear-gradient(135deg, #f7e4a3 0%, #d4af37 28%, #fff3c4 52%, #c9972c 76%, #f5de93 100%)",
+        }}
+      >
+        {/* Diagonal shine sweep on hover */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 bg-gradient-to-r from-transparent via-white/55 to-transparent -skew-x-25 group-hover:translate-x-[350%] transition-transform duration-1000 ease-out"
+        />
         <div className="space-y-4">
           <div className="flex items-center justify-between gap-2 flex-wrap">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sale text-white text-xs font-semibold">

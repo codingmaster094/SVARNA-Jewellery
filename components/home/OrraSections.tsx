@@ -382,8 +382,8 @@ export function CollectionsPeekCarousel({
   };
 
   return (
-    <section ref={containerRef} className="relative lg:h-[300vh] bg-white">
-      <div className="lg:sticky lg:top-0 lg:h-screen flex flex-col justify-center overflow-hidden py-12 sm:py-16">
+    <section ref={containerRef} className="relative bg-white py-12 sm:py-16 overflow-hidden">
+      <div className="flex flex-col justify-center">
         <div className="max-w-[1600px] w-full mx-auto px-4 sm:px-6 lg:px-[60px] space-y-8">
           <div className="text-center space-y-2">
             <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#1a1a1a]">
