@@ -150,20 +150,20 @@ export default function Header() {
           </button>
 
           <Link href="/" className="flex items-center shrink-0 group">
-            <div className="relative w-48 h-14 sm:w-56 sm:h-16 md:w-64 md:h-20">
+            <div className="relative w-44 h-14 sm:w-52 sm:h-16">
               <Image
                 key={isTransparent ? "logo-white" : "logo-gold"}
                 src={
                   isTransparent
-                    ? "/images/svarna-logo-white.png?v=2"
-                    : "/images/svarna-logo.png?v=2"
+                    ? "/images/svarna-logo-white.png?v=4"
+                    : "/images/svarna-logo.png?v=4"
                 }
                 alt="Svarna Jewellery"
                 fill
                 priority
                 unoptimized
-                sizes="256px"
-                className={`object-contain scale-125 group-hover:scale-[1.3] transition-transform duration-200 ${
+                sizes="176px"
+                className={`object-contain object-left group-hover:scale-105 transition-transform duration-200 ${
                   isTransparent ? "" : "mix-blend-multiply"
                 }`}
               />
@@ -314,7 +314,7 @@ export default function Header() {
             )}
 
             {profileMenuOpen && user && (
-              <div className="absolute right-0 top-full mt-2 w-52 bg-white rounded-xl shadow-xl border border-[#e5dfd5] py-2 z-50">
+              <div className="absolute right-0 top-full mt-2 w-52 bg-white text-[#1a1a1a] rounded-xl shadow-xl border border-[#e5dfd5] py-2 z-50">
                 <div className="px-4 py-2 border-b border-[#f0ece4]">
                   <p className="text-sm font-semibold text-[#1a1a1a] truncate">
                     {user.name}

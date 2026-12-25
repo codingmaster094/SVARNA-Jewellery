@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Mail, Share2, Globe, PlayCircle, MessageCircle } from "lucide-react";
 
 export default function Footer() {
@@ -64,12 +65,16 @@ export default function Footer() {
         {/* Brand Heritage */}
         <div className="space-y-4">
           <div>
-            <h3 className="font-heading text-2xl font-bold tracking-[0.18em] text-white">
-              SVARNA
-            </h3>
-            <p className="text-[11px] uppercase tracking-[0.2em] text-accent mt-1">
-              Fine Jewellery Studio
-            </p>
+            <Link href="/" className="inline-block relative w-44 h-16 sm:w-48 sm:h-16 mb-2">
+              <Image
+                src="/images/svarna-logo-white.png?v=2"
+                alt="Svarna Jewellery"
+                fill
+                unoptimized
+                sizes="288px"
+                className="object-contain object-left"
+              />
+            </Link>
           </div>
           <p className="text-xs text-white/65 leading-relaxed">
             Handcrafted women&apos;s jewellery celebrating Indian heritage and
