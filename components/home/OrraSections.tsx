@@ -379,7 +379,7 @@ export function CollectionsPeekCarousel({
   };
 
   return (
-    <section ref={containerRef} className="relative bg-white py-12 sm:py-16 overflow-hidden">
+    <section ref={containerRef} className="relative z-0 isolate bg-white py-12 sm:py-16 overflow-hidden">
       <div className="flex flex-col justify-center">
         <div className="max-w-[1600px] w-full mx-auto px-4 sm:px-6 lg:px-[60px] space-y-8">
           <div className="text-center space-y-2">
