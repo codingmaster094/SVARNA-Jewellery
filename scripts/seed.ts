@@ -356,8 +356,8 @@ async function seed() {
   }
 
   // 9. Seed Admin User
-  const adminEmail = "admin@svarnajewels.in";
-  const adminPass = "SvarnaAdmin@2026";
+  const adminEmail = "gawaledipak109@gmail.com";
+  const adminPass = "Dipak@0109";
   const passwordHash = await bcrypt.hash(adminPass, 12);
 
   await User.findOneAndUpdate(

@@ -116,17 +116,11 @@ function FanOutReelCard({
 }
 
 export default function ReelsCarousel({ reels }: { reels: ReelItem[] }) {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start start", "end end"],
-  });
-
   if (reels.length === 0) return null;
 
   return (
-    <section ref={containerRef} className="relative lg:h-[160vh] bg-white">
-      <div className="lg:sticky lg:top-20 flex flex-col justify-center max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-[60px] py-8 lg:py-10 space-y-6 overflow-hidden">
+    <section className="bg-white py-12">
+      <div className="w-full px-4 sm:px-8 lg:px-[60px] space-y-6">
         <div className="flex items-end justify-between border-b border-accent/25 pb-3">
           <div>
             <p className="text-xs uppercase tracking-[0.2em] text-[#8a6523] font-semibold flex items-center gap-1.5">
@@ -136,31 +130,15 @@ export default function ReelsCarousel({ reels }: { reels: ReelItem[] }) {
               Svarna Reels &amp; Lookbook
             </h2>
           </div>
-          <p className="hidden lg:block text-xs text-muted">
-            Scroll to reveal all {reels.length} reels
-          </p>
         </div>
 
-        {/* Desktop: Center-stacked -> fan-out on scroll */}
-        <div className="hidden lg:flex relative h-[460px] w-full items-center justify-center">
-          {reels.map((reel, idx) => (
-            <FanOutReelCard
-              key={reel._id}
-              reel={reel}
-              idx={idx}
-              total={reels.length}
-              progress={scrollYProgress}
-            />
-          ))}
-        </div>
-
-        {/* Mobile: Horizontal swipe strip */}
-        <div className="flex lg:hidden gap-4 overflow-x-auto pb-3 snap-x">
+        {/* Normal 5-Column Grid (Desktop) / Horizontal Scroll (Mobile) */}
+        <div className="flex lg:grid lg:grid-cols-5 gap-4 lg:gap-5 overflow-x-auto lg:overflow-visible pb-3 lg:pb-0 snap-x">
           {reels.map((reel) => (
             <Link
               key={reel._id}
               href={getReelHref(reel)}
-              className="group relative w-52 aspect-[9/14] rounded-2xl overflow-hidden border border-accent/30 bg-black shrink-0 snap-start text-left shadow-md block"
+              className="group relative w-52 lg:w-full aspect-[9/14] rounded-2xl overflow-hidden border border-accent/30 bg-black shrink-0 snap-start text-left shadow-md block"
             >
               {reel.videoUrl ? (
                 <video
