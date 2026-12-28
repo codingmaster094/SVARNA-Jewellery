@@ -88,14 +88,14 @@ export default function MegaMenu({
             <div className="p-6 xl:p-7 grid grid-cols-12 gap-7">
               {/* Left: Categories 3x2 */}
               <div className="col-span-7 space-y-4">
-                <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#d4af37]">
+                <div className="flex items-center justify-between border-b border-[#c8a24b]/30 pb-2.5">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#8a6518]">
                     Shop By Category
                   </p>
                   <Link
                     href="/shop"
                     onClick={onClose}
-                    className="text-xs font-semibold text-white/85 hover:text-[#d4af37] inline-flex items-center gap-1 transition"
+                    className="text-xs font-semibold text-white/85 hover:text-[#8a6518] inline-flex items-center gap-1 transition"
                   >
                     View All <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
@@ -107,7 +107,7 @@ export default function MegaMenu({
                       key={cat.slug}
                       href={`/category/${cat.slug}`}
                       onClick={onClose}
-                      className="group flex items-center gap-3 p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-[#d4af37]/60 transition-all"
+                      className="group flex items-center gap-3 p-2.5 rounded-xl bg-white/50 hover:bg-white/60 border border-[#c8a24b]/30 hover:border-[#d4af37]/60 transition-all"
                     >
                       <div className="relative w-14 h-14 rounded-lg overflow-hidden bg-white shrink-0">
                         <Image
@@ -119,10 +119,10 @@ export default function MegaMenu({
                         />
                       </div>
                       <div className="min-w-0 flex-1">
-                        <p className="text-sm font-semibold text-white group-hover:text-[#d4af37] transition truncate">
+                        <p className="text-sm font-semibold text-white group-hover:text-[#8a6518] transition truncate">
                           {cat.name}
                         </p>
-                        <p className="text-[11px] text-white/60 truncate">
+                        <p className="text-[11px] text-[#5c4a24] truncate">
                           {cat.desc}
                         </p>
                       </div>
@@ -132,9 +132,9 @@ export default function MegaMenu({
               </div>
 
               {/* Middle: Collections & Materials */}
-              <div className="col-span-2 border-l border-white/10 pl-6 flex flex-col justify-between space-y-5">
+              <div className="col-span-2 border-l border-[#c8a24b]/30 pl-6 flex flex-col justify-between space-y-5">
                 <div className="space-y-2.5">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#d4af37]">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#8a6518]">
                     Collections
                   </p>
                   <ul className="space-y-1.5">
@@ -143,7 +143,7 @@ export default function MegaMenu({
                         <Link
                           href={`/collections/${col.slug}`}
                           onClick={onClose}
-                          className="text-sm text-white/85 hover:text-[#d4af37] font-medium transition block py-0.5"
+                          className="text-sm text-white/85 hover:text-[#8a6518] font-medium transition block py-0.5"
                         >
                           {col.name}
                         </Link>
@@ -152,8 +152,8 @@ export default function MegaMenu({
                   </ul>
                 </div>
 
-                <div className="space-y-2.5 pt-3 border-t border-white/10">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#d4af37]">
+                <div className="space-y-2.5 pt-3 border-t border-[#c8a24b]/30">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#8a6518]">
                     By Color
                   </p>
                   <div className="flex flex-wrap gap-2">
@@ -178,7 +178,7 @@ export default function MegaMenu({
                         key={c.name}
                         href={`/shop?color=${encodeURIComponent(c.name)}`}
                         onClick={onClose}
-                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 hover:bg-[#d4af37] hover:text-[#1c1614] text-[11px] font-medium text-white/90 transition border border-white/10"
+                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/60 hover:bg-[#d4af37] hover:text-[#1c1614] text-[11px] font-medium text-[#1a1a1a] transition border border-[#c8a24b]/30"
                       >
                         <span
                           className="w-2.5 h-2.5 rounded-full shrink-0 border border-white/40"
@@ -224,7 +224,7 @@ export default function MegaMenu({
                 <Link
                   href="/shop?offerOnly=true"
                   onClick={onClose}
-                  className="group flex items-center gap-3 p-2.5 rounded-xl bg-white/8 border border-[#c8a24b]/30 hover:border-[#d4af37] transition"
+                  className="group flex items-center gap-3 p-2.5 rounded-xl bg-white/60 border border-[#c8a24b]/30 hover:border-[#d4af37] transition"
                 >
                   <div className="relative w-11 h-11 rounded-lg overflow-hidden shrink-0 bg-white">
                     <Image
@@ -236,7 +236,7 @@ export default function MegaMenu({
                     />
                   </div>
                   <div className="min-w-0">
-                    <p className="text-xs font-bold text-[#d4af37]">Festive Deals</p>
+                    <p className="text-xs font-bold text-[#8a6518]">Festive Deals</p>
                     <p className="text-[11px] text-white/85 font-medium truncate">
                       Up to 30% Off + Free Gift
                     </p>
