@@ -339,7 +339,7 @@ export default function ShopListingClient({
 
       {/* Mobile Filter Drawer */}
       {drawerOpen && (
-        <div className="fixed inset-0 z-[75] lg:hidden flex">
+        <div className="fixed inset-0 z-[120] lg:hidden flex">
           <div
             className="fixed inset-0 bg-black/45"
             onClick={() => setDrawerOpen(false)}
