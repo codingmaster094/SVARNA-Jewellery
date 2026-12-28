@@ -3,6 +3,7 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import { SlidersHorizontal, ArrowUpDown, Sparkles, Search, X } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
 import { ProductDTO } from "@/types/store";
 import ProductCard from "@/components/product/ProductCard";
 import FilterSidebar from "@/components/product/FilterSidebar";
@@ -338,23 +339,35 @@ export default function ShopListingClient({
       </div>
 
       {/* Mobile Filter Drawer */}
-      {drawerOpen && (
-        <div className="fixed inset-0 z-[120] lg:hidden flex">
-          <div
-            className="fixed inset-0 bg-black/45"
-            onClick={() => setDrawerOpen(false)}
-          />
-          <div className="relative w-80 max-w-[85vw] bg-cream h-full p-5 overflow-y-auto shadow-2xl z-10">
-            <FilterSidebar
-              filters={filters}
-              onChangeFilter={handleChangeFilter}
-              onReset={handleReset}
-              hideCategory={hideCategory}
-              onClose={() => setDrawerOpen(false)}
+      <AnimatePresence>
+        {drawerOpen && (
+          <div className="fixed inset-0 z-[120] lg:hidden flex">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.28, ease: "easeOut" }}
+              className="fixed inset-0 bg-black/45 backdrop-blur-[2px]"
+              onClick={() => setDrawerOpen(false)}
             />
+            <motion.div
+              initial={{ x: "-100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "-100%" }}
+              transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
+              className="relative w-80 max-w-[85vw] bg-cream h-full p-5 overflow-y-auto shadow-2xl z-10"
+            >
+              <FilterSidebar
+                filters={filters}
+                onChangeFilter={handleChangeFilter}
+                onReset={handleReset}
+                hideCategory={hideCategory}
+                onClose={() => setDrawerOpen(false)}
+              />
+            </motion.div>
           </div>
-        </div>
-      )}
+        )}
+      </AnimatePresence>
     </div>
   );
 }
