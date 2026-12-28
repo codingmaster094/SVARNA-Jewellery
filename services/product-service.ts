@@ -77,7 +77,8 @@ export async function queryProducts(filters: ProductFilterInput) {
     query.price = priceCond;
   }
   if (filters.search) {
-    const regex = new RegExp(filters.search.trim(), "i");
+    const escaped = filters.search.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const regex = new RegExp(`\\b${escaped}`, "i");
     query.$or = [
       { name: regex },
       { tags: regex },
