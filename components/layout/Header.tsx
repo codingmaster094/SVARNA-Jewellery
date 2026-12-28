@@ -131,7 +131,7 @@ export default function Header() {
 
   return (
     <header
-      className={`${isHome ? "fixed top-0 left-0 right-0" : "sticky top-0"} z-50 w-full ${
+      className={`${isHome ? "fixed top-0 left-0 right-0" : "sticky top-0"} z-[100] w-full ${
         isTransparent ? "bg-transparent text-white" : "bg-white text-[#1a1a1a] shadow-md"
       }`}
     >
