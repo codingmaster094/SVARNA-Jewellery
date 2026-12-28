@@ -135,7 +135,7 @@ export default function ScrollZoomShowcase() {
             </h3>
             <div className="w-16 h-px bg-white/50" />
             <Link
-              href="/product/neena-kyra-gold-necklace"
+              href="/category/necklaces"
               className="px-7 py-3 rounded-full bg-white text-[#1a1a1a] text-xs font-semibold uppercase tracking-[0.14em] hover:bg-blush transition inline-flex items-center gap-2 shadow-lg"
             >
               <span>Explore Featured Piece</span>
