@@ -70,7 +70,7 @@ export function ParallaxIntroSection() {
               className="relative w-full h-[124%] -top-[12%]"
             >
               <Image
-                src="/images/earrings/3ct-oval-lab-grown-diamond-stud-earrings_1.png"
+                src="/images/stude/3ct-oval-lab-grown-diamond-stud-earrings_1.png"
                 alt="Festive Gold Jhumka"
                 fill
                 sizes="(max-width: 1024px) 100vw, 340px"

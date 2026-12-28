@@ -8,7 +8,7 @@ import { ArrowRight } from "lucide-react";
 
 const SIDE_IMAGES = [
   "/images/necklaces/20-pointer-round-lab-grown-diamond-tennis-necklace_1.jpg",
-  "/images/earrings/3ct-oval-lab-grown-diamond-stud-earrings_1.png",
+  "/images/stude/3ct-oval-lab-grown-diamond-stud-earrings_1.png",
   "/images/rings/asscher-10ct-solitaire-lab-grown-diamond-ring-with-baguette-diamond-accents_1.jpg",
   "/images/pendants/butterfly-bloom-marquise-pear-lab-grown-diamond-pendant_1.png",
 ];

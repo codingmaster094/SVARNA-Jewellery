@@ -825,7 +825,7 @@ export function HelpAndExploreSection({
                               necklaces:
                                 "/images/necklaces/20-pointer-round-lab-grown-diamond-tennis-necklace_1.jpg",
                               earrings:
-                                "/images/earrings/3ct-oval-lab-grown-diamond-stud-earrings_1.png",
+                                "/images/stude/3ct-oval-lab-grown-diamond-stud-earrings_1.png",
                               rings:
                                 "/images/rings/asscher-10ct-solitaire-lab-grown-diamond-ring-with-baguette-diamond-accents_1.jpg",
                               bracelets:
