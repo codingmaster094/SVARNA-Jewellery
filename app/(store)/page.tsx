@@ -154,7 +154,18 @@ export default async function HomePage() {
       {categories.length > 0 && (
         <section className="md:hidden bg-white py-4 border-b border-[#f0ece4]">
           <div className="flex gap-3 overflow-x-auto px-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            {categories.map((cat) => {
+            {categories
+              .filter((cat) =>
+                [
+                  "pendants",
+                  "necklaces",
+                  "earrings",
+                  "rings",
+                  "bracelets",
+                  "bangles",
+                ].includes(cat.slug)
+              )
+              .map((cat) => {
               const catImg =
                 (
                   {
