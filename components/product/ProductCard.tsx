@@ -21,10 +21,14 @@ export default function ProductCard({
     activeColor || product.colorImages?.[0]?.color || product.color || "Gold"
   );
 
-  const displayedImage =
+  const rawImage =
     product.colorImages?.find((c) => c.color === selectedColor)?.images?.[0] ||
     product.images?.[0] ||
     "/images/placeholder.jpg";
+
+  const displayedImage = rawImage
+    .replace(/^\/images\/products\//, "/images/all/")
+    .replace(/^\/images\/earrings\//, "/images/stude/");
 
   const colorSwatchMap: Record<string, string> = {
     "Rose Gold":
