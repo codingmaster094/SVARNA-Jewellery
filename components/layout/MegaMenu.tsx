@@ -84,7 +84,7 @@ export default function MegaMenu({
           onMouseLeave={onMouseLeave}
           className="hidden lg:block absolute left-0 right-0 top-full z-50 px-6 xl:px-[60px] pt-2"
         >
-          <div className="w-full max-w-[1440px] mx-auto bg-gradient-to-br from-[#fdf8ec] via-[#f5e3b8] to-[#ebd08a] text-[#1a1a1a] rounded-2xl shadow-[0_24px_60px_rgba(184,137,42,0.28)] border border-[#c8a24b]/60 overflow-hidden">
+          <div className="w-full max-w-[1440px] mx-auto bg-[linear-gradient(135deg,#fff6d6_0%,#f1d382_35%,#d4a83f_70%,#f7e2a6_100%)] text-[#1a1a1a] rounded-2xl shadow-[0_24px_60px_rgba(184,137,42,0.38)] border border-[#b8892a]/70 overflow-hidden">
             <div className="p-6 xl:p-7 grid grid-cols-12 gap-7">
               {/* Left: Categories 3x2 */}
               <div className="col-span-7 space-y-4">
@@ -238,7 +238,7 @@ export default function MegaMenu({
                   <div className="min-w-0">
                     <p className="text-xs font-bold text-[#8a6518]">Festive Deals</p>
                     <p className="text-[11px] text-[#1a1a1a]/85 font-medium truncate">
-                      Up to 30% Off + Free Gift
+                        Up to 30% Off + Free Gift
                     </p>
                   </div>
                 </Link>
