@@ -361,16 +361,13 @@ export function CollectionsPeekCarousel({
 
   const total = slides.length;
 
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start start", "end end"],
-  });
-
-  useMotionValueEvent(scrollYProgress, "change", (latest) => {
+  useEffect(() => {
     if (total <= 1) return;
-    const nextIdx = Math.min(total - 1, Math.max(0, Math.floor(latest * total)));
-    setActiveIdx(nextIdx);
-  });
+    const timer = setInterval(() => {
+      setActiveIdx((prev) => (prev + 1) % total);
+    }, 6000);
+    return () => clearInterval(timer);
+  }, [total]);
 
   if (total === 0) return null;
 
