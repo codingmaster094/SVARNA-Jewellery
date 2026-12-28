@@ -147,35 +147,41 @@ export default function ProductCard({
           {product.name}
         </Link>
 
-        {product.colorImages && product.colorImages.length > 0 && (
-          <div className="flex items-center gap-2 pt-1.5 px-1">
-            {product.colorImages.map((cv) => {
-              const active = selectedColor === cv.color;
-              return (
-                <button
-                  key={cv.color}
-                  type="button"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    setSelectedColor(cv.color);
-                  }}
-                  title={cv.color}
-                  aria-label={`Select ${cv.color} color`}
-                  className={`w-5 h-5 rounded-full transition-all ${
-                    active
-                      ? "ring-[1.5px] ring-offset-2 ring-black scale-105"
-                      : "hover:scale-105"
-                  }`}
-                  style={{
-                    background:
-                      colorSwatchMap[cv.color] || colorSwatchMap.Gold,
-                  }}
-                />
-              );
-            })}
-          </div>
-        )}
+        {(() => {
+          const validColors = (product.colorImages || []).filter(
+            (cv) => cv.color && Array.isArray(cv.images) && cv.images.length > 0
+          );
+          if (validColors.length <= 1) return null;
+          return (
+            <div className="flex items-center gap-2 pt-1.5 px-1">
+              {validColors.map((cv) => {
+                const active = selectedColor === cv.color;
+                return (
+                  <button
+                    key={cv.color}
+                    type="button"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      setSelectedColor(cv.color);
+                    }}
+                    title={cv.color}
+                    aria-label={`Select ${cv.color} color`}
+                    className={`w-5 h-5 rounded-full transition-all ${
+                      active
+                        ? "ring-[1.5px] ring-offset-2 ring-black scale-105"
+                        : "hover:scale-105"
+                    }`}
+                    style={{
+                      background:
+                        colorSwatchMap[cv.color] || colorSwatchMap.Gold,
+                    }}
+                  />
+                );
+              })}
+            </div>
+          );
+        })()}
 
         <p className="text-[11px] font-medium text-sale truncate">
           {promoLabel}
