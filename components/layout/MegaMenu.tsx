@@ -84,7 +84,7 @@ export default function MegaMenu({
           onMouseLeave={onMouseLeave}
           className="hidden lg:block absolute left-0 right-0 top-full z-50 px-6 xl:px-[60px] pt-2"
         >
-          <div className="w-full max-w-[1440px] mx-auto bg-[#1c1614]/95 backdrop-blur-xl rounded-2xl shadow-2xl border border-[#c8a24b]/30 overflow-hidden text-white">
+          <div className="w-full max-w-[1440px] mx-auto bg-gradient-to-br from-[#fdf8ec] via-[#f5e3b8] to-[#ebd08a] text-[#1a1a1a] rounded-2xl shadow-[0_24px_60px_rgba(184,137,42,0.28)] border border-[#c8a24b]/60 overflow-hidden">
             <div className="p-6 xl:p-7 grid grid-cols-12 gap-7">
               {/* Left: Categories 3x2 */}
               <div className="col-span-7 space-y-4">
