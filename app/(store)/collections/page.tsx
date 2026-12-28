@@ -36,7 +36,7 @@ export default async function CollectionsPage() {
   const CURRENT_COLLECTION_IMAGES: Record<string, string> = {
     bridal: "/images/necklaces/20-pointer-round-lab-grown-diamond-tennis-necklace_1.jpg",
     festive: "/images/bangles/classic-round-30-pointer-solitaire-diamond-lab-grown-diamond-bangle_1.jpg",
-    "daily-wear": "/images/earrings/3ct-oval-lab-grown-diamond-stud-earrings_1.png",
+    "daily-wear": "/images/stude/3ct-oval-lab-grown-diamond-stud-earrings_1.png",
     "minimal-gold": "/images/rings/asscher-10ct-solitaire-lab-grown-diamond-ring-with-baguette-diamond-accents_1.jpg",
     "gift-under-999": "/images/pendants/butterfly-bloom-marquise-pear-lab-grown-diamond-pendant_1.png",
     solitaire: "/images/rings/oval-4ct-solitaire-lab-grown-diamond-ring-with-round-diamond-band_1.jpg",
