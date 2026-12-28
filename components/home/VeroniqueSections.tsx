@@ -110,7 +110,7 @@ const CHAPTERS: ChapterItem[] = [
     products: [
       {
         name: "50 Pavan Wedding Gold Set",
-        href: "/category/necklaces",
+        slug: "20-pointer-round-lab-grown-diamond-tennis-necklace",
         image: "/images/rings/asscher-10ct-solitaire-lab-grown-diamond-ring-with-baguette-diamond-accents_1.jpg",
       },
       {
@@ -136,7 +136,7 @@ const CHAPTERS: ChapterItem[] = [
     products: [
       {
         name: "Neena Kyra Gold Necklace",
-        href: "/category/necklaces",
+        slug: "20-pointer-round-lab-grown-diamond-tennis-necklace",
         image: "/images/bangles/classic-round-30-pointer-solitaire-diamond-lab-grown-diamond-bangle_1.jpg",
       },
       {
