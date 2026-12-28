@@ -380,7 +380,7 @@ export default function Header() {
       </div>
 
       {/* Mobile Full-Width Search Row (ORRA Mobile Style) */}
-      <div className="md:hidden px-4 pb-3 bg-white">
+      <div className={`md:hidden px-4 pb-3 ${isTransparent ? "bg-transparent" : "bg-white"}`}>
         <form onSubmit={handleSearchSubmit} className="relative">
           <input
             type="text"
@@ -388,12 +388,18 @@ export default function Header() {
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search Jewellery, Rings, Necklaces..."
             aria-label="Search jewellery"
-            className="w-full pl-4 pr-10 py-2 text-sm bg-[#fafafa] border border-[#e0dcd4] rounded-full focus:outline-none focus:border-accent"
+            className={`w-full pl-4 pr-10 py-2 text-sm border rounded-full focus:outline-none focus:border-accent ${
+              isTransparent
+                ? "bg-white/15 text-white placeholder:text-white/75 border-white/30 backdrop-blur-sm"
+                : "bg-[#fafafa] text-[#1a1a1a] placeholder:text-[#888] border-[#e0dcd4]"
+            }`}
           />
           <button
             type="submit"
             aria-label="Search"
-            className="absolute right-1.5 top-1/2 -translate-y-1/2 p-2 text-[#555555]"
+            className={`absolute right-1.5 top-1/2 -translate-y-1/2 p-2 ${
+              isTransparent ? "text-white/85" : "text-[#555555]"
+            }`}
           >
             <Search className="w-4 h-4" />
           </button>
