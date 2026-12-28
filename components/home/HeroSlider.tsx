@@ -64,8 +64,7 @@ export default function HeroSlider({ banners }: { banners: BannerItem[] }) {
             fill
             priority
             sizes="100vw"
-            className="object-cover object-[72%_20%] md:object-[center_20%] scale-[1.18] origin-top-left"
-            style={{ left: "-104px", top: "-114px" }}
+            className="object-cover object-[72%_20%] md:object-[center_20%]"
           />
         </motion.div>
       </AnimatePresence>
