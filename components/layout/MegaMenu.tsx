@@ -19,7 +19,7 @@ export const MEGA_CATEGORIES = [
     slug: "earrings",
     desc: "Solitaire & diamond studs",
     image:
-      "/images/earrings/3ct-oval-lab-grown-diamond-stud-earrings_1.png",
+      "/images/stude/3ct-oval-lab-grown-diamond-stud-earrings_1.png",
   },
   {
     name: "Rings",
@@ -152,19 +152,39 @@ export default function MegaMenu({
                   </ul>
                 </div>
 
-                <div className="space-y-2 pt-3 border-t border-white/10">
+                <div className="space-y-2.5 pt-3 border-t border-white/10">
                   <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#d4af37]">
-                    By Material
+                    By Color
                   </p>
-                  <div className="flex flex-wrap gap-1.5">
-                    {MATERIALS.map((m) => (
+                  <div className="flex flex-wrap gap-2">
+                    {[
+                      {
+                        name: "Gold",
+                        swatch:
+                          "linear-gradient(135deg, #f5e6b3, #c8a24b, #b38728)",
+                      },
+                      {
+                        name: "Rose Gold",
+                        swatch:
+                          "linear-gradient(135deg, #f7d6c6, #c9856b, #b06c53)",
+                      },
+                      {
+                        name: "Silver",
+                        swatch:
+                          "linear-gradient(135deg, #f3f4f6, #9ca3af, #6b7280)",
+                      },
+                    ].map((c) => (
                       <Link
-                        key={m}
-                        href={`/shop?material=${encodeURIComponent(m)}`}
+                        key={c.name}
+                        href={`/shop?color=${encodeURIComponent(c.name)}`}
                         onClick={onClose}
-                        className="px-2.5 py-1 rounded-full bg-white/10 hover:bg-[#d4af37] hover:text-[#1c1614] text-[11px] font-medium text-white/90 transition"
+                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 hover:bg-[#d4af37] hover:text-[#1c1614] text-[11px] font-medium text-white/90 transition border border-white/10"
                       >
-                        {m}
+                        <span
+                          className="w-2.5 h-2.5 rounded-full shrink-0 border border-white/40"
+                          style={{ background: c.swatch }}
+                        />
+                        {c.name}
                       </Link>
                     ))}
                   </div>
