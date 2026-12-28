@@ -95,7 +95,7 @@ export default function MegaMenu({
                   <Link
                     href="/shop"
                     onClick={onClose}
-                    className="text-xs font-semibold text-white/85 hover:text-[#8a6518] inline-flex items-center gap-1 transition"
+                    className="text-xs font-semibold text-[#1a1a1a]/85 hover:text-[#8a6518] inline-flex items-center gap-1 transition"
                   >
                     View All <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
@@ -119,7 +119,7 @@ export default function MegaMenu({
                         />
                       </div>
                       <div className="min-w-0 flex-1">
-                        <p className="text-sm font-semibold text-white group-hover:text-[#8a6518] transition truncate">
+                        <p className="text-sm font-semibold text-[#1a1a1a] group-hover:text-[#8a6518] transition truncate">
                           {cat.name}
                         </p>
                         <p className="text-[11px] text-[#5c4a24] truncate">
@@ -143,7 +143,7 @@ export default function MegaMenu({
                         <Link
                           href={`/collections/${col.slug}`}
                           onClick={onClose}
-                          className="text-sm text-white/85 hover:text-[#8a6518] font-medium transition block py-0.5"
+                          className="text-sm text-[#1a1a1a]/85 hover:text-[#8a6518] font-medium transition block py-0.5"
                         >
                           {col.name}
                         </Link>
@@ -215,7 +215,7 @@ export default function MegaMenu({
                     <p className="font-heading text-lg font-bold leading-tight">
                       The Royal Bridal Edit
                     </p>
-                    <p className="text-[11px] text-white/85 mt-0.5 inline-flex items-center gap-1 group-hover:underline">
+                    <p className="text-[11px] text-[#1a1a1a]/85 mt-0.5 inline-flex items-center gap-1 group-hover:underline">
                       Explore Collection <ArrowRight className="w-3 h-3" />
                     </p>
                   </div>
@@ -237,7 +237,7 @@ export default function MegaMenu({
                   </div>
                   <div className="min-w-0">
                     <p className="text-xs font-bold text-[#8a6518]">Festive Deals</p>
-                    <p className="text-[11px] text-white/85 font-medium truncate">
+                    <p className="text-[11px] text-[#1a1a1a]/85 font-medium truncate">
                       Up to 30% Off + Free Gift
                     </p>
                   </div>
