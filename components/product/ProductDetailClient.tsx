@@ -336,12 +336,13 @@ export default function ProductDetailClient({
                 </div>
               )}
 
-              <div>
-                <span className="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">
-                  Finish / Color
-                </span>
-                <div className="flex flex-wrap items-center gap-3">
-                  {availableColors.map((c) => {
+              {availableColors.length > 1 && (
+                <div>
+                  <span className="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">
+                    Finish / Color
+                  </span>
+                  <div className="flex flex-wrap items-center gap-3">
+                    {availableColors.map((c) => {
                     const metallicMap: Record<string, string> = {
                       "Rose Gold":
                         "conic-gradient(from 135deg, #f7d6c6, #c9856b, #fce5d8, #b06c53, #f7d6c6)",
@@ -369,8 +370,9 @@ export default function ProductDetailClient({
                       />
                     );
                   })}
+                  </div>
                 </div>
-              </div>
+              )}
             </div>
 
             <div className="text-xs text-muted flex flex-wrap items-center gap-2">
