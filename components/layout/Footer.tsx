@@ -113,9 +113,9 @@ export default function Footer() {
       </div>
 
       {/* Main 5-Column Footer Grid */}
-      <div className="w-full px-4 sm:px-6 lg:px-[60px] py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10">
+      <div className="w-full px-4 sm:px-6 lg:px-[60px] py-12 grid grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-10">
         {/* Brand Heritage */}
-        <div className="space-y-4">
+        <div className="col-span-2 lg:col-span-1 space-y-4">
           <div>
             <Link
               href="/"
