@@ -144,7 +144,11 @@ export default function Header() {
             type="button"
             onClick={() => setMobileMenuOpen(true)}
             aria-label="Open menu"
-            className="lg:hidden p-1.5 rounded-lg text-[#1a1a1a] hover:bg-tile transition"
+            className={`lg:hidden p-1.5 rounded-lg transition ${
+              isTransparent
+                ? "text-white hover:bg-white/15"
+                : "text-[#1a1a1a] hover:bg-tile"
+            }`}
           >
             <Menu className="w-6 h-6" />
           </button>
