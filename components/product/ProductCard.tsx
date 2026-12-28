@@ -148,9 +148,13 @@ export default function ProductCard({
         </Link>
 
         {(() => {
-          const validColors = (product.colorImages || []).filter(
-            (cv) => cv.color && Array.isArray(cv.images) && cv.images.length > 0
-          );
+          const seenImgs = new Set<string>();
+          const validColors = (product.colorImages || []).filter((cv) => {
+            const firstImg = cv.images?.[0]?.trim();
+            if (!cv.color || !firstImg || seenImgs.has(firstImg)) return false;
+            seenImgs.add(firstImg);
+            return true;
+          });
           if (validColors.length <= 1) return null;
           return (
             <div className="flex items-center gap-2 pt-1.5 px-1">
