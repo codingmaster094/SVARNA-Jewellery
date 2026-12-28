@@ -790,13 +790,18 @@ export function HelpAndExploreSection({
         </div>
       </section>
 
-      {/* Explore More Timeless Designs (6-Column Gold Pill Category Grid) */}
+      {/* Explore More Timeless Designs (6-Column Luxury Category Grid) */}
       {topSix.length > 0 && (
         <section className="bg-white py-12 sm:py-16">
           <div className="w-full px-4 sm:px-6 lg:px-[60px] space-y-8">
-            <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#1a1a1a] text-center">
-              Explore More Timeless Designs
-            </h2>
+            <div className="text-center space-y-2">
+              <p className="text-[11px] uppercase tracking-[0.25em] text-[#b8892a] font-semibold">
+                Curated Categories
+              </p>
+              <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#1a1a1a]">
+                Explore More Timeless Designs
+              </h2>
+            </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 sm:gap-5">
               {topSix.map((cat, idx) => (
@@ -806,13 +811,13 @@ export function HelpAndExploreSection({
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.2 }}
                   transition={{ duration: 0.45, delay: idx * 0.06 }}
-                  whileHover={{ y: -4 }}
+                  whileHover={{ y: -5 }}
                 >
                   <Link
                     href={`/category/${cat.slug}`}
-                    className="group relative block pb-4"
+                    className="group block rounded-2xl overflow-hidden bg-white border border-[#e5dfd5] hover:border-[#b8892a] shadow-sm hover:shadow-lg transition-all duration-300"
                   >
-                    <div className="relative aspect-square rounded-xl overflow-hidden bg-white border border-[#ebe3d5] shadow-sm group-hover:shadow-md transition">
+                    <div className="relative aspect-square overflow-hidden bg-[#fcfaf7]">
                       <Image
                         src={
                           (
@@ -837,12 +842,15 @@ export function HelpAndExploreSection({
                         alt={cat.name}
                         fill
                         sizes="220px"
-                        className="object-contain p-3 group-hover:scale-105 transition-transform duration-500"
+                        className="object-contain p-4 group-hover:scale-110 transition-transform duration-500"
                       />
                     </div>
-                    <span className="absolute bottom-0 left-1/2 -translate-x-1/2 px-4 py-1.5 rounded-full bg-[#1a1a1a] text-white text-xs font-semibold whitespace-nowrap shadow-md group-hover:bg-[#8e6828] transition">
-                      {cat.name}
-                    </span>
+                    <div className="px-3 py-3 bg-white border-t border-[#f0ece4] flex items-center justify-between">
+                      <span className="text-xs sm:text-sm font-semibold text-[#1a1a1a] group-hover:text-[#b8892a] transition">
+                        {cat.name}
+                      </span>
+                      <ArrowRight className="w-3.5 h-3.5 text-[#b8892a] opacity-70 group-hover:opacity-100 group-hover:translate-x-0.5 transition" />
+                    </div>
                   </Link>
                 </motion.div>
               ))}
