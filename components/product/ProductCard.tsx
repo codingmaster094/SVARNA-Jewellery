@@ -58,7 +58,7 @@ export default function ProductCard({
         {/* Top-left Flat % Off & stock badges */}
         <div className="absolute top-2.5 left-2.5 z-10 flex flex-col items-start gap-1.5">
           {product.discountPercent > 0 && (
-            <span className="px-2.5 py-1 rounded bg-[#b41b25] text-white text-[11px] font-bold tracking-wide uppercase shadow-sm">
+            <span className="px-2.5 py-1 rounded bg-gradient-to-r from-[#f5e3b8] via-[#d4af37] to-[#b8892a] text-[#1a1a1a] border border-[#b8892a]/40 text-[11px] font-bold tracking-wide uppercase shadow-sm">
               Flat {product.discountPercent}% Off
             </span>
           )}
