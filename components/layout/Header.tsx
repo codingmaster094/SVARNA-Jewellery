@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useRouter, usePathname } from "next/navigation";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   Search,
   Heart,
@@ -460,13 +461,24 @@ export default function Header() {
       </div>
 
       {/* Mobile Slide-out Drawer (ORRA Black & White Drawer Style) */}
-      {mobileMenuOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden flex">
-          <div
-            className="fixed inset-0 bg-black/50"
-            onClick={() => setMobileMenuOpen(false)}
-          />
-          <div className="relative w-80 max-w-[88vw] bg-white h-full overflow-y-auto shadow-2xl flex flex-col">
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <div className="fixed inset-0 z-[120] lg:hidden flex">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.35, ease: "easeOut" }}
+              className="fixed inset-0 bg-black/50 backdrop-blur-[2px]"
+              onClick={() => setMobileMenuOpen(false)}
+            />
+            <motion.div
+              initial={{ x: "-100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "-100%" }}
+              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              className="relative z-10 w-80 max-w-[88vw] bg-white h-full overflow-y-auto shadow-2xl flex flex-col"
+            >
             {/* Drawer Black Header */}
             <div className="bg-black text-white p-5 space-y-4">
               <div className="flex items-center justify-between">
@@ -592,9 +604,10 @@ export default function Header() {
                 </button>
               )}
             </div>
-          </div>
+          </motion.div>
         </div>
-      )}
+        )}
+      </AnimatePresence>
     </header>
   );
 }
