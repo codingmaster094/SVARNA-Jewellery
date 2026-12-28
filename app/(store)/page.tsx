@@ -147,35 +147,59 @@ export default async function HomePage() {
   return (
     <div id="top" className="bg-white">
       {/* Mobile-Only Story-Style Category Strip (ORRA Mobile Style) */}
+      {/* 1. Hero Banner Carousel */}
+      <HeroSlider banners={banners} />
+
+      {/* Mobile-Only Quick Category Strip (Below Hero) */}
       {categories.length > 0 && (
-        <section className="md:hidden bg-white py-3 border-b border-[#f0ece4]">
+        <section className="md:hidden bg-white py-4 border-b border-[#f0ece4]">
           <div className="flex gap-3 overflow-x-auto px-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            {categories.map((cat) => (
-              <Link
-                key={cat._id}
-                href={`/category/${cat.slug}`}
-                className="flex flex-col items-center gap-1.5 shrink-0 w-18"
-              >
-                <div className="relative w-18 h-22 rounded-xl overflow-hidden bg-tile border border-[#ece6dc]">
-                  <Image
-                    src={cat.image || "/images/placeholder.jpg"}
-                    alt={cat.name}
-                    fill
-                    sizes="72px"
-                    className="object-cover"
-                  />
-                </div>
-                <span className="text-[11px] font-medium text-[#1a1a1a] text-center truncate w-full">
-                  {cat.name}
-                </span>
-              </Link>
-            ))}
+            {categories.map((cat) => {
+              const catImg =
+                (
+                  {
+                    pendants:
+                      "/images/pendants/butterfly-bloom-marquise-pear-lab-grown-diamond-pendant_1.png",
+                    necklaces:
+                      "/images/necklaces/20-pointer-round-lab-grown-diamond-tennis-necklace_1.jpg",
+                    earrings:
+                      "/images/stude/3ct-oval-lab-grown-diamond-stud-earrings_1.png",
+                    rings:
+                      "/images/rings/asscher-10ct-solitaire-lab-grown-diamond-ring-with-baguette-diamond-accents_1.jpg",
+                    bracelets:
+                      "/images/bracelets/1-ct-each-round-lab-grown-diamond-tennis-bracelet_1.png",
+                    bangles:
+                      "/images/bangles/classic-round-30-pointer-solitaire-diamond-lab-grown-diamond-bangle_1.jpg",
+                  } as Record<string, string>
+                )[cat.slug] ||
+                (cat.image || "/images/placeholder.jpg").replace(
+                  /^\/images\/earrings\//,
+                  "/images/stude/"
+                );
+              return (
+                <Link
+                  key={cat._id}
+                  href={`/category/${cat.slug}`}
+                  className="flex flex-col items-center gap-1.5 shrink-0 w-18"
+                >
+                  <div className="relative w-18 h-20 rounded-xl overflow-hidden bg-[#fcfaf7] border border-[#ece6dc]">
+                    <Image
+                      src={catImg}
+                      alt={cat.name}
+                      fill
+                      sizes="72px"
+                      className="object-contain p-1.5"
+                    />
+                  </div>
+                  <span className="text-[11px] font-medium text-[#1a1a1a] text-center truncate w-full">
+                    {cat.name}
+                  </span>
+                </Link>
+              );
+            })}
           </div>
         </section>
       )}
-
-      {/* 1. Hero Banner Carousel */}
-      <HeroSlider banners={banners} />
 
       {/* 2. Most-Loved Designs Top Strip (Warm Cream Band) */}
       <ProductCarouselRow
