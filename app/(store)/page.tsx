@@ -181,7 +181,7 @@ export default async function HomePage() {
       <ProductCarouselRow
         title="Most-Loved Designs"
         products={bestSellers}
-        bandClass="bg-cream-band"
+        bandClass="bg-white"
         underline
       />
 

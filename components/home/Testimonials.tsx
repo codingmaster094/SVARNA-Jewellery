@@ -30,7 +30,7 @@ const TESTIMONIALS = [
 
 export default function TestimonialsAndTrust() {
   return (
-    <section className="bg-cream-band py-12 sm:py-16">
+    <section className="bg-white py-12 sm:py-16">
       <div className="w-full px-4 sm:px-6 lg:px-[60px] space-y-8">
         <div className="text-center space-y-2">
           <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#1a1a1a]">

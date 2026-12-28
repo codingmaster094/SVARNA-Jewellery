@@ -68,7 +68,7 @@ export function ProductCarouselRow({
   title,
   subtitle,
   products,
-  bandClass = "bg-cream-band",
+  bandClass = "bg-white",
   underline = false,
 }: {
   title: string;
@@ -136,7 +136,7 @@ export function LatestIntroductionsSplit({
   };
 
   return (
-    <section className="bg-cream-band py-12 sm:py-16">
+    <section className="bg-white py-12 sm:py-16">
       <div className="w-full px-4 sm:px-6 lg:px-[60px] grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
         {/* Left Vertical Editorial Promo Banner */}
         <Link
@@ -553,7 +553,7 @@ export function MostLovedTabbedCarousel({
   };
 
   return (
-    <section className="bg-cream-band py-12 sm:py-16">
+    <section className="bg-white py-12 sm:py-16">
       <div className="w-full px-4 sm:px-6 lg:px-[60px] space-y-7">
         <div className="text-center space-y-2">
           <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#1a1a1a]">
@@ -623,7 +623,7 @@ const PROMISES = [
 
 export function PromisesStrip() {
   return (
-    <section className="bg-cream-band py-12 sm:py-14 border-y border-[#eee6da]">
+    <section className="bg-white py-12 sm:py-14 border-y border-[#eee6da]">
       <div className="w-full px-4 sm:px-6 lg:px-[60px] space-y-8">
         <div className="text-center space-y-2">
           <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#1a1a1a]">
@@ -749,7 +749,7 @@ export function HelpAndExploreSection({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-3xl mx-auto">
             <Link
               href="/track-order"
-              className="flex items-center justify-between p-5 rounded-xl bg-cream-band border border-[#ebe3d5] hover:border-accent transition group"
+              className="flex items-center justify-between p-5 rounded-xl bg-white border border-[#ebe3d5] hover:border-accent transition group"
             >
               <div className="flex items-center gap-4">
                 <div className="w-11 h-11 rounded-full bg-blush flex items-center justify-center text-[#1a1a1a]">
@@ -769,7 +769,7 @@ export function HelpAndExploreSection({
 
             <Link
               href="/shop"
-              className="flex items-center justify-between p-5 rounded-xl bg-cream-band border border-[#ebe3d5] hover:border-accent transition group"
+              className="flex items-center justify-between p-5 rounded-xl bg-white border border-[#ebe3d5] hover:border-accent transition group"
             >
               <div className="flex items-center gap-4">
                 <div className="w-11 h-11 rounded-full bg-blush flex items-center justify-center text-[#1a1a1a]">
@@ -792,7 +792,7 @@ export function HelpAndExploreSection({
 
       {/* Explore More Timeless Designs (6-Column Gold Pill Category Grid) */}
       {topSix.length > 0 && (
-        <section className="bg-cream-band py-12 sm:py-16">
+        <section className="bg-white py-12 sm:py-16">
           <div className="w-full px-4 sm:px-6 lg:px-[60px] space-y-8">
             <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#1a1a1a] text-center">
               Explore More Timeless Designs
